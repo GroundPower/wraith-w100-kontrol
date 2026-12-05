@@ -325,6 +325,7 @@
     </div>
 
     <div class="hdr-actions">
+      <div class="pill" id="hdrActiveProfile" style="font-weight:800;border-width:1.5px">Aktif Profil: —</div>
       <button class="btn primary sm" id="btnHdrUpdate" style="display:none;background:var(--green);border-color:var(--green)" onclick="openTab('system')">✨ Güncelleme Var</button>
       <div class="pill" id="hdrPoll">— Hz</div>
       <button class="btn sm" onclick="loadState(true)">Yenile</button>
@@ -341,6 +342,11 @@
       <button class="nav-btn" data-tab="auto" onclick="openTab('auto')">🎮 Program &amp; Oyun Profili</button>
       <button class="nav-btn" data-tab="system" onclick="openTab('system')">⚙️ Sistem &amp; Başlangıç</button>
       <div class="nav-spacer"></div>
+      <div id="navActiveBox" style="padding:10px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px">
+        <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);font-weight:700">Aktif Profil</div>
+        <div id="navActiveProfName" style="font-size:15px;font-weight:800;margin-top:2px">Profil —</div>
+        <div id="navActiveReason" style="font-size:11px;color:var(--muted);margin-top:2px">—</div>
+      </div>
       <div class="nav-foot">
         Saf Rust · Çevrimdışı<br/>
         Pencereyi kapattığında program tepside sessizce çalışmaya devam eder.
@@ -1194,10 +1200,61 @@ async function loadState(showMsg = false) {
   }
 }
 
+const PROF_META = {
+  1: { label: "Profil 1", color: "#3b82f6", bg: "rgba(59,130,246,0.16)" },
+  2: { label: "Profil 2", color: "#ef4444", bg: "rgba(239,68,68,0.16)" },
+  3: { label: "Profil 3", color: "#a855f7", bg: "rgba(168,85,247,0.16)" },
+  4: { label: "Profil 4", color: "#22c55e", bg: "rgba(34,197,94,0.16)" }
+};
+
 function renderProfileBar() {
   document.querySelectorAll(".prof-btn").forEach(b => {
     b.classList.toggle("active", Number(b.dataset.p) === APP.profile);
   });
+  const m = PROF_META[APP.profile] || { label: "Bağlı Değil", color: "#64748b", bg: "rgba(100,116,139,0.15)" };
+  const reason = (APP.auto && APP.auto.reason) ? APP.auto.reason : "";
+  const hp = document.getElementById("hdrActiveProfile");
+  if (hp) {
+    hp.textContent = `Aktif Profil: ${m.label}`;
+    hp.style.borderColor = m.color;
+    hp.style.background = m.bg;
+    hp.style.color = "#fff";
+  }
+  const nb = document.getElementById("navActiveBox");
+  const nn = document.getElementById("navActiveProfName");
+  const nr = document.getElementById("navActiveReason");
+  if (nb && nn && nr) {
+    nb.style.borderColor = m.color;
+    nb.style.background = m.bg;
+    nn.textContent = m.label;
+    nn.style.color = m.color;
+    nr.textContent = reason ? `Kaynak: ${reason}` : (APP.connected ? "Wraith W100" : "Bağlı değil");
+  }
+}
+
+async function pollLiveProfile() {
+  try {
+    const d = await (await fetch("/api/live-status")).json();
+    if (!d || !d.ok) return;
+    const prevProf = APP.profile;
+    const prevReason = APP.auto ? APP.auto.reason : "";
+    if (d.profile >= 1 && d.profile <= 4) {
+      APP.profile = d.profile;
+    }
+    if (APP.auto) {
+      APP.auto.reason = d.reason || "";
+      APP.auto.otomatik = !!d.auto;
+    }
+    document.getElementById("autoStatusBadge").textContent = d.auto
+      ? `· Oto: ${d.reason || "Aktif"}`
+      : "· Otomatik Kapalı";
+    if (d.profile >= 1 && d.profile <= 4 && d.profile !== prevProf) {
+      renderProfileBar();
+      loadState(false);
+    } else if (d.reason !== prevReason) {
+      renderProfileBar();
+    }
+  } catch {}
 }
 
 async function switchProfile(p) {
@@ -2364,6 +2421,7 @@ async function sysAction(action) {
 syncTriggerLabels();
 loadState(false);
 setTimeout(refreshUpdateStatus, 1800);
+setInterval(pollLiveProfile, 1500);
 </script>
 </body>
 </html>

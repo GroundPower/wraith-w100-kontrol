@@ -115,6 +115,7 @@ fn handle_client(mut stream: TcpStream, state: Arc<Mutex<AppState>>, hwnd_holder
 
     let resp = match (method, path) {
         ("GET", "/api/state") => api_state(&state),
+        ("GET", "/api/live-status") => api_live_status(&state),
         ("GET", "/api/running") => api_running(),
         ("POST", "/api/browse-exe") => api_browse_exe(),
         ("GET", "/api/travel-test") => api_travel_live(),
@@ -215,6 +216,17 @@ fn json_esc(s: &str) -> String {
 
 fn ok_json() -> String {
     r#"{"ok":true}"#.to_string()
+}
+
+fn api_live_status(state: &Arc<Mutex<AppState>>) -> String {
+    let st = state.lock().unwrap();
+    format!(
+        r#"{{"ok":true,"profile":{},"reason":"{}","auto":{},"aurora":{}}}"#,
+        st.active_profile.unwrap_or(0),
+        json_esc(&st.active_reason),
+        st.cfg.otomatik,
+        aurora::is_running()
+    )
 }
 
 fn err_json(msg: &str) -> String {

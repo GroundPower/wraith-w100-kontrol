@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.1",
-  "etiket": "v1.0.1",
+  "surum": "1.0.2",
+  "etiket": "v1.0.2",
   "tarih": "2026-12-05",
-  "sha256": "ead481f388bfc5d2174cfcf7d03163e54c73cfe58cae270bac4827ab1763b1ca",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.1/wraith-profil.exe",
-  "notlar": "SOCD / Snap Tap model numarasi duzeltmesi (0=Son Basilan/Snap Tap) + SOCD ekle/sil aninda kayit."
+  "sha256": "95827aa579a1248de9161912a7acabcfd3e3ca0677971b378500add1b055d9fb",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.2/wraith-profil.exe",
+  "notlar": "Ust cubuk ve sol menude canli renkli 'Aktif Profil' gostergesi eklendi (arka planda oyun/program profili degisince otomatik guncellenir)."
 }
