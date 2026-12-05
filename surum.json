@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.3",
-  "etiket": "v1.0.3",
-  "tarih": "2026-12-05",
-  "sha256": "eee8bfbbcfc038cc866385acd87ba75036cd8be3d7352502acfebe0e680b5239",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.3/wraith-profil.exe",
-  "notlar": "Yeni 'Terimler & Rehber' sekmesi eklendi: tek bir W tusu ornegi uzerinden Aktivasyon, RT Press/Reset, Ust-Alt Dead Band, SOCD/Snap Tap, Polling Rate, Kalibrasyon ve Program Modlari anlatimi."
+  "surum": "1.0.4",
+  "etiket": "v1.0.4",
+  "tarih": "2026-12-06",
+  "sha256": "ff7d32d9e6ff0fcc305409840f4cb644a49f3a56f125fd9d36ec782ee82cc716",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.4/wraith-profil.exe",
+  "notlar": "Terimler & Rehber sekmesine milimetre milimetre Ascent Mid 1v1 ornek senaryosu eklendi."
 }

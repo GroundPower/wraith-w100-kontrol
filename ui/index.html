@@ -1068,6 +1068,21 @@
               </div>
             </div>
           </div>
+
+          <div style="margin-top:14px;padding:14px 16px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.3);border-radius:11px">
+            <div style="font-weight:800;font-size:13.5px;color:#93c5fd;margin-bottom:8px">🎬 Detaylı Gerçek Maç Senaryosu: Ascent Mid'de 1v1 (Milimetre Milimetre)</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">
+              Örnek profil: <b>Üst Dead Band</b> <code>0.10 mm</code> · <b>Aktivasyon</b> <code>0.30 mm</code> · <b>RT Press</b> <code>0.20 mm</code> · <b>RT Reset</b> <code>0.15 mm</code> · <b>Alt Dead Band</b> <code>0.15 mm</code> · <b>SOCD</b> <code>A ↔ D (Snap Tap)</code> · <code>8000 Hz</code>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;line-height:1.5;color:#e2e8f0">
+              <div><b>① Köşede Bekliyorsun (<code>A</code>: 0.00 → 0.06 mm):</b> Parmağın <code>A</code> tuşunun üstünde dinleniyor, ağırlıktan tuş <code>0.06 mm</code> oynadı. <b>Üst Dead Band (0.10 mm)</b> bunu görmezden gelir → yanlışlıkla köşeden çıkıp ölmezsin.</div>
+              <div><b>② Sola Peek Atıyorsun (<code>A</code>: 0.06 → 0.30 → 3.40 mm):</b> Parmağınla bastın. Tuş <b>0.30 mm (Aktivasyon)</b> çizgisini geçtiği salisede <code>A</code> çalışır, karakter sola fırlar (<code>8000 Hz</code> bunu PC'ye <code>0.125 ms</code>'de iletir). Parmağını dibe (<code>3.40 mm</code>) kökledin.</div>
+              <div><b>③ Düşmanı Gördün, Parmak Hafif Gevşedi (<code>A</code>: 3.40 → 3.30 mm):</b> Heyecandan parmağın <code>0.10 mm</code> gevşedi. <b>Alt Dead Band (0.15 mm)</b> <code>3.25–3.40 mm</code> aralığını koruduğu için karakterin takılıp kesilmez.</div>
+              <div><b>④ Zınk Diye Durup Vandal 1-Tap Atıyorsun (<code>A</code>: 3.25 → 3.10 mm):</b> Durmak için parmağını kaldırdın. Alt ölü bölgeden sadece <b>0.15 mm (RT Reset)</b> yukarı çıktığın an <code>A</code> <b>anında kesilir</b>! <i>(Eski normal klavyede ta <code>1.50 mm</code>'ye kadar <code>1.9 mm</code> yol çıkman lazımdı; burada <code>3.10 mm</code>'de anında durup net 1-tap attın!)</i></div>
+              <div><b>⑤ İlk Mermi Kaçtı, Hemen Tekrar Sola Basıyorsun (<code>A</code>: 3.10 → 3.30 mm):</b> Parmağını en tepeye (<code>0.00 mm</code>) çıkarmana gerek yok! Olduğun <code>3.10 mm</code>'den sadece <b>0.20 mm (RT Press)</b> aşağı bastığın an <code>A</code> tekrar çalışır.</div>
+              <div><b>⑥ Aniden Sağa Kaçıyorsun (<code>A</code> hâlâ basılıyken <code>D</code>'ye 0.30 mm bas):</b> <code>A</code>'yı bırakmaya yetişemeden <code>D</code>'ye bastın. Normal klavyede iki tuş çakışıp karakter donardı; <b>SOCD / Snap Tap</b> sayesinde klavye <code>A</code>'yı anında iptal edip <code>D</code>'yi gönderir → sıfır donmayla sağa dönüp tam o geçiş anında 2. mermiyi koyarsın! <code>D</code>'yi <code>0.15 mm</code> kaldırınca <code>A</code> hâlâ basılı olduğu için duvar arkasına kaçarsın.</div>
+            </div>
+          </div>
         </div>
 
         <div class="grid-2">
