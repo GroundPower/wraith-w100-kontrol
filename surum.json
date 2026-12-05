@@ -1,0 +1,8 @@
+{
+  "surum": "1.0.0",
+  "etiket": "v1.0.0",
+  "tarih": "2026-12-05",
+  "sha256": "87b791072eb889c83a8eeb326d27c2fb078354dfa523d79b9ddc6357f5776923",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.0/wraith-profil.exe",
+  "notlar": "İlk sürüm: Wraith W100 tam çevrimdışı kontrol merkezi (Tetikleme & Rapid Trigger, Ölü Bölge, 8000 Hz, Kalibrasyon, SOCD/Snap Tap, Tuş Bazlı RGB Stüdyo, Aurora Canlı RGB Motoru, Program & Oyun Bazlı Otomatik Profil, Windows Başlangıç ve GitHub Otomatik Güncelleme)."
+}

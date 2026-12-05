@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wraith W100 Kontrol Merkezi</title>
+<style>
+  :root {
+    --bg: #0a0d13;
+    --panel: #111621;
+    --surface: #171e2d;
+    --surface-2: #1e273a;
+    --border: #253147;
+    --text: #eef2f8;
+    --muted: #8b9bb4;
+    --blue: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.16);
+    --orange: #f97316;
+    --orange-soft: rgba(249, 115, 22, 0.18);
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13.5px; overflow: hidden;
+  }
+  .app { display: grid; grid-template-rows: 58px 1fr; height: 100vh; }
+
+  /* Header */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+  .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
+  .dot.err { background: var(--red); }
+
+  .profile-bar { display: flex; align-items: center; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .prof-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 7px; font-weight: 600; font-size: 12.5px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .prof-btn:hover { color: var(--text); background: var(--surface); }
+  .prof-btn.active[data-p="1"] { background: var(--blue); color: #fff; }
+  .prof-btn.active[data-p="2"] { background: var(--red); color: #fff; }
+  .prof-btn.active[data-p="3"] { background: var(--purple); color: #fff; }
+  .prof-btn.active[data-p="4"] { background: var(--green); color: #052e16; }
+
+  .hdr-actions { display: flex; align-items: center; gap: 8px; }
+  .pill {
+    padding: 5px 10px; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--border); font-size: 12px; color: var(--muted); font-weight: 600;
+  }
+
+  /* Body layout */
+  .main { display: grid; grid-template-columns: 210px 1fr; overflow: hidden; }
+  nav {
+    background: var(--panel); border-right: 1px solid var(--border);
+    padding: 14px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 9px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+    cursor: pointer; text-align: left; transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--surface); color: var(--text); }
+  .nav-btn.active { background: var(--blue-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+  .nav-spacer { flex: 1; }
+  .nav-foot { font-size: 11px; color: var(--muted); padding: 10px 12px; border-top: 1px solid var(--border); line-height: 1.5; }
+
+  .content { overflow-y: auto; padding: 18px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .tab { display: none; flex-direction: column; gap: 16px; }
+  .tab.active { display: flex; }
+
+  /* Cards & buttons */
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+  }
+  .card-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-desc { font-size: 12px; color: var(--muted); margin: 0 0 14px; line-height: 1.45; }
+
+  .btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: #26324a; border-color: #364766; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: #2563eb; }
+  .btn.orange { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .btn.orange:hover { background: #ea580c; }
+  .btn.danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+  .btn.danger:hover { background: rgba(239, 68, 68, 0.25); }
+  .btn.sm { padding: 5px 10px; font-size: 12px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Keyboard Visual */
+  .kb-wrap {
+    background: #080b10; border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; position: relative;
+  }
+  .kb-canvas {
+    position: relative; width: 100%; aspect-ratio: 881 / 267;
+    max-width: 960px; margin: 0 auto;
+  }
+  .key-cap {
+    position: absolute; border-radius: 6px;
+    background: #171f2e; border: 1px solid #2b3850; color: #dbe5f4;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 3px 4px; cursor: pointer; transition: border-color 0.1s, background 0.1s, transform 0.06s;
+    overflow: hidden;
+  }
+  .key-cap:hover { background: #212d42; border-color: #4b628a; }
+  .key-cap.rt { border-color: rgba(249, 115, 22, 0.65); background: #221918; }
+  .key-cap.selected { background: #1d4ed8 !important; border-color: #93c5fd !important; color: #fff !important; box-shadow: 0 0 0 1px rgba(147,197,253,0.4); }
+  .key-cap.selected.rt { background: #c2410c !important; border-color: #fdba74 !important; }
+  .key-cap.pressed { box-shadow: 0 0 12px rgba(34, 197, 94, 0.85) !important; border-color: #4ade80 !important; }
+  .key-name { font-size: 9.5px; font-weight: 700; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .key-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 2px; font-size: 8.5px; line-height: 1; }
+  .key-val { color: #93c5fd; font-weight: 700; }
+  .key-cap.rt .key-val { color: #fdba74; }
+  .key-cap.selected .key-val { color: #fff; }
+  .key-rt-tag { font-size: 7.5px; font-weight: 800; color: #fb923c; }
+  .key-cap.selected .key-rt-tag { color: #fef08a; }
+
+  /* Trigger controls grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ctrl-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; }
+  .val-badge {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 2px 9px; border-radius: 6px; font-variant-numeric: tabular-nums;
+    font-weight: 700; color: #93c5fd; min-width: 68px; text-align: center;
+  }
+  .val-badge.orange { color: #fdba74; }
+  .val-badge.green { color: #86efac; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--blue); cursor: pointer; height: 6px;
+  }
+  input[type="range"].orange { accent-color: var(--orange); }
+  input[type="range"].green { accent-color: var(--green); }
+
+  /* Switch toggle */
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 10px; }
+  .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; background: #2c384f; border-radius: 99px; cursor: pointer; transition: 0.2s;
+  }
+  .slider:before {
+    content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--blue); }
+  .switch input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Live travel meter */
+  .travel-meter {
+    display: flex; align-items: center; gap: 14px; padding: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .meter-track { flex: 1; height: 16px; background: #090d14; border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+  .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #22c55e); transition: width 0.05s linear; }
+  .meter-num { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; color: #86efac; }
+
+  /* Poll rate & RGB effects */
+  .poll-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .poll-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; text-align: center; cursor: pointer; transition: 0.15s;
+  }
+  .poll-card:hover { border-color: #4b628a; }
+  .poll-card.active { background: var(--blue-soft); border-color: var(--blue); }
+  .poll-hz { font-size: 18px; font-weight: 800; }
+  .poll-ms { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; }
+  .fx-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 9px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .fx-btn:hover { border-color: #4b628a; }
+  .fx-btn.active { background: var(--blue-soft); border-color: var(--blue); color: #93c5fd; }
+
+  .swatch-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin: 10px 0 12px; }
+  .swatch {
+    aspect-ratio: 1; border-radius: 7px; border: 2px solid rgba(255,255,255,0.12);
+    cursor: pointer; transition: transform 0.1s, border-color 0.1s;
+  }
+  .swatch:hover { transform: scale(1.12); border-color: #fff; }
+  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--blue); }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .theme-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 11px; cursor: pointer; text-align: left; color: var(--text); transition: 0.15s;
+  }
+  .theme-card:hover { border-color: #4b628a; transform: translateY(-1px); }
+  .theme-bar { height: 7px; border-radius: 99px; margin-bottom: 7px; }
+  .theme-name { font-size: 12px; font-weight: 700; }
+
+  .rgb-key {
+    position: absolute; border-radius: 6px;
+    background: #10151f; border: 1px solid #2b3850; color: #eef2f8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; cursor: crosshair;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    transition: transform 0.05s;
+    overflow: hidden;
+  }
+  .rgb-key:hover { transform: scale(1.06); z-index: 3; border-color: #fff !important; }
+  .rgb-sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .rgb-mini { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--muted); }
+  .btn.active-tool { background: var(--blue-soft); border-color: var(--blue); color: #93c5fd; }
+
+  /* Aurora Live Studio */
+  .aurora-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 14px 16px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(59,130,246,0.12), rgba(168,85,247,0.14));
+    border: 1px solid rgba(139,92,246,0.35); margin-bottom: 14px;
+  }
+  .aurora-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .stat-chip {
+    font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px;
+    background: rgba(15,21,32,0.85); border: 1px solid var(--border); color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-chip.live { border-color: var(--green); color: #86efac; }
+  .aurora-fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .layer-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 13px; margin-bottom: 9px;
+  }
+  .layer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .layer-title { font-weight: 700; font-size: 13px; }
+  .layer-sub { font-size: 11.5px; color: var(--muted); }
+  .aur-key {
+    position: absolute; border-radius: 6px;
+    background: #0b0f18; border: 1px solid #243045; color: #eef2f8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8.5px; font-weight: 700; pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    overflow: hidden;
+  }
+
+  /* Lists / inputs */
+  input[type="text"], select {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 10px; border-radius: 8px; font-size: 12.5px; outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--blue); }
+  input[type="color"] { width: 44px; height: 32px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); cursor: pointer; padding: 2px; }
+
+  .list-table { display: flex; flex-direction: column; gap: 8px; }
+  .list-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  }
+  .warn-box {
+    background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.38);
+    color: #fed7aa; padding: 10px 13px; border-radius: 9px; font-size: 12px; line-height: 1.45;
+  }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; padding: 10px 16px; border-radius: 9px;
+    background: #16a34a; color: #fff; font-weight: 600; font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); opacity: 0; transform: translateY(10px);
+    transition: all 0.2s; pointer-events: none; z-index: 99;
+  }
+  .toast.err { background: #dc2626; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+    align-items: center; justify-content: center; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 460px; max-height: 75vh; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; max-height: 45vh; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div class="brand-title">Wraith W100 Kontrol Merkezi</div>
+        <div class="brand-sub">
+          <span class="dot" id="connDot"></span>
+          <span id="connText">Klavye okunuyor...</span>
+          <span id="autoStatusBadge" style="color:#93c5fd"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-bar" title="Donanım profilini anında değiştir">
+      <button class="prof-btn" data-p="1" onclick="switchProfile(1)">Profil 1</button>
+      <button class="prof-btn" data-p="2" onclick="switchProfile(2)">Profil 2</button>
+      <button class="prof-btn" data-p="3" onclick="switchProfile(3)">Profil 3</button>
+      <button class="prof-btn" data-p="4" onclick="switchProfile(4)">Profil 4</button>
+    </div>
+
+    <div class="hdr-actions">
+      <button class="btn primary sm" id="btnHdrUpdate" style="display:none;background:var(--green);border-color:var(--green)" onclick="openTab('system')">✨ Güncelleme Var</button>
+      <div class="pill" id="hdrPoll">— Hz</div>
+      <button class="btn sm" onclick="loadState(true)">Yenile</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <nav>
+      <button class="nav-btn active" data-tab="trigger" onclick="openTab('trigger')">⚡ Tetikleme &amp; RT</button>
+      <button class="nav-btn" data-tab="perf" onclick="openTab('perf')">🎯 Ölü Bölge &amp; Hz</button>
+      <button class="nav-btn" data-tab="socd" onclick="openTab('socd')">⚔️ SOCD / Snap Tap</button>
+      <button class="nav-btn" data-tab="light" onclick="openTab('light')">🌈 Aydınlatma (RGB)</button>
+      <button class="nav-btn" data-tab="aurora" onclick="openTab('aurora')">✨ Aurora (Canlı)</button>
+      <button class="nav-btn" data-tab="auto" onclick="openTab('auto')">🎮 Program &amp; Oyun Profili</button>
+      <button class="nav-btn" data-tab="system" onclick="openTab('system')">⚙️ Sistem &amp; Başlangıç</button>
+      <div class="nav-spacer"></div>
+      <div class="nav-foot">
+        Saf Rust · Çevrimdışı<br/>
+        Pencereyi kapattığında program tepside sessizce çalışmaya devam eder.
+      </div>
+    </nav>
+
+    <div class="content">
+      <!-- TAB 1: TRIGGER & RAPID TRIGGER -->
+      <section class="tab active" id="tab-trigger">
+        <div class="card">
+          <div class="card-title">
+            <span>108 Tuş Haritası <span id="selCount" style="color:var(--muted);font-weight:500;font-size:12px">(0 tuş seçili)</span></span>
+            <div class="btn-row">
+              <button class="btn sm" onclick="selectAll()">Tümünü Seç</button>
+              <button class="btn sm" onclick="selectPresetKeys('wasd')">WASD</button>
+              <button class="btn sm" onclick="selectPresetKeys('action')">Q E R F C 1-4</button>
+              <button class="btn sm" onclick="clearSelection()">Seçimi Temizle</button>
+            </div>
+          </div>
+          <div class="card-desc">Tuşlara tıklayarak seç (sağ tık tüm seçimi temizler). Turuncu kenarlı tuşlarda Rapid Trigger açıktır.</div>
+          <div class="kb-wrap" oncontextmenu="clearSelection(); return false;">
+            <div class="kb-canvas" id="kbCanvas"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Seçili Tuş Tetikleme Ayarı</span>
+              <button class="btn primary sm" onclick="applyTrigger()">Seçili Tuşlara Uygula</button>
+            </div>
+            <div class="card-desc">Değerleri ayarlayıp <b>Seçili Tuşlara Uygula</b>'ya bastığında doğrudan aktif profilin donanım hafızasına yazılır.</div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head">
+                <span>Aktivasyon Mesafesi (Actuation Point)</span>
+                <span class="val-badge" id="lblTravel">1.50 mm</span>
+              </div>
+              <input type="range" id="rngTravel" min="10" max="340" step="5" value="150" oninput="syncTriggerLabels()" />
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:600">Rapid Trigger</div>
+                <div style="font-size:11.5px;color:var(--muted)">Parmağını kaldırdığın an keser, tekrar bastığın an tetikler</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="chkRt" onchange="syncTriggerLabels()" /><span class="slider"></span></label>
+            </div>
+
+            <div class="toggle-row" id="rowSep">
+              <div>
+                <div style="font-weight:600">Ayrı Basış / Bırakış Hassasiyeti</div>
+                <div style="font-size:11.5px;color:var(--muted)">Press ve Release mesafesini ayrı ayrı ayarla</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="chkSep" checked onchange="syncTriggerLabels()" /><span class="slider"></span></label>
+            </div>
+
+            <div id="rtSliders">
+              <div class="ctrl-row">
+                <div class="ctrl-head">
+                  <span>Basış Hassasiyeti — Press (Trigger)</span>
+                  <span class="val-badge orange" id="lblPress">0.20 mm</span>
+                </div>
+                <input type="range" class="orange" id="rngPress" min="1" max="200" step="1" value="20" oninput="syncTriggerLabels()" />
+              </div>
+              <div class="ctrl-row" id="rowRelease">
+                <div class="ctrl-head">
+                  <span>Bırakış Hassasiyeti — Release (Reset)</span>
+                  <span class="val-badge green" id="lblRelease">0.15 mm</span>
+                </div>
+                <input type="range" class="green" id="rngRelease" min="1" max="200" step="1" value="15" oninput="syncTriggerLabels()" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-title">Tek Tık Hazır Reçeteler (Aktif Profile Yazar)</div>
+              <div class="card-desc">Önerdiğimiz dengeli ayarları tek tıkla şu an seçili olan profile uygula:</div>
+              <div class="btn-row" style="margin-bottom:10px">
+                <button class="btn primary" onclick="applyPreset('daily')">📝 Günlük / Yazı (Tümü 1.50 mm)</button>
+                <button class="btn orange" onclick="applyPreset('fps')">🎯 FPS / Valorant (WASD RT)</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">
+                • <b>Günlük:</b> Tüm 108 tuş <code>1.50 mm</code>, Rapid Trigger kapalı (G915 mesafesi).<br/>
+                • <b>FPS:</b> <code>WASD</code> <code>0.30 mm</code> + RT (Press <code>0.20</code> / Release <code>0.15</code>), <code>QERFC 1-4</code> <code>0.90 mm</code>, diğerleri <code>1.50 mm</code>.
+              </div>
+              <button class="btn danger sm" onclick="resetTriggers()">Aktif Profili Varsayılana Sıfırla</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>Canlı Travel Test</span>
+                <label class="switch"><input type="checkbox" id="chkTravelTest" onchange="toggleTravelTest()" /><span class="slider"></span></label>
+              </div>
+              <div class="card-desc">Açtığında klavyeden herhangi bir tuşa bastıkça basış derinliğini milimetrik canlı izlersin.</div>
+              <div class="travel-meter">
+                <div style="min-width:56px;font-weight:700;color:#93c5fd" id="liveKeyName">—</div>
+                <div class="meter-track"><div class="meter-fill" id="liveMeterFill"></div></div>
+                <div class="meter-num" id="liveMeterVal">0.00 mm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DEAD BAND, POLLING RATE & CALIBRATION -->
+      <section class="tab" id="tab-perf">
+        <div class="card">
+          <div class="card-title">Polling Rate (Raporlama Hızı)</div>
+          <div class="card-desc">Klavyenin bilgisayara saniyede kaç kez veri göndereceğini belirler. 9800X3D işlemcide 8000 Hz rahat çalışır; bir oyunda mikro takılma görürsen 4000 Hz'e alabilirsin.</div>
+          <div class="poll-grid">
+            <div class="poll-card" data-hz="1" onclick="setPollRate(1)"><div class="poll-hz">1000 Hz</div><div class="poll-ms">1.000 ms</div></div>
+            <div class="poll-card" data-hz="2" onclick="setPollRate(2)"><div class="poll-hz">2000 Hz</div><div class="poll-ms">0.500 ms</div></div>
+            <div class="poll-card" data-hz="4" onclick="setPollRate(4)"><div class="poll-hz">4000 Hz</div><div class="poll-ms">0.250 ms</div></div>
+            <div class="poll-card" data-hz="8" onclick="setPollRate(8)"><div class="poll-hz">8000 Hz</div><div class="poll-ms">0.125 ms</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>Dead Band (Ölü Bölge)</span>
+              <button class="btn primary sm" onclick="applyDeadBand()">Uygula</button>
+            </div>
+            <div class="card-desc">En üstte parmak titremesiyle yanlış basımı, en altta dibe vurunca yanlış bırakmayı engeller. Önerilen: Üst 0.10 mm, Alt 0.15 mm.</div>
+            <div class="ctrl-row">
+              <div class="ctrl-head">
+                <span>Üst Ölü Bölge (Top Deadzone)</span>
+                <span class="val-badge" id="lblDbTop">0.10 mm</span>
+              </div>
+              <input type="range" id="rngDbTop" min="0" max="50" step="1" value="10" oninput="syncDbLabels()" />
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl-head">
+                <span>Alt Ölü Bölge (Bottom Deadzone)</span>
+                <span class="val-badge green" id="lblDbBot">0.15 mm</span>
+              </div>
+              <input type="range" class="green" id="rngDbBot" min="0" max="50" step="1" value="15" oninput="syncDbLabels()" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Sensör Kalibrasyonu</div>
+            <div class="card-desc">Klavye yeni geldiğinde veya farklı manyetik switch taktığında sensörlerin en üst / en alt sınırını sıfırlamak için kullanılır.</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:14px">
+              1. <b>Kalibrasyonu Başlat</b>'a tıkla.<br/>
+              2. Tuşlara tek tek dibine kadar basıp bırak.<br/>
+              3. Bitince <b>Kalibrasyonu Bitir &amp; Kaydet</b>'e tıkla.
+            </div>
+            <div class="btn-row">
+              <button class="btn orange" onclick="setCalibration(true)">Kalibrasyonu Başlat</button>
+              <button class="btn primary" onclick="setCalibration(false)">Kalibrasyonu Bitir &amp; Kaydet</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SOCD / SNAP TAP -->
+      <section class="tab" id="tab-socd">
+        <div class="card">
+          <div class="card-title">SOCD / Snap Tap</div>
+          <div class="card-desc">Zıt yön tuşlarına aynı anda bastığında (ör. <code>A</code> basılıyken <code>D</code>) klavyenin nasıl davranacağını belirler.</div>
+          <div class="warn-box" style="margin-bottom:14px">
+            ⚠️ <b>CS2 Uyarısı:</b> Valve resmi CS2 sunucuları SOCD / Snap Tap kullanımında maçtan atabiliyor. CS2 için SOCD kapalı ayrı bir Profil (ör. Profil 3) yapıp Otomatik Profil sekmesinden <code>cs2.exe = 3</code> atayabilirsin. Valorant ve Deadlock'ta sorunsuz çalışır.
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div style="font-weight:700">SOCD Özelliği</div>
+              <div style="font-size:11.5px;color:var(--muted)">Aktif profilde SOCD kurallarını aç veya kapat</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="chkSocdPower" onchange="toggleSocdPower()" /><span class="slider"></span></label>
+          </div>
+
+          <div class="btn-row" style="margin:14px 0">
+            <button class="btn sm" onclick="addSocdPreset(4, 7)">+ Hızlı Ekle: A + D</button>
+            <button class="btn sm" onclick="addSocdPreset(26, 22)">+ Hızlı Ekle: W + S</button>
+            <select id="selSocdK1"></select>
+            <span style="color:var(--muted)">+</span>
+            <select id="selSocdK2"></select>
+            <select id="selSocdModel">
+              <option value="1">Model 1: Son Basılan Öncelikli (Snap Tap)</option>
+              <option value="2">Model 2: 1. Tuş Öncelikli</option>
+              <option value="3">Model 3: 2. Tuş Öncelikli</option>
+              <option value="4">Model 4: Nötr (İkisi de Kesilir)</option>
+            </select>
+            <button class="btn primary sm" onclick="addSocdCustom()">Çift Ekle</button>
+          </div>
+
+          <div class="list-table" id="socdList"></div>
+
+          <div style="margin-top:14px">
+            <button class="btn primary" onclick="saveSocdPairs()">SOCD Kurallarını Klavyeye Kaydet</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RGB LIGHTING STUDIO -->
+      <section class="tab" id="tab-light">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>RGB Efektleri (15 Mod)</span>
+              <label class="switch" title="Klavye ışığını aç/kapat"><input type="checkbox" id="chkLightOn" checked onchange="sendLight()" /><span class="slider"></span></label>
+            </div>
+            <div class="card-desc">Tıkladığın efekt anında klavyeye uygulanır. <b>Özel (Tuş Bazlı)</b> seçerek aşağıdaki 108 tuşluk boyama stüdyosunu aktif edebilirsin.</div>
+            <div class="fx-grid" id="fxGrid"></div>
+
+            <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="ctrl-row" style="margin-bottom:0">
+                <div class="ctrl-head"><span>Parlaklık</span><span class="val-badge" id="lblBright">4 / 4</span></div>
+                <input type="range" id="rngBright" min="0" max="4" step="1" value="4" oninput="syncLightLabels()" onchange="sendLight()" />
+              </div>
+              <div class="ctrl-row" style="margin-bottom:0">
+                <div class="ctrl-head"><span>Efekt Hızı</span><span class="val-badge orange" id="lblSpeed">3 / 4</span></div>
+                <input type="range" class="orange" id="rngSpeed" min="0" max="4" step="1" value="3" oninput="syncLightLabels()" onchange="sendLight()" />
+              </div>
+            </div>
+
+            <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
+              <div class="ctrl-row" style="margin-bottom:0">
+                <div class="ctrl-head"><span>Efekt Yönü (6 Yön)</span></div>
+                <select id="selDir" onchange="sendLight()">
+                  <option value="0">Sağ / Varsayılan</option>
+                  <option value="1">Sol</option>
+                  <option value="2">Yukarı</option>
+                  <option value="3">Aşağı</option>
+                  <option value="4">İçe Toplanma</option>
+                  <option value="5">Dışa Yayılma</option>
+                </select>
+              </div>
+              <div class="toggle-row" style="margin-bottom:0">
+                <div>
+                  <div style="font-weight:600;font-size:12.5px">Gökkuşağı (Full Color)</div>
+                  <div style="font-size:11px;color:var(--muted)">Kapalıysa özel renk kullanılır</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="chkFullColor" checked onchange="sendLight()" /><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Gelişmiş Renk Paleti</span>
+              <div class="btn-row">
+                <button class="btn sm" onclick="swapColors()">⇄ Takas</button>
+                <button class="btn sm" onclick="randomColor()">🎲 Rastgele</button>
+              </div>
+            </div>
+            <div class="card-desc">Aşağıdaki 24 canlı renkten seç, HEX yaz ya da R/G/B ile ince ayar yap. Seçili renk hem efektlerde hem tuş boyama fırçasında kullanılır.</div>
+
+            <div class="btn-row" style="margin-bottom:8px">
+              <button class="btn sm active-tool" id="tgtFg" onclick="setColorTarget('fg')">Ana Renk (Ön Plan)</button>
+              <button class="btn sm" id="tgtBg" onclick="setColorTarget('bg')">Arka Plan Rengi</button>
+              <button class="btn sm" id="tgtBrush" onclick="setColorTarget('brush')">Fırça Rengi (Tuş Boyama)</button>
+            </div>
+
+            <div class="swatch-grid" id="swatchGrid"></div>
+
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <input type="color" id="clrFg" value="#3b82f6" onchange="onFgInput(this.value)" />
+                <div><div style="font-weight:700;font-size:12px">Ana</div><div style="font-size:11px;color:var(--muted)" id="hexFgLbl">#3B82F6</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <input type="color" id="clrBg" value="#000000" onchange="onBgInput(this.value)" />
+                <div><div style="font-weight:700;font-size:12px">Arka Plan</div><div style="font-size:11px;color:var(--muted)" id="hexBgLbl">#000000</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <input type="color" id="clrBrush" value="#ff3b30" onchange="onBrushInput(this.value)" />
+                <div><div style="font-weight:700;font-size:12px">Fırça</div><div style="font-size:11px;color:var(--muted)" id="hexBrushLbl">#FF3B30</div></div>
+              </div>
+              <div style="flex:1;min-width:110px;display:flex;gap:6px;align-items:center;justify-content:flex-end">
+                <input type="text" id="inpHex" value="#3B82F6" maxlength="7" style="width:90px;font-family:Consolas,monospace;text-transform:uppercase" onchange="applyHexInput()" />
+                <button class="btn sm primary" onclick="applyHexInput()">Uygula</button>
+              </div>
+            </div>
+
+            <div class="rgb-sliders">
+              <div class="rgb-mini">
+                <div style="display:flex;justify-content:space-between"><span style="color:#fca5a5;font-weight:700">R (Kırmızı)</span><span id="lblR">59</span></div>
+                <input type="range" id="rngR" min="0" max="255" value="59" style="accent-color:#ef4444" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+              </div>
+              <div class="rgb-mini">
+                <div style="display:flex;justify-content:space-between"><span style="color:#86efac;font-weight:700">G (Yeşil)</span><span id="lblG">130</span></div>
+                <input type="range" id="rngG" min="0" max="255" value="130" style="accent-color:#22c55e" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+              </div>
+              <div class="rgb-mini">
+                <div style="display:flex;justify-content:space-between"><span style="color:#93c5fd;font-weight:700">B (Mavi)</span><span id="lblB">246</span></div>
+                <input type="range" id="rngB" min="0" max="255" value="246" style="accent-color:#3b82f6" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Key RGB Studio -->
+        <div class="card">
+          <div class="card-title">
+            <span>🎨 Tuş Bazlı (Per-Key) RGB Stüdyosu — 108 Tuş</span>
+            <div class="btn-row">
+              <button class="btn sm active-tool" id="btnSlot0" onclick="loadCustomSlot(0)">Özel Slot 1</button>
+              <button class="btn sm" id="btnSlot1" onclick="loadCustomSlot(1)">Özel Slot 2</button>
+              <button class="btn primary sm" onclick="saveCustomLight(true)">💾 Klavyeye Uygula &amp; Göster</button>
+            </div>
+          </div>
+          <div class="card-desc">Her tuşu ayrı renge boyayabilirsin: sol tıkla (veya sürükleyerek) boya, sağ tıkla o tuşun rengini kopyala. Aşağıdan tek tıkla hazır tema veya 2 renkli gradient de oluşturabilirsin.</div>
+
+          <div class="theme-grid" id="themeGrid"></div>
+
+          <div class="btn-row" style="margin-bottom:10px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+            <button class="btn sm active-tool" id="toolBrush" onclick="setPaintTool('brush')">🖌️ Fırça</button>
+            <button class="btn sm" id="toolEraser" onclick="setPaintTool('eraser')">🧹 Silgi (Söndür)</button>
+            <span style="color:var(--border)">|</span>
+            <button class="btn sm" onclick="paintZone('wasd')">WASD</button>
+            <button class="btn sm" onclick="paintZone('action')">QERFC 1-4</button>
+            <button class="btn sm" onclick="paintZone('arrows')">Oklar</button>
+            <button class="btn sm" onclick="paintZone('fkeys')">F Sırası</button>
+            <button class="btn sm" onclick="paintZone('numpad')">Numpad</button>
+            <button class="btn sm" onclick="paintZone('mods')">Modifikatörler</button>
+            <button class="btn sm" onclick="paintZone('all')">Tümünü Boya</button>
+            <button class="btn sm danger" onclick="paintZone('clear')">Tümünü Söndür</button>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+            <span style="font-weight:700;font-size:12px">🌈 2 Renkli Geçiş (Gradient):</span>
+            <input type="color" id="gradC1" value="#ff0080" />
+            <span style="color:var(--muted)">→</span>
+            <input type="color" id="gradC2" value="#00e5ff" />
+            <select id="gradDir">
+              <option value="h">Soldan Sağa</option>
+              <option value="v">Yukarıdan Aşağıya</option>
+              <option value="r">Merkezden Dışa</option>
+            </select>
+            <button class="btn orange sm" onclick="applyGradient()">Gradient Uygula</button>
+          </div>
+
+          <div class="kb-wrap" onmouseup="isPainting=false" onmouseleave="isPainting=false">
+            <div class="kb-canvas" id="rgbCanvas"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4.5: AURORA LIVE LAYERED RGB ENGINE -->
+      <section class="tab" id="tab-aurora">
+        <div class="aurora-hero">
+          <div>
+            <div style="font-size:15px;font-weight:800;margin-bottom:4px">✨ Aurora Canlı RGB Motoru (Katmanlı)</div>
+            <div style="font-size:12px;color:var(--muted)">
+              0x17 / 0x0F ile doğrudan klavyenin RAM'ine akar — flash belleği hiç aşındırmaz. Kapatınca klavye kendi ışığına döner.
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="aurora-stats">
+              <span class="stat-chip" id="aurStatFps">Kapalı</span>
+              <span class="stat-chip" id="aurStatAudio">🎵 —</span>
+              <span class="stat-chip" id="aurStatCpu">CPU —</span>
+              <span class="stat-chip" id="aurStatRam">RAM —</span>
+            </div>
+            <label class="switch" title="Aurora Canlı RGB Motorunu Aç/Kapa">
+              <input type="checkbox" id="chkAurEnable" onchange="pushAuroraConfig(true)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Canlı Klavye Önizlemesi</span>
+            <div class="btn-row">
+              <button class="btn sm" onclick="applyAuroraCombo('music_fps')">🎧 Müzik + FPS</button>
+              <button class="btn sm" onclick="applyAuroraCombo('ambilight')">🖥️ Ekran Ambilight</button>
+              <button class="btn sm" onclick="applyAuroraCombo('northern')">🌌 Kuzey Işıkları</button>
+              <button class="btn sm" onclick="applyAuroraCombo('work')">💻 Sade İş</button>
+            </div>
+          </div>
+          <div class="kb-wrap">
+            <div class="kb-canvas" id="auroraCanvas"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">1. Arka Plan Katmanı (Taban Efekt)</div>
+            <div class="card-desc">Üst katmanların altında gerçek zamanlı çalışan ana görsel efekt.</div>
+            <div class="aurora-fx-grid" id="aurBaseGrid"></div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head"><span>Genel Parlaklık</span><span class="ctrl-val" id="aurBrVal">95%</span></div>
+              <input type="range" id="aurBr" min="10" max="100" step="5" value="95" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
+            </div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head"><span>Animasyon Hızı</span><span class="ctrl-val" id="aurSpdVal">100%</span></div>
+              <input type="range" id="aurSpd" min="20" max="220" step="10" value="100" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
+            </div>
+
+            <div class="ctrl-row" id="aurAudioRow">
+              <div class="ctrl-head"><span>Ses Ekolayzır Hassasiyeti (Kazanç)</span><span class="ctrl-val" id="aurGainVal">135%</span></div>
+              <input type="range" id="aurGain" min="30" max="320" step="10" value="135" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
+              <div class="btn-row" style="margin-top:8px">
+                <span style="font-size:12px;color:var(--muted)">Ses Paleti:</span>
+                <select id="aurAudPal" onchange="pushAuroraConfig()">
+                  <option value="neon">Neon (Cyan → Mor → Pembe)</option>
+                  <option value="fire">Alev (Kırmızı → Turuncu → Sarı)</option>
+                  <option value="matrix">Matrix (Yeşil)</option>
+                  <option value="rainbow">Gökkuşağı</option>
+                  <option value="custom">Özel (Renk 1 → Renk 2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ctrl-row" id="aurAmbiRow" style="display:none">
+              <div class="ctrl-head"><span>Ambilight Renk Doygunluğu</span><span class="ctrl-val" id="aurSatVal">165%</span></div>
+              <input type="range" id="aurSat" min="100" max="250" step="5" value="165" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
+            </div>
+
+            <div class="btn-row" style="margin-top:8px">
+              <label style="font-size:12px;display:flex;align-items:center;gap:6px">Renk 1: <input type="color" id="aurC1" value="#00e5ff" onchange="pushAuroraConfig()" /></label>
+              <label style="font-size:12px;display:flex;align-items:center;gap:6px">Renk 2: <input type="color" id="aurC2" value="#a855f7" onchange="pushAuroraConfig()" /></label>
+              <label style="font-size:12px;display:flex;align-items:center;gap:6px">
+                FPS:
+                <select id="aurFps" onchange="pushAuroraConfig()">
+                  <option value="15">15 FPS (Ultra hafif)</option>
+                  <option value="25">25 FPS (Dengeli)</option>
+                  <option value="30" selected>30 FPS (Akıcı)</option>
+                  <option value="35">35 FPS (Maksimum)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2. Üst Katmanlar (Aurora Katman Yığını)</div>
+            <div class="card-desc">Arka planın üstüne bindirilen canlı göstergeler ve vurgular. İstediğin kadarını aynı anda açabilirsin.</div>
+
+            <div class="layer-card">
+              <div class="layer-head">
+                <div>
+                  <div class="layer-title">📊 F1–F12 Canlı Sistem Barı</div>
+                  <div class="layer-sub">F1–F12 tuşları anlık CPU veya RAM yükünü yeşil→sarı→kırmızı gösterir</div>
+                </div>
+                <select id="aurSysBar" onchange="pushAuroraConfig()">
+                  <option value="off">Kapalı</option>
+                  <option value="cpu">CPU Kullanımı</option>
+                  <option value="ram">RAM Kullanımı</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="layer-card">
+              <div class="layer-head">
+                <div>
+                  <div class="layer-title">🎮 Oyun Tuşları Sabit Vurgu</div>
+                  <div class="layer-sub">Arka planda ne çalışırsa çalışsın oyun tuşlarını net renkte sabitler</div>
+                </div>
+                <div class="btn-row">
+                  <select id="aurGamePreset" onchange="pushAuroraConfig()">
+                    <option value="off">Kapalı</option>
+                    <option value="wasd">WASD</option>
+                    <option value="fps">FPS (WASD+QERFC+1-4)</option>
+                    <option value="moba">MOBA (QWER+DF+1-6)</option>
+                  </select>
+                  <input type="color" id="aurGameColor" value="#ffffff" onchange="pushAuroraConfig()" />
+                </div>
+              </div>
+            </div>
+
+            <div class="layer-card">
+              <div class="layer-head">
+                <div>
+                  <div class="layer-title">⌨️ Akıllı Kısayol &amp; Caps Lock</div>
+                  <div class="layer-sub">Caps Lock açıkken yanıp söner; Ctrl/Alt/Win basılıyken kısayol tuşları parlar</div>
+                </div>
+                <div class="btn-row">
+                  <input type="color" id="aurCapsColor" value="#ff2d2d" title="Caps Lock rengi" onchange="pushAuroraConfig()" />
+                  <label class="switch"><input type="checkbox" id="chkAurShortcut" checked onchange="pushAuroraConfig()" /><span class="slider"></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="layer-card">
+              <div class="layer-head">
+                <div>
+                  <div class="layer-title">✨ Basılan Tuş Dalga Efekti (Ripple)</div>
+                  <div class="layer-sub">Tuşa bastığında etrafa ışık halkası yayılır (hook yok, anti-cheat güvenli)</div>
+                </div>
+                <div class="btn-row">
+                  <input type="color" id="aurReactColor" value="#ffffff" title="Dalga rengi" onchange="pushAuroraConfig()" />
+                  <label class="switch"><input type="checkbox" id="chkAurReactive" checked onchange="pushAuroraConfig()" /><span class="slider"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AUTO PROFILE SWITCHER -->
+      <section class="tab" id="tab-auto">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Program &amp; Oyun Bazlı Otomatik Profil</div>
+            <div class="card-desc">Hem oyunlar hem de Chrome, Discord, Spotify, VS Code, Premiere gibi masaüstü programları için ayrı profil tanımlayabilirsin. Belleğe dokunmaz.</div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:700">Otomatik Profil Geçişi</div>
+                <div style="font-size:11.5px;color:var(--muted)">Sağdaki program/oyun listesine göre otomatik geçiş yap</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="chkAutoOn" checked onchange="saveAutoConfig()" /><span class="slider"></span></label>
+            </div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head"><span>Varsayılan Çalışma Modu ("Genel Mod" seçili kurallar için)</span></div>
+              <select id="selAutoMode" onchange="saveAutoConfig()">
+                <option value="oyun_acikken">Açıkken (Oyun kapanana kadar o profilde kalır)</option>
+                <option value="on_planda">Ön Planda (Sadece pencere aktifken o profile geçer)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head"><span>Masaüstü / Varsayılan Profil</span></div>
+              <select id="selDesktopProf" onchange="saveAutoConfig()">
+                <option value="1">Profil 1</option>
+                <option value="2">Profil 2</option>
+                <option value="3">Profil 3</option>
+                <option value="4">Profil 4</option>
+              </select>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:600">Windows Başlangıcında Çalıştır</div>
+                <div style="font-size:11.5px;color:var(--muted)">PC açıldığında pencere açmadan sessizce tepside başlar</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="chkStartup" onchange="saveAutoConfig()" /><span class="slider"></span></label>
+            </div>
+
+            <div class="warn-box" style="margin-top:6px;background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.35);color:#bfdbfe">
+              💡 <b>İpucu:</b> Chrome, Discord, Spotify, VS Code gibi arka planda sürekli açık duran programlar için kural modunu <b>"Ön Planda"</b> seç; böylece sadece o pencereye tıkladığında o profile geçer, başka yere geçince geri döner!
+            </div>
+
+            <button class="btn primary" style="margin-top:10px" onclick="saveAutoConfig(true)">Ayarları Kaydet</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Program / Oyun → Profil Kuralları</span>
+              <div class="btn-row">
+                <button class="btn sm" onclick="openRunningModal()">+ Açık Pencereden Seç</button>
+                <button class="btn sm" onclick="browseExeFile()">📁 .exe Gözat</button>
+              </div>
+            </div>
+            <div class="card-desc">Üstteki kurallar önceliklidir. "Ön Planda" kuralları arka planda çalışan oyunların bile önüne geçer (Alt+Tab dostu).</div>
+
+            <div class="btn-row" style="margin-bottom:8px">
+              <input type="text" id="inpGameExe" placeholder="ör. chrome.exe, code.exe, spotify.exe..." style="flex:1;min-width:160px" />
+              <select id="selGameProf">
+                <option value="1">Profil 1</option>
+                <option value="2" selected>Profil 2</option>
+                <option value="3">Profil 3</option>
+                <option value="4">Profil 4</option>
+              </select>
+              <select id="selGameRuleMode" title="Tetikleme modu">
+                <option value="on_planda">Ön Planda (Program)</option>
+                <option value="acikken">Açıkken (Oyun)</option>
+                <option value="genel">Genel Mod</option>
+              </select>
+              <button class="btn primary sm" onclick="addGameRule()">Ekle</button>
+            </div>
+
+            <div class="btn-row" style="margin-bottom:12px">
+              <span style="font-size:11.5px;color:var(--muted)">Hızlı ekle:</span>
+              <button class="btn sm" onclick="quickAddApp('chrome.exe',3,'on_planda')">Chrome</button>
+              <button class="btn sm" onclick="quickAddApp('discord.exe',3,'on_planda')">Discord</button>
+              <button class="btn sm" onclick="quickAddApp('spotify.exe',4,'on_planda')">Spotify</button>
+              <button class="btn sm" onclick="quickAddApp('code.exe',3,'on_planda')">VS Code</button>
+              <button class="btn sm" onclick="quickAddApp('obs64.exe',4,'on_planda')">OBS</button>
+              <button class="btn sm" onclick="quickAddApp('league of legends.exe',2,'acikken')">LoL</button>
+            </div>
+
+            <div class="list-table" id="gameList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SYSTEM & WINDOWS STARTUP -->
+      <section class="tab" id="tab-system">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Windows Başlangıç &amp; Açılış Davranışı</div>
+            <div class="card-desc">Bilgisayar açıldığında programın nasıl başlayacağını buradan tek tıkla yönet. Değişiklikler anında kaydedilir.</div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:700">Windows Başlangıcında Otomatik Aç</div>
+                <div style="font-size:11.5px;color:var(--muted)" id="sysStartupHint">Kayıt defteri (HKCU\...\Run) üzerinden PC açılınca otomatik başlar</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="chkSysStartup" onchange="saveSystemCfg('startup')" /><span class="slider"></span></label>
+            </div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head"><span>Açılışta Pencere Davranışı</span></div>
+              <select id="selSysStartWin" onchange="saveSystemCfg('startupWindow')">
+                <option value="0">Sessizce Sistem Tepsisinde Başla (Önerilen — önüne pencere açmaz)</option>
+                <option value="1">Kontrol Merkezi Penceresini Açarak Başla</option>
+              </select>
+            </div>
+
+            <div class="ctrl-row">
+              <div class="ctrl-head"><span>PC Açılışında Varsayılan Klavye Profili</span></div>
+              <select id="selSysStartProf" onchange="saveSystemCfg('startupProfile')">
+                <option value="0">Değiştirme (Klavyedeki son profil kalsın)</option>
+                <option value="1">Profil 1'e geç (Günlük)</option>
+                <option value="2">Profil 2'ye geç (FPS / Oyun)</option>
+                <option value="3">Profil 3'e geç</option>
+                <option value="4">Profil 4'e geç</option>
+              </select>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:700">PC Açılışında Aurora Canlı RGB'yi Başlat</div>
+                <div style="font-size:11.5px;color:var(--muted)">Windows açıldığında seçili Aurora efekti otomatik devreye girsin</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="chkSysAurAuto" onchange="saveSystemCfg('auroraAutoStart')" /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Kısayollar &amp; Kurulum Bilgisi</div>
+            <div class="card-desc">Kontrol Merkezine tek tıkla ulaşmak için Masaüstü veya Başlat Menüsü kısayolu oluşturabilirsin.</div>
+
+            <div class="btn-row" style="margin-bottom:14px">
+              <button class="btn primary" onclick="sysAction('desktop_shortcut')">🖥️ Masaüstüne Kısayol Ekle</button>
+              <button class="btn" onclick="sysAction('startmenu_shortcut')">📌 Başlat Menüsüne Ekle</button>
+              <button class="btn" onclick="sysAction('open_folder')">📂 Program Klasörünü Aç</button>
+            </div>
+
+            <div class="layer-card">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Çalışan Program Konumu</div>
+              <div id="sysExePath" style="font-family:Consolas,monospace;font-size:12px;word-break:break-all">—</div>
+            </div>
+            <div class="layer-card">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Ayar Dosyası (ayarlar.ini)</div>
+              <div id="sysCfgPath" style="font-family:Consolas,monospace;font-size:12px;word-break:break-all">—</div>
+            </div>
+            <div class="layer-card">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Aktif Windows Başlangıç Komutu</div>
+              <div id="sysRunCmd" style="font-family:Consolas,monospace;font-size:12px;color:#86efac;word-break:break-all">Kapalı</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-title">
+            <span>🔄 GitHub Otomatik Güncelleme</span>
+            <span class="stat-chip" id="updVerPill">v1.0.0</span>
+          </div>
+          <div class="card-desc">
+            Yeni sürüm yayınlandığında GitHub'dan (<span style="font-family:Consolas,monospace">GroundPower/wraith-w100-kontrol</span>) SHA-256 doğrulamalı olarak otomatik indirir. Ayarların (<span style="font-family:Consolas,monospace">ayarlar.ini</span>) korunur, eski sürüm <span style="font-family:Consolas,monospace">wraith-profil.old.exe</span> olarak yedeklenir.
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div style="font-weight:700">Yeni Sürüm Çıkınca Otomatik İndir &amp; Kur</div>
+              <div style="font-size:11.5px;color:var(--muted)">Oyun oynarken bölmez — sadece masaüstündeyken sessizce günceller</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="chkSysAutoUpd" checked onchange="saveSystemCfg('autoUpdate')" /><span class="slider"></span></label>
+          </div>
+
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn" id="btnCheckUpd" onclick="checkForUpdates()">🔄 Şimdi Kontrol Et</button>
+            <button class="btn primary" id="btnInstallUpd" style="display:none;background:var(--green);border-color:var(--green)" onclick="installUpdateNow()">⬇️ Güncelle ve Yeniden Başlat</button>
+            <span id="updStatusText" style="font-size:12.5px;color:var(--muted)">Henüz kontrol edilmedi</span>
+          </div>
+          <div id="updNotesBox" style="display:none;margin-top:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:12px;white-space:pre-wrap;color:#cbd5e1"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Running processes modal -->
+<div class="modal-bg" id="runModal" onclick="if(event.target===this) closeRunningModal()">
+  <div class="modal">
+    <div class="card-title">
+      <span>Şu An Çalışan Programlar</span>
+      <button class="btn sm" onclick="closeRunningModal()">Kapat</button>
+    </div>
+    <input type="text" id="runFilter" placeholder="Ara (ör. valorant, steam, deadlock)..." oninput="renderRunningList()" />
+    <div class="modal-list" id="runList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LIGHT_EFFECTS = [
+  { id: 0, name: "Sabit (Static)" },
+  { id: 1, name: "Nefes Alma" },
+  { id: 2, name: "Dalga (Wave)" },
+  { id: 3, name: "Neon" },
+  { id: 4, name: "Radar" },
+  { id: 6, name: "Tek Tuş Işığı" },
+  { id: 7, name: "Aurora" },
+  { id: 8, name: "Dalgalanma" },
+  { id: 9, name: "Yıldızlar" },
+  { id: 10, name: "🎨 Özel (Tuş Bazlı)" },
+  { id: 11, name: "Nişangah" },
+  { id: 12, name: "Hız Tepkisi" },
+  { id: 14, name: "Oto Dalgalanma" },
+  { id: 15, name: "Kayan Yazı" },
+  { id: 16, name: "Havai Fişek" }
+];
+
+const COLOR_SWATCHES = [
+  "#FFFFFF", "#FFE4B5", "#38BDF8", "#3B82F6", "#1D4ED8", "#06B6D4",
+  "#00F5D4", "#34D399", "#22C55E", "#A3E635", "#FACC15", "#F59E0B",
+  "#F97316", "#FB7185", "#EF4444", "#DC2626", "#EC4899", "#E879F9",
+  "#A855F7", "#8B5CF6", "#6366F1", "#10B981", "#FDE047", "#000000"
+];
+
+const RGB_THEMES = [
+  { id: "valorant", name: "🎯 Valorant / FPS", bar: "linear-gradient(90deg,#ef4444,#f97316,#38bdf8,#0f172a)" },
+  { id: "cyberpunk", name: "🌆 Cyberpunk Neon", bar: "linear-gradient(90deg,#ff0080,#8b5cf6,#00f0ff)" },
+  { id: "aurora", name: "🌌 Kuzey Işıkları", bar: "linear-gradient(90deg,#10b981,#06b6d4,#8b5cf6)" },
+  { id: "lava", name: "🔥 Alev & Lav", bar: "linear-gradient(90deg,#dc2626,#f97316,#facc15)" },
+  { id: "ice", name: "❄️ Buz & Kar", bar: "linear-gradient(90deg,#1d4ed8,#38bdf8,#ffffff)" },
+  { id: "matrix", name: "💚 Matrix", bar: "linear-gradient(90deg,#052e16,#16a34a,#4ade80)" },
+  { id: "vapor", name: "🌸 Vaporwave", bar: "linear-gradient(90deg,#f472b6,#c084fc,#38bdf8)" },
+  { id: "night", name: "🕯️ Gece Çalışma", bar: "linear-gradient(90deg,#78350f,#f59e0b,#fffbeb)" }
+];
+
+let customSlot = 0;
+let customColors = new Map(); // index -> "#RRGGBB"
+let colorTarget = "fg"; // fg | bg | brush
+let paintTool = "brush"; // brush | eraser
+let isPainting = false;
+let customLoadedOnce = false;
+
+let APP = {
+  connected: false,
+  profile: 1,
+  pollRate: 8,
+  maxTravel: 340,
+  keys: [],
+  triggers: new Map(),
+  selected: new Set(),
+  light: { mode: 2, brightness: 4, speed: 3, fgR: 59, fgG: 130, fgB: 246, bgR: 0, bgG: 0, bgB: 0, direction: 0, fullColor: 1, power: 0 },
+  socd: { power: false, pairs: [] },
+  auto: { otomatik: true, mod: "oyun_acikken", masaustuProfil: 1, startup: false, oyunlar: [] }
+};
+let travelTimer = null;
+let runningExes = [];
+
+function toast(msg, isErr = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+async function postForm(url, obj) {
+  const body = new URLSearchParams(obj).toString();
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+  return r.json();
+}
+
+function openTab(name) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.id === "tab-" + name));
+  if (name !== "trigger" && document.getElementById("chkTravelTest").checked) {
+    document.getElementById("chkTravelTest").checked = false;
+    toggleTravelTest();
+  }
+  if (name === "light" && !customLoadedOnce && APP.connected) {
+    customLoadedOnce = true;
+    loadCustomSlot(customSlot, true);
+  }
+  if (name === "aurora") {
+    initAuroraUI();
+    pollAuroraOnce(true);
+    startAuroraPoll();
+  } else {
+    stopAuroraPoll();
+  }
+  if (name === "system") {
+    loadSystemCfg();
+  }
+}
+
+function fmtMm(v) { return (v / 100).toFixed(2) + " mm"; }
+function rgbToHex(r, g, b) { return "#" + [r, g, b].map(x => Number(x).toString(16).padStart(2, "0")).join(""); }
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
+}
+
+function hidName(hid) {
+  const k = APP.keys.find(x => x.hidCode === hid);
+  return k ? `${k.name} (0x${hid.toString(16).toUpperCase()})` : `Tuş 0x${hid.toString(16).toUpperCase()}`;
+}
+
+async function loadState(showMsg = false) {
+  try {
+    const d = await (await fetch("/api/state")).json();
+    APP.keys = d.keys || [];
+    APP.connected = !!d.connected;
+    APP.auto = d.auto || APP.auto;
+
+    const dot = document.getElementById("connDot");
+    const txt = document.getElementById("connText");
+    if (d.connected) {
+      dot.className = "dot ok";
+      txt.textContent = "Bağlı · Wraith W100";
+      APP.profile = d.profile;
+      APP.pollRate = d.pollRate;
+      APP.maxTravel = d.maxTravel || 340;
+      APP.triggers = new Map((d.triggers || []).map(t => [t.index, t]));
+      APP.light = d.light || APP.light;
+      APP.socd = d.socd || APP.socd;
+
+      document.getElementById("rngTravel").max = APP.maxTravel;
+      document.getElementById("hdrPoll").textContent = (APP.pollRate * 1000) + " Hz";
+
+      const dbTop = (d.deadbandTop && d.deadbandTop.length) ? d.deadbandTop[0] : 0;
+      const dbBot = (d.deadbandBottom && d.deadbandBottom.length) ? d.deadbandBottom[0] : 0;
+      document.getElementById("rngDbTop").value = Math.min(50, dbTop);
+      document.getElementById("rngDbBot").value = Math.min(50, dbBot);
+      syncDbLabels();
+    } else {
+      dot.className = "dot err";
+      txt.textContent = d.err || "Klavye bağlı değil";
+    }
+
+    document.getElementById("autoStatusBadge").textContent = APP.auto.otomatik
+      ? `· Oto: ${APP.auto.reason || "Aktif"}`
+      : "· Otomatik Kapalı";
+
+    renderProfileBar();
+    renderKeyboard();
+    renderPollCards();
+    renderLightUI();
+    renderSocdUI();
+    renderAutoUI();
+    if (showMsg) toast("Klavye ayarları güncellendi");
+  } catch (e) {
+    toast("Bağlantı hatası", true);
+  }
+}
+
+function renderProfileBar() {
+  document.querySelectorAll(".prof-btn").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.p) === APP.profile);
+  });
+}
+
+async function switchProfile(p) {
+  const r = await postForm("/api/profile", { profile: p });
+  if (r.ok) {
+    toast(`Profil ${p} aktif edildi`);
+    setTimeout(() => loadState(false), 180);
+  } else {
+    toast(r.err || "Profil değiştirilemedi", true);
+  }
+}
+
+function renderKeyboard() {
+  const c = document.getElementById("kbCanvas");
+  c.innerHTML = "";
+  for (const k of APP.keys) {
+    const tr = APP.triggers.get(k.index) || { mode: 0, travel: 150, press: 20, release: 20 };
+    const isRt = tr.mode === 0x0C || tr.mode === 0x0D;
+    const div = document.createElement("div");
+    div.className = "key-cap" + (isRt ? " rt" : "") + (APP.selected.has(k.index) ? " selected" : "");
+    div.dataset.index = k.index;
+    div.style.left = (k.x / 881 * 100) + "%";
+    div.style.top = (k.y / 267 * 100) + "%";
+    div.style.width = (k.w / 881 * 100) + "%";
+    div.style.height = (k.h / 267 * 100) + "%";
+    div.innerHTML = `<div class="key-name">${k.name}</div><div class="key-meta"><span class="key-val">${(tr.travel/100).toFixed(2)}</span>${isRt ? '<span class="key-rt-tag">RT</span>' : ''}</div>`;
+    div.onclick = () => toggleKeySelect(k.index);
+    c.appendChild(div);
+  }
+  updateSelectionUI();
+}
+
+function toggleKeySelect(idx) {
+  if (APP.selected.has(idx)) APP.selected.delete(idx);
+  else APP.selected.add(idx);
+  const el = document.querySelector(`.key-cap[data-index="${idx}"]`);
+  if (el) el.classList.toggle("selected", APP.selected.has(idx));
+  // Ilk secili tusun degerlerini slider'lara yukle
+  if (APP.selected.size === 1) {
+    const tr = APP.triggers.get(idx);
+    if (tr) {
+      document.getElementById("rngTravel").value = Math.max(10, Math.min(APP.maxTravel, tr.travel || 150));
+      const isRt = tr.mode === 0x0C || tr.mode === 0x0D;
+      document.getElementById("chkRt").checked = isRt;
+      document.getElementById("chkSep").checked = tr.mode !== 0x0C;
+      document.getElementById("rngPress").value = Math.max(1, Math.min(200, tr.press || 20));
+      document.getElementById("rngRelease").value = Math.max(1, Math.min(200, tr.release || 20));
+      syncTriggerLabels();
+    }
+  }
+  updateSelectionUI();
+}
+
+function updateSelectionUI() {
+  document.getElementById("selCount").textContent = `(${APP.selected.size} tuş seçili)`;
+}
+
+function selectAll() {
+  APP.keys.forEach(k => APP.selected.add(k.index));
+  document.querySelectorAll(".key-cap").forEach(el => el.classList.add("selected"));
+  updateSelectionUI();
+}
+
+function clearSelection() {
+  APP.selected.clear();
+  document.querySelectorAll(".key-cap").forEach(el => el.classList.remove("selected"));
+  updateSelectionUI();
+}
+
+function selectPresetKeys(kind) {
+  clearSelection();
+  const list = kind === "wasd"
+    ? ["KeyW", "KeyA", "KeyS", "KeyD"]
+    : ["KeyQ", "KeyE", "KeyR", "KeyF", "KeyC", "Digit1", "Digit2", "Digit3", "Digit4"];
+  for (const k of APP.keys) {
+    if (list.includes(k.code)) {
+      APP.selected.add(k.index);
+      const el = document.querySelector(`.key-cap[data-index="${k.index}"]`);
+      if (el) el.classList.add("selected");
+    }
+  }
+  updateSelectionUI();
+}
+
+function syncTriggerLabels() {
+  const t = Number(document.getElementById("rngTravel").value);
+  const rt = document.getElementById("chkRt").checked;
+  const sep = document.getElementById("chkSep").checked;
+  const p = Number(document.getElementById("rngPress").value);
+  const r = Number(document.getElementById("rngRelease").value);
+  document.getElementById("lblTravel").textContent = fmtMm(t);
+  document.getElementById("lblPress").textContent = fmtMm(p);
+  document.getElementById("lblRelease").textContent = fmtMm(sep ? r : p);
+  document.getElementById("rowSep").style.display = rt ? "flex" : "none";
+  document.getElementById("rtSliders").style.display = rt ? "block" : "none";
+  document.getElementById("rowRelease").style.display = sep ? "flex" : "none";
+}
+
+async function applyTrigger() {
+  if (APP.selected.size === 0) {
+    toast("Önce üstteki klavyeden en az bir tuş seç", true);
+    return;
+  }
+  const rt = document.getElementById("chkRt").checked;
+  const sep = document.getElementById("chkSep").checked;
+  const mode = rt ? (sep ? 0x0D : 0x0C) : 0x00;
+  const travel = Number(document.getElementById("rngTravel").value);
+  const press = Number(document.getElementById("rngPress").value);
+  const release = sep ? Number(document.getElementById("rngRelease").value) : press;
+
+  const r = await postForm("/api/trigger", {
+    indices: Array.from(APP.selected).join(","),
+    mode, travel, press, release
+  });
+  if (r.ok) {
+    for (const idx of APP.selected) {
+      APP.triggers.set(idx, { index: idx, mode, travel, press, release });
+    }
+    renderKeyboard();
+    toast(`${APP.selected.size} tuş klavyeye kaydedildi`);
+  } else {
+    toast(r.err || "Kaydedilemedi", true);
+  }
+}
+
+async function applyPreset(preset) {
+  const r = await postForm("/api/trigger/preset", { preset });
+  if (r.ok) {
+    toast(preset === "daily" ? "Günlük (1.50 mm) reçete uygulandı" : "FPS / Valorant reçetesi uygulandı");
+    setTimeout(() => loadState(false), 180);
+  } else {
+    toast(r.err || "Uygulanamadı", true);
+  }
+}
+
+async function resetTriggers() {
+  const r = await postForm("/api/trigger/reset", {});
+  if (r.ok) {
+    toast("Aktif profilin tetikleme ayarları sıfırlandı");
+    setTimeout(() => loadState(false), 200);
+  } else {
+    toast(r.err || "Sıfırlanamadı", true);
+  }
+}
+
+async function toggleTravelTest() {
+  const on = document.getElementById("chkTravelTest").checked;
+  await postForm("/api/travel-test", { active: on ? "1" : "0" });
+  clearInterval(travelTimer);
+  if (on) {
+    travelTimer = setInterval(async () => {
+      try {
+        const d = await (await fetch("/api/travel-test")).json();
+        const pct = Math.min(100, (d.travel / APP.maxTravel) * 100);
+        document.getElementById("liveMeterFill").style.width = pct + "%";
+        document.getElementById("liveMeterVal").textContent = fmtMm(d.travel);
+        const k = APP.keys.find(x => x.index === d.keyIndex);
+        document.getElementById("liveKeyName").textContent = d.travel > 3 && k ? k.name : "—";
+        document.querySelectorAll(".key-cap.pressed").forEach(e => e.classList.remove("pressed"));
+        if (d.travel > 3) {
+          const el = document.querySelector(`.key-cap[data-index="${d.keyIndex}"]`);
+          if (el) el.classList.add("pressed");
+        }
+      } catch {}
+    }, 55);
+  } else {
+    document.getElementById("liveMeterFill").style.width = "0%";
+    document.getElementById("liveMeterVal").textContent = "0.00 mm";
+    document.getElementById("liveKeyName").textContent = "—";
+    document.querySelectorAll(".key-cap.pressed").forEach(e => e.classList.remove("pressed"));
+  }
+}
+
+function renderPollCards() {
+  document.querySelectorAll(".poll-card").forEach(c => {
+    c.classList.toggle("active", Number(c.dataset.hz) === APP.pollRate);
+  });
+}
+
+async function setPollRate(rate) {
+  const r = await postForm("/api/pollrate", { rate });
+  if (r.ok) {
+    APP.pollRate = rate;
+    document.getElementById("hdrPoll").textContent = (rate * 1000) + " Hz";
+    renderPollCards();
+    toast(`Polling Rate ${rate * 1000} Hz yapıldı`);
+  } else {
+    toast(r.err || "Ayarlanamadı", true);
+  }
+}
+
+function syncDbLabels() {
+  document.getElementById("lblDbTop").textContent = fmtMm(Number(document.getElementById("rngDbTop").value));
+  document.getElementById("lblDbBot").textContent = fmtMm(Number(document.getElementById("rngDbBot").value));
+}
+
+async function applyDeadBand() {
+  const top = Number(document.getElementById("rngDbTop").value);
+  const bottom = Number(document.getElementById("rngDbBot").value);
+  const r = await postForm("/api/deadband", { top, bottom });
+  if (r.ok) toast(`Ölü bölge kaydedildi (Üst ${fmtMm(top)} · Alt ${fmtMm(bottom)})`);
+  else toast(r.err || "Kaydedilemedi", true);
+}
+
+async function setCalibration(start) {
+  const r = await postForm("/api/calibration", { start: start ? "1" : "0" });
+  if (r.ok) toast(start ? "Kalibrasyon başladı — tuşlara dibine kadar basıp bırak" : "Kalibrasyon kaydedildi!");
+  else toast(r.err || "Kalibrasyon hatası", true);
+}
+
+/* SOCD */
+function renderSocdUI() {
+  document.getElementById("chkSocdPower").checked = !!APP.socd.power;
+  const s1 = document.getElementById("selSocdK1");
+  const s2 = document.getElementById("selSocdK2");
+  if (s1.options.length === 0 && APP.keys.length > 0) {
+    for (const k of APP.keys) {
+      if (!k.hidCode) continue;
+      const opt1 = new Option(`${k.name}`, k.hidCode);
+      const opt2 = new Option(`${k.name}`, k.hidCode);
+      s1.add(opt1); s2.add(opt2);
+    }
+    s1.value = "4"; // A
+    s2.value = "7"; // D
+  }
+  const box = document.getElementById("socdList");
+  box.innerHTML = "";
+  const modelNames = { 1: "Son Basılan Öncelikli (Snap Tap)", 2: "1. Tuş Öncelikli", 3: "2. Tuş Öncelikli", 4: "Nötr (İkisi de Kesilir)" };
+  if (!APP.socd.pairs.length) {
+    box.innerHTML = `<div style="color:var(--muted);font-size:12px">Henüz SOCD çifti eklenmemiş. Yukarıdan hızlıca A + D ekleyebilirsin.</div>`;
+    return;
+  }
+  APP.socd.pairs.forEach((p, idx) => {
+    const row = document.createElement("div");
+    row.className = "list-item";
+    row.innerHTML = `
+      <div>
+        <b>${hidName(p.key1Hid)}</b> &nbsp;↔&nbsp; <b>${hidName(p.key2Hid)}</b>
+        <div style="font-size:11.5px;color:var(--muted)">${modelNames[p.model] || "Model " + p.model}</div>
+      </div>
+      <div class="btn-row">
+        <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" ${p.enabled ? "checked" : ""} onchange="APP.socd.pairs[${idx}].enabled=this.checked" /> Aktif
+        </label>
+        <button class="btn danger sm" onclick="APP.socd.pairs.splice(${idx},1);renderSocdUI()">Sil</button>
+      </div>`;
+    box.appendChild(row);
+  });
+}
+
+function addSocdPreset(k1, k2) {
+  if (APP.socd.pairs.some(p => (p.key1Hid === k1 && p.key2Hid === k2) || (p.key1Hid === k2 && p.key2Hid === k1))) {
+    toast("Bu çift zaten listede", true); return;
+  }
+  APP.socd.pairs.push({ enabled: true, model: 1, key1Hid: k1, key2Hid: k2 });
+  renderSocdUI();
+}
+
+function addSocdCustom() {
+  const k1 = Number(document.getElementById("selSocdK1").value);
+  const k2 = Number(document.getElementById("selSocdK2").value);
+  const model = Number(document.getElementById("selSocdModel").value);
+  if (!k1 || !k2 || k1 === k2) { toast("İki farklı tuş seçmelisin", true); return; }
+  APP.socd.pairs.push({ enabled: true, model, key1Hid: k1, key2Hid: k2 });
+  renderSocdUI();
+}
+
+async function toggleSocdPower() {
+  const en = document.getElementById("chkSocdPower").checked;
+  const r = await postForm("/api/socd/power", { enabled: en ? "1" : "0" });
+  if (r.ok) { APP.socd.power = en; toast(en ? "SOCD açıldı" : "SOCD kapatıldı"); }
+  else toast(r.err || "Hata", true);
+}
+
+async function saveSocdPairs() {
+  const enc = APP.socd.pairs.map(p => `${p.enabled ? 1 : 0}:${p.model}:${p.key1Hid}:${p.key2Hid}`).join(",");
+  const r = await postForm("/api/socd/pairs", { pairs: enc });
+  if (r.ok) toast("SOCD kuralları klavyeye kaydedildi");
+  else toast(r.err || "Kaydedilemedi", true);
+}
+
+/* RGB LIGHT STUDIO */
+function renderLightUI() {
+  const grid = document.getElementById("fxGrid");
+  grid.innerHTML = "";
+  for (const fx of LIGHT_EFFECTS) {
+    const b = document.createElement("button");
+    b.className = "fx-btn" + (APP.light.mode === fx.id ? " active" : "");
+    b.textContent = fx.name;
+    b.onclick = () => { APP.light.mode = fx.id; renderLightUI(); sendLight(); };
+    grid.appendChild(b);
+  }
+
+  const sw = document.getElementById("swatchGrid");
+  if (!sw.children.length) {
+    for (const hex of COLOR_SWATCHES) {
+      const d = document.createElement("div");
+      d.className = "swatch";
+      d.style.background = hex;
+      d.title = hex;
+      d.onclick = () => pickSwatch(hex);
+      sw.appendChild(d);
+    }
+  }
+
+  const tg = document.getElementById("themeGrid");
+  if (!tg.children.length) {
+    for (const th of RGB_THEMES) {
+      const b = document.createElement("button");
+      b.className = "theme-card";
+      b.innerHTML = `<div class="theme-bar" style="background:${th.bar}"></div><div class="theme-name">${th.name}</div>`;
+      b.onclick = () => applyRgbTheme(th.id);
+      tg.appendChild(b);
+    }
+  }
+
+  document.getElementById("chkLightOn").checked = APP.light.power === 0;
+  document.getElementById("rngBright").value = APP.light.brightness;
+  document.getElementById("rngSpeed").value = APP.light.speed;
+  document.getElementById("selDir").value = String(Math.min(5, APP.light.direction));
+  document.getElementById("chkFullColor").checked = APP.light.fullColor === 1;
+  const fgHex = rgbToHex(APP.light.fgR, APP.light.fgG, APP.light.fgB).toUpperCase();
+  const bgHex = rgbToHex(APP.light.bgR, APP.light.bgG, APP.light.bgB).toUpperCase();
+  document.getElementById("clrFg").value = fgHex;
+  document.getElementById("clrBg").value = bgHex;
+  document.getElementById("hexFgLbl").textContent = fgHex;
+  document.getElementById("hexBgLbl").textContent = bgHex;
+  syncColorSlidersFromTarget();
+  syncLightLabels();
+  renderRgbKeyboard();
+}
+
+function syncLightLabels() {
+  document.getElementById("lblBright").textContent = document.getElementById("rngBright").value + " / 4";
+  document.getElementById("lblSpeed").textContent = document.getElementById("rngSpeed").value + " / 4";
+}
+
+function setColorTarget(tgt) {
+  colorTarget = tgt;
+  document.getElementById("tgtFg").classList.toggle("active-tool", tgt === "fg");
+  document.getElementById("tgtBg").classList.toggle("active-tool", tgt === "bg");
+  document.getElementById("tgtBrush").classList.toggle("active-tool", tgt === "brush");
+  syncColorSlidersFromTarget();
+}
+
+function getTargetHex() {
+  if (colorTarget === "bg") return document.getElementById("clrBg").value;
+  if (colorTarget === "brush") return document.getElementById("clrBrush").value;
+  return document.getElementById("clrFg").value;
+}
+
+function syncColorSlidersFromTarget() {
+  const hex = getTargetHex().toUpperCase();
+  const [r, g, b] = hexToRgb(hex);
+  document.getElementById("inpHex").value = hex;
+  document.getElementById("rngR").value = r;
+  document.getElementById("rngG").value = g;
+  document.getElementById("rngB").value = b;
+  document.getElementById("lblR").textContent = r;
+  document.getElementById("lblG").textContent = g;
+  document.getElementById("lblB").textContent = b;
+}
+
+function setTargetHex(hex, send = true) {
+  const clean = hex.toUpperCase();
+  if (colorTarget === "fg") {
+    document.getElementById("clrFg").value = clean;
+    document.getElementById("hexFgLbl").textContent = clean;
+    document.getElementById("chkFullColor").checked = false;
+    if (send) sendLight();
+  } else if (colorTarget === "bg") {
+    document.getElementById("clrBg").value = clean;
+    document.getElementById("hexBgLbl").textContent = clean;
+    if (send) sendLight();
+  } else {
+    document.getElementById("clrBrush").value = clean;
+    document.getElementById("hexBrushLbl").textContent = clean;
+    setPaintTool("brush");
+  }
+  syncColorSlidersFromTarget();
+}
+
+function pickSwatch(hex) { setTargetHex(hex, true); }
+function onFgInput(hex) { colorTarget = "fg"; setColorTarget("fg"); setTargetHex(hex, true); }
+function onBgInput(hex) { colorTarget = "bg"; setColorTarget("bg"); setTargetHex(hex, true); }
+function onBrushInput(hex) { colorTarget = "brush"; setColorTarget("brush"); setTargetHex(hex, false); }
+
+function onRgbSlider() {
+  const r = Number(document.getElementById("rngR").value);
+  const g = Number(document.getElementById("rngG").value);
+  const b = Number(document.getElementById("rngB").value);
+  document.getElementById("lblR").textContent = r;
+  document.getElementById("lblG").textContent = g;
+  document.getElementById("lblB").textContent = b;
+  const hex = rgbToHex(r, g, b).toUpperCase();
+  document.getElementById("inpHex").value = hex;
+  if (colorTarget === "fg") { document.getElementById("clrFg").value = hex; document.getElementById("hexFgLbl").textContent = hex; }
+  else if (colorTarget === "bg") { document.getElementById("clrBg").value = hex; document.getElementById("hexBgLbl").textContent = hex; }
+  else { document.getElementById("clrBrush").value = hex; document.getElementById("hexBrushLbl").textContent = hex; }
+}
+
+function commitRgbSlider() {
+  if (colorTarget === "fg") document.getElementById("chkFullColor").checked = false;
+  if (colorTarget !== "brush") sendLight();
+}
+
+function applyHexInput() {
+  let v = document.getElementById("inpHex").value.trim();
+  if (!v.startsWith("#")) v = "#" + v;
+  if (/^#[0-9a-fA-F]{6}$/.test(v)) setTargetHex(v, true);
+  else toast("Geçerli HEX gir (ör. #FF3B30)", true);
+}
+
+function swapColors() {
+  const fg = document.getElementById("clrFg").value;
+  const bg = document.getElementById("clrBg").value;
+  document.getElementById("clrFg").value = bg;
+  document.getElementById("clrBg").value = fg;
+  document.getElementById("hexFgLbl").textContent = bg.toUpperCase();
+  document.getElementById("hexBgLbl").textContent = fg.toUpperCase();
+  document.getElementById("chkFullColor").checked = false;
+  syncColorSlidersFromTarget();
+  sendLight();
+}
+
+function randomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  setTargetHex(rgbToHex(r, g, b), true);
+}
+
+async function sendLight() {
+  const [fgR, fgG, fgB] = hexToRgb(document.getElementById("clrFg").value);
+  const [bgR, bgG, bgB] = hexToRgb(document.getElementById("clrBg").value);
+  APP.light = {
+    mode: APP.light.mode,
+    brightness: Number(document.getElementById("rngBright").value),
+    speed: Number(document.getElementById("rngSpeed").value),
+    fgR, fgG, fgB, bgR, bgG, bgB,
+    direction: Number(document.getElementById("selDir").value),
+    fullColor: document.getElementById("chkFullColor").checked ? 1 : 0,
+    power: document.getElementById("chkLightOn").checked ? 0 : 1
+  };
+  const r = await postForm("/api/light", APP.light);
+  if (!r.ok) toast(r.err || "RGB uygulanamadı", true);
+}
+
+/* Per-Key RGB Studio */
+function setPaintTool(tool) {
+  paintTool = tool;
+  document.getElementById("toolBrush").classList.toggle("active-tool", tool === "brush");
+  document.getElementById("toolEraser").classList.toggle("active-tool", tool === "eraser");
+}
+
+function renderRgbKeyboard() {
+  const c = document.getElementById("rgbCanvas");
+  if (!c) return;
+  c.innerHTML = "";
+  for (const k of APP.keys) {
+    const hex = customColors.get(k.index) || "#000000";
+    const isOff = hex.toUpperCase() === "#000000";
+    const div = document.createElement("div");
+    div.className = "rgb-key";
+    div.dataset.index = k.index;
+    div.style.left = (k.x / 881 * 100) + "%";
+    div.style.top = (k.y / 267 * 100) + "%";
+    div.style.width = (k.w / 881 * 100) + "%";
+    div.style.height = (k.h / 267 * 100) + "%";
+    styleRgbCap(div, hex, isOff);
+    div.textContent = k.name;
+    div.onmousedown = (e) => {
+      if (e.button === 2) {
+        const picked = customColors.get(k.index) || "#000000";
+        onBrushInput(picked);
+        toast(`Renk kopyalandı: ${picked.toUpperCase()}`);
+        return;
+      }
+      isPainting = true;
+      paintKey(k.index, div);
+    };
+    div.onmouseenter = () => { if (isPainting) paintKey(k.index, div); };
+    div.oncontextmenu = (e) => { e.preventDefault(); return false; };
+    c.appendChild(div);
+  }
+}
+
+function styleRgbCap(el, hex, isOff) {
+  if (isOff) {
+    el.style.background = "#10151f";
+    el.style.borderColor = "#253147";
+    el.style.boxShadow = "none";
+  } else {
+    el.style.background = hex;
+    el.style.borderColor = hex;
+    el.style.boxShadow = `0 0 10px ${hex}80`;
+  }
+}
+
+function paintKey(idx, el) {
+  const hex = paintTool === "eraser" ? "#000000" : document.getElementById("clrBrush").value.toUpperCase();
+  customColors.set(idx, hex);
+  if (el) styleRgbCap(el, hex, hex === "#000000");
+}
+
+function paintZone(zone) {
+  const hex = zone === "clear" ? "#000000" : document.getElementById("clrBrush").value.toUpperCase();
+  const sets = {
+    wasd: ["KeyW", "KeyA", "KeyS", "KeyD"],
+    action: ["KeyQ", "KeyE", "KeyR", "KeyF", "KeyC", "Digit1", "Digit2", "Digit3", "Digit4"],
+    arrows: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
+    mods: ["ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight", "MetaLeft", "Space", "Enter", "Tab", "CapsLock", "Backspace", "Escape"]
+  };
+  for (const k of APP.keys) {
+    let hit = false;
+    if (zone === "all" || zone === "clear") hit = true;
+    else if (zone === "fkeys") hit = /^F\d+$/.test(k.code);
+    else if (zone === "numpad") hit = k.code.startsWith("Numpad") || k.code === "NumLock";
+    else if (sets[zone]) hit = sets[zone].includes(k.code);
+    if (hit) customColors.set(k.index, hex);
+  }
+  renderRgbKeyboard();
+}
+
+function lerpRgb(c1, c2, t) {
+  const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+  const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+  const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+  return rgbToHex(r, g, b).toUpperCase();
+}
+
+function applyGradient() {
+  const c1 = hexToRgb(document.getElementById("gradC1").value);
+  const c2 = hexToRgb(document.getElementById("gradC2").value);
+  const dir = document.getElementById("gradDir").value;
+  for (const k of APP.keys) {
+    const cx = k.x + k.w / 2;
+    const cy = k.y + k.h / 2;
+    let t = 0;
+    if (dir === "h") t = Math.min(1, Math.max(0, cx / 881));
+    else if (dir === "v") t = Math.min(1, Math.max(0, cy / 267));
+    else {
+      const dx = (cx - 440) / 440;
+      const dy = (cy - 133) / 133;
+      t = Math.min(1, Math.sqrt(dx * dx + dy * dy));
+    }
+    customColors.set(k.index, lerpRgb(c1, c2, t));
+  }
+  renderRgbKeyboard();
+  saveCustomLight(true);
+}
+
+function applyRgbTheme(id) {
+  const multiGrad = (stops) => {
+    for (const k of APP.keys) {
+      const t = Math.min(1, Math.max(0, (k.x + k.w / 2) / 881));
+      const seg = t * (stops.length - 1);
+      const i = Math.min(stops.length - 2, Math.floor(seg));
+      const localT = seg - i;
+      customColors.set(k.index, lerpRgb(hexToRgb(stops[i]), hexToRgb(stops[i + 1]), localT));
+    }
+  };
+
+  if (id === "valorant") {
+    for (const k of APP.keys) customColors.set(k.index, "#0B1633");
+    const red = ["KeyW", "KeyA", "KeyS", "KeyD"];
+    const org = ["KeyQ", "KeyE", "KeyR", "KeyF", "KeyC", "KeyX", "Digit1", "Digit2", "Digit3", "Digit4"];
+    const ice = ["ShiftLeft", "ControlLeft", "Space", "Tab"];
+    for (const k of APP.keys) {
+      if (red.includes(k.code)) customColors.set(k.index, "#FF1E1E");
+      else if (org.includes(k.code)) customColors.set(k.index, "#FF8800");
+      else if (ice.includes(k.code)) customColors.set(k.index, "#00D4FF");
+      else if (k.code === "Escape") customColors.set(k.index, "#FFFFFF");
+    }
+  } else if (id === "cyberpunk") multiGrad(["#FF0080", "#8B5CF6", "#00F0FF"]);
+  else if (id === "aurora") multiGrad(["#10B981", "#06B6D4", "#6366F1", "#A855F7"]);
+  else if (id === "lava") multiGrad(["#B91C1C", "#EF4444", "#F97316", "#FACC15"]);
+  else if (id === "ice") multiGrad(["#1D4ED8", "#0EA5E9", "#BAE6FD", "#FFFFFF"]);
+  else if (id === "matrix") {
+    for (const k of APP.keys) {
+      const hi = ["KeyW","KeyA","KeyS","KeyD","Space","Enter","Escape"].includes(k.code) || k.code.startsWith("Numpad");
+      customColors.set(k.index, hi ? "#00FF41" : "#063B14");
+    }
+  } else if (id === "vapor") multiGrad(["#FF66C4", "#C084FC", "#38BDF8"]);
+  else if (id === "night") {
+    for (const k of APP.keys) {
+      const hi = ["Enter","Backspace","Escape","Space"].includes(k.code);
+      customColors.set(k.index, hi ? "#FFF3D6" : "#8A4B08");
+    }
+  }
+  renderRgbKeyboard();
+  saveCustomLight(true);
+}
+
+async function loadCustomSlot(slot, silent = false) {
+  customSlot = slot;
+  document.getElementById("btnSlot0").classList.toggle("active-tool", slot === 0);
+  document.getElementById("btnSlot1").classList.toggle("active-tool", slot === 1);
+  try {
+    const d = await (await fetch(`/api/light/custom?slot=${slot}`)).json();
+    if (d.ok && Array.isArray(d.colors)) {
+      customColors.clear();
+      d.colors.forEach((rgb, idx) => {
+        customColors.set(idx, rgbToHex(rgb[0], rgb[1], rgb[2]).toUpperCase());
+      });
+      renderRgbKeyboard();
+      if (!silent) toast(`Özel Slot ${slot + 1} klavyeden okundu`);
+    }
+  } catch {}
+}
+
+async function saveCustomLight(activate = true) {
+  const parts = [];
+  for (const k of APP.keys) {
+    const hex = (customColors.get(k.index) || "#000000").replace("#", "");
+    parts.push(`${k.index}:${hex}`);
+  }
+  const br = Number(document.getElementById("rngBright").value);
+  const r = await postForm("/api/light/custom", {
+    slot: customSlot,
+    activate: activate ? "1" : "0",
+    brightness: br,
+    colors: parts.join(",")
+  });
+  if (r.ok) {
+    if (activate) {
+      APP.light.mode = 10;
+      APP.light.power = 0;
+      renderLightUI();
+    }
+    toast(`Özel Slot ${customSlot + 1} klavyeye uygulandı!`);
+  } else {
+    toast(r.err || "Özel RGB yazılamadı", true);
+  }
+}
+
+/* AUTO PROFILE (PROGRAMS & GAMES) */
+let runningWindows = [];
+
+function renderAutoUI() {
+  document.getElementById("chkAutoOn").checked = !!APP.auto.otomatik;
+  document.getElementById("selAutoMode").value = APP.auto.mod || "oyun_acikken";
+  document.getElementById("selDesktopProf").value = String(APP.auto.masaustuProfil || 1);
+  document.getElementById("chkStartup").checked = !!APP.auto.startup;
+
+  const box = document.getElementById("gameList");
+  box.innerHTML = "";
+  const list = APP.auto.oyunlar || [];
+  if (!list.length) {
+    box.innerHTML = `<div style="color:var(--muted);font-size:12px;padding:10px">Henüz kural yok. Yukarıdan program veya oyun ekleyebilirsin.</div>`;
+    return;
+  }
+  list.forEach((g, idx) => {
+    const mode = g.mode || "genel";
+    const row = document.createElement("div");
+    row.className = "list-item";
+    row.innerHTML = `
+      <div style="font-family:Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1" title="${g.exe}">${g.exe}</div>
+      <div class="btn-row" style="flex-wrap:nowrap">
+        <select onchange="APP.auto.oyunlar[${idx}].profile=Number(this.value);saveAutoConfig()">
+          ${[1,2,3,4].map(n => `<option value="${n}" ${g.profile===n?"selected":""}>Profil ${n}</option>`).join("")}
+        </select>
+        <select onchange="APP.auto.oyunlar[${idx}].mode=this.value;saveAutoConfig()" title="Ne zaman bu profile geçilsin?">
+          <option value="on_planda" ${mode==="on_planda"?"selected":""}>Ön Planda</option>
+          <option value="acikken" ${mode==="acikken"?"selected":""}>Açıkken</option>
+          <option value="genel" ${mode==="genel"?"selected":""}>Genel Mod</option>
+        </select>
+        <button class="btn sm" style="padding:4px 7px" title="Yukarı taşı" onclick="moveRule(${idx},-1)">↑</button>
+        <button class="btn sm" style="padding:4px 7px" title="Aşağı taşı" onclick="moveRule(${idx},1)">↓</button>
+        <button class="btn danger sm" onclick="APP.auto.oyunlar.splice(${idx},1);renderAutoUI();saveAutoConfig()">Sil</button>
+      </div>`;
+    box.appendChild(row);
+  });
+}
+
+function moveRule(idx, delta) {
+  const list = APP.auto.oyunlar || [];
+  const next = idx + delta;
+  if (next < 0 || next >= list.length) return;
+  const tmp = list[idx];
+  list[idx] = list[next];
+  list[next] = tmp;
+  renderAutoUI();
+  saveAutoConfig();
+}
+
+function addGameRule(customExe, customProf, customMode) {
+  const exe = (customExe !== undefined ? customExe : document.getElementById("inpGameExe").value).trim().toLowerCase();
+  const profile = customProf !== undefined ? customProf : Number(document.getElementById("selGameProf").value);
+  const mode = customMode !== undefined ? customMode : document.getElementById("selGameRuleMode").value;
+  if (!exe) return;
+  const full = exe.endsWith(".exe") ? exe : exe + ".exe";
+  const existing = (APP.auto.oyunlar || []).find(g => g.exe === full);
+  if (existing) {
+    existing.profile = profile;
+    existing.mode = mode;
+  } else {
+    APP.auto.oyunlar.unshift({ exe: full, profile, mode });
+  }
+  if (customExe === undefined) document.getElementById("inpGameExe").value = "";
+  renderAutoUI();
+  saveAutoConfig(true);
+}
+
+function quickAddApp(exe, prof, mode) {
+  addGameRule(exe, prof, mode);
+}
+
+async function browseExeFile() {
+  toast("Dosya seçici açılıyor...");
+  try {
+    const r = await postForm("/api/browse-exe", {});
+    if (r.ok && r.exe) {
+      document.getElementById("inpGameExe").value = r.exe;
+      document.getElementById("selGameRuleMode").value = "on_planda";
+      toast(`Seçildi: ${r.exe} — Profil seçip Ekle'ye bas`);
+    }
+  } catch {}
+}
+
+async function saveAutoConfig(showMsg = false) {
+  const oyunlarStr = (APP.auto.oyunlar || []).map(g => `${g.exe}=${g.profile}:${g.mode || "genel"}`).join("\n");
+  const r = await postForm("/api/auto", {
+    otomatik: document.getElementById("chkAutoOn").checked ? "1" : "0",
+    mod: document.getElementById("selAutoMode").value,
+    masaustuProfil: document.getElementById("selDesktopProf").value,
+    startup: document.getElementById("chkStartup").checked ? "1" : "0",
+    oyunlar: oyunlarStr
+  });
+  if (r.ok) {
+    if (showMsg) toast("Program & oyun profil kuralları kaydedildi");
+  } else {
+    toast(r.err || "Kaydedilemedi", true);
+  }
+}
+
+async function openRunningModal() {
+  document.getElementById("runModal").classList.add("open");
+  document.getElementById("runFilter").value = "";
+  document.getElementById("runList").innerHTML = `<div style="color:var(--muted)">Yükleniyor...</div>`;
+  const d = await (await fetch("/api/running")).json();
+  runningWindows = d.windows || [];
+  runningExes = d.exes || [];
+  renderRunningList();
+}
+function closeRunningModal() { document.getElementById("runModal").classList.remove("open"); }
+function renderRunningList() {
+  const q = document.getElementById("runFilter").value.trim().toLowerCase();
+  const box = document.getElementById("runList");
+  box.innerHTML = "";
+  const shown = new Set();
+
+  if (runningWindows.length) {
+    const hdr = document.createElement("div");
+    hdr.style.cssText = "font-size:11px;font-weight:700;color:#93c5fd;margin:2px 0 4px";
+    hdr.textContent = "AÇIK PENCERELER (ÖNERİLEN — Ön Planda olarak eklenir)";
+    box.appendChild(hdr);
+    for (const w of runningWindows) {
+      if (q && !w.exe.includes(q) && !w.title.toLowerCase().includes(q)) continue;
+      shown.add(w.exe);
+      const row = document.createElement("div");
+      row.className = "list-item";
+      row.innerHTML = `
+        <div style="overflow:hidden;flex:1">
+          <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${w.title.replace(/</g,"&lt;")}</div>
+          <div style="font-family:Consolas,monospace;font-size:11px;color:var(--muted)">${w.exe}</div>
+        </div>
+        <button class="btn primary sm">Ekle</button>`;
+      row.querySelector("button").onclick = () => {
+        const prof = Number(document.getElementById("selGameProf").value) || 3;
+        addGameRule(w.exe, prof, "on_planda");
+        closeRunningModal();
+      };
+      box.appendChild(row);
+    }
+  }
+
+  const hdr2 = document.createElement("div");
+  hdr2.style.cssText = "font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 4px";
+  hdr2.textContent = "DİĞER ÇALIŞAN İŞLEMLER";
+  box.appendChild(hdr2);
+  for (const exe of runningExes) {
+    if (shown.has(exe)) continue;
+    if (q && !exe.includes(q)) continue;
+    const row = document.createElement("div");
+    row.className = "list-item";
+    row.innerHTML = `<span style="font-family:Consolas,monospace;font-size:12px">${exe}</span><button class="btn sm">Ekle</button>`;
+    row.querySelector("button").onclick = () => {
+      const prof = Number(document.getElementById("selGameProf").value) || 2;
+      addGameRule(exe, prof, "on_planda");
+      closeRunningModal();
+    };
+    box.appendChild(row);
+  }
+}
+
+window.addEventListener("beforeunload", () => {
+  if (document.getElementById("chkTravelTest").checked) {
+    navigator.sendBeacon("/api/travel-test", "active=0");
+  }
+});
+
+/* === AURORA LIVE LAYERED RGB === */
+const AURORA_MODES = [
+  { id: "audio_bars", name: "🎵 Ses Ekolayzırı" },
+  { id: "audio_wave", name: "🌊 Bass Nabız" },
+  { id: "ambilight",  name: "🖥️ Ekran Ambilight" },
+  { id: "plasma",     name: "🌌 Kuzey Işıkları" },
+  { id: "rainbow",    name: "🌈 Gökkuşağı Dalga" },
+  { id: "matrix",     name: "💚 Matrix Yağmuru" },
+  { id: "fire",       name: "🔥 Ateş & Köz" },
+  { id: "breathing",  name: "💨 Çift Renk Nefes" },
+  { id: "solid",      name: "🎨 Sabit Renk" },
+  { id: "off",        name: "⬛ Kapalı (Sadece Katman)" }
+];
+let aurBaseMode = "audio_bars";
+let aurPollTimer = null;
+let aurUiReady = false;
+let aurKeyEls = new Map();
+
+function rgbArrToHex(a) {
+  if (!a || a.length < 3) return "#00e5ff";
+  return "#" + a.map(v => Math.max(0, Math.min(255, v|0)).toString(16).padStart(2, "0")).join("");
+}
+
+function initAuroraUI() {
+  if (!aurUiReady) {
+    const grid = document.getElementById("aurBaseGrid");
+    grid.innerHTML = "";
+    for (const m of AURORA_MODES) {
+      const b = document.createElement("button");
+      b.className = "fx-btn";
+      b.dataset.am = m.id;
+      b.textContent = m.name;
+      b.onclick = () => {
+        aurBaseMode = m.id;
+        syncAurBaseButtons();
+        pushAuroraConfig();
+      };
+      grid.appendChild(b);
+    }
+    aurUiReady = true;
+  }
+  buildAuroraCanvas();
+  syncAurBaseButtons();
+}
+
+function buildAuroraCanvas() {
+  const cv = document.getElementById("auroraCanvas");
+  if (!cv || !APP.keys.length || aurKeyEls.size === APP.keys.length) return;
+  cv.innerHTML = "";
+  aurKeyEls.clear();
+  for (const k of APP.keys) {
+    const el = document.createElement("div");
+    el.className = "aur-key";
+    el.style.left = k.x + "px";
+    el.style.top = k.y + "px";
+    el.style.width = k.w + "px";
+    el.style.height = k.h + "px";
+    el.textContent = k.name;
+    cv.appendChild(el);
+    aurKeyEls.set(k.index, el);
+  }
+}
+
+function syncAurBaseButtons() {
+  document.querySelectorAll("#aurBaseGrid .fx-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.am === aurBaseMode);
+  });
+  const isAud = aurBaseMode === "audio_bars" || aurBaseMode === "audio_wave";
+  document.getElementById("aurAudioRow").style.display = isAud ? "" : "none";
+  document.getElementById("aurAmbiRow").style.display = aurBaseMode === "ambilight" ? "" : "none";
+}
+
+function syncAurLabels() {
+  document.getElementById("aurBrVal").textContent = document.getElementById("aurBr").value + "%";
+  document.getElementById("aurSpdVal").textContent = document.getElementById("aurSpd").value + "%";
+  document.getElementById("aurGainVal").textContent = document.getElementById("aurGain").value + "%";
+  document.getElementById("aurSatVal").textContent = document.getElementById("aurSat").value + "%";
+}
+
+function applyAuroraStateToUI(d, syncControls) {
+  if (!d || !d.ok) return;
+  const fpsEl = document.getElementById("aurStatFps");
+  if (d.running) {
+    fpsEl.textContent = `● Canlı · ${d.actualFps || d.config.fps} FPS`;
+    fpsEl.classList.add("live");
+  } else {
+    fpsEl.textContent = "Kapalı";
+    fpsEl.classList.remove("live");
+  }
+  document.getElementById("aurStatAudio").textContent = d.audioOk ? `🎵 Ses %${d.audioPeak}` : "🎵 Bekliyor";
+  document.getElementById("aurStatCpu").textContent = `CPU %${d.cpuPct}`;
+  document.getElementById("aurStatRam").textContent = `RAM %${d.ramPct}`;
+
+  if (syncControls && d.config) {
+    const c = d.config;
+    document.getElementById("chkAurEnable").checked = !!d.running;
+    aurBaseMode = c.baseMode || "audio_bars";
+    document.getElementById("aurBr").value = c.brightness || 95;
+    document.getElementById("aurSpd").value = c.speed || 100;
+    document.getElementById("aurGain").value = c.audioGain || 135;
+    document.getElementById("aurAudPal").value = c.audioPalette || "neon";
+    document.getElementById("aurSat").value = c.ambilightSat || 165;
+    document.getElementById("aurC1").value = rgbArrToHex(c.color1);
+    document.getElementById("aurC2").value = rgbArrToHex(c.color2);
+    document.getElementById("aurFps").value = String(c.fps || 30);
+    document.getElementById("aurSysBar").value = c.sysBar || "cpu";
+    document.getElementById("aurGamePreset").value = c.gamingPreset || "wasd";
+    document.getElementById("aurGameColor").value = rgbArrToHex(c.gamingColor);
+    document.getElementById("chkAurShortcut").checked = !!c.shortcutOverlay;
+    document.getElementById("aurCapsColor").value = rgbArrToHex(c.capsColor);
+    document.getElementById("chkAurReactive").checked = !!c.reactiveOverlay;
+    document.getElementById("aurReactColor").value = rgbArrToHex(c.reactiveColor);
+    syncAurLabels();
+    syncAurBaseButtons();
+  }
+
+  buildAuroraCanvas();
+  if (d.colors && aurKeyEls.size > 0) {
+    for (const [idx, el] of aurKeyEls.entries()) {
+      const rgb = d.colors[idx];
+      if (!d.running || !rgb) {
+        el.style.background = "#0b0f18";
+        el.style.borderColor = "#243045";
+        el.style.boxShadow = "none";
+      } else {
+        const [r, g, b] = rgb;
+        const lit = r + g + b > 24;
+        el.style.background = lit ? `rgb(${r},${g},${b})` : "#0b0f18";
+        el.style.borderColor = lit ? `rgba(${r},${g},${b},0.9)` : "#243045";
+        el.style.boxShadow = lit ? `0 0 10px rgba(${r},${g},${b},0.45)` : "none";
+      }
+    }
+  }
+}
+
+async function pollAuroraOnce(syncControls = false) {
+  try {
+    const d = await (await fetch("/api/aurora")).json();
+    applyAuroraStateToUI(d, syncControls);
+  } catch {}
+}
+
+function startAuroraPoll() {
+  stopAuroraPoll();
+  aurPollTimer = setInterval(() => pollAuroraOnce(false), 90);
+}
+
+function stopAuroraPoll() {
+  if (aurPollTimer) {
+    clearInterval(aurPollTimer);
+    aurPollTimer = null;
+  }
+}
+
+async function pushAuroraConfig(showToast = false) {
+  syncAurLabels();
+  syncAurBaseButtons();
+  const payload = {
+    enabled: document.getElementById("chkAurEnable").checked ? "1" : "0",
+    baseMode: aurBaseMode,
+    fps: document.getElementById("aurFps").value,
+    brightness: document.getElementById("aurBr").value,
+    speed: document.getElementById("aurSpd").value,
+    color1: document.getElementById("aurC1").value,
+    color2: document.getElementById("aurC2").value,
+    audioPalette: document.getElementById("aurAudPal").value,
+    audioGain: document.getElementById("aurGain").value,
+    ambilightSat: document.getElementById("aurSat").value,
+    sysBar: document.getElementById("aurSysBar").value,
+    gamingPreset: document.getElementById("aurGamePreset").value,
+    gamingColor: document.getElementById("aurGameColor").value,
+    shortcutOverlay: document.getElementById("chkAurShortcut").checked ? "1" : "0",
+    capsColor: document.getElementById("aurCapsColor").value,
+    reactiveOverlay: document.getElementById("chkAurReactive").checked ? "1" : "0",
+    reactiveColor: document.getElementById("aurReactColor").value
+  };
+  const r = await postForm("/api/aurora", payload);
+  if (r.ok) {
+    applyAuroraStateToUI(r, false);
+    if (showToast) toast(r.running ? "✨ Aurora Canlı RGB başlatıldı!" : "Aurora kapatıldı — klavye normal ışığına döndü");
+  } else {
+    document.getElementById("chkAurEnable").checked = false;
+    toast(r.err || "Aurora başlatılamadı", true);
+  }
+}
+
+function applyAuroraCombo(id) {
+  document.getElementById("chkAurEnable").checked = true;
+  if (id === "music_fps") {
+    aurBaseMode = "audio_bars";
+    document.getElementById("aurAudPal").value = "neon";
+    document.getElementById("aurGain").value = 140;
+    document.getElementById("aurSysBar").value = "cpu";
+    document.getElementById("aurGamePreset").value = "wasd";
+    document.getElementById("aurGameColor").value = "#ffffff";
+    document.getElementById("chkAurShortcut").checked = true;
+    document.getElementById("chkAurReactive").checked = true;
+  } else if (id === "ambilight") {
+    aurBaseMode = "ambilight";
+    document.getElementById("aurSat").value = 175;
+    document.getElementById("aurSysBar").value = "off";
+    document.getElementById("aurGamePreset").value = "off";
+    document.getElementById("chkAurShortcut").checked = true;
+    document.getElementById("chkAurReactive").checked = true;
+  } else if (id === "northern") {
+    aurBaseMode = "plasma";
+    document.getElementById("aurSpd").value = 100;
+    document.getElementById("aurSysBar").value = "cpu";
+    document.getElementById("aurGamePreset").value = "wasd";
+    document.getElementById("aurGameColor").value = "#ffffff";
+    document.getElementById("chkAurShortcut").checked = true;
+    document.getElementById("chkAurReactive").checked = true;
+  } else if (id === "work") {
+    aurBaseMode = "off";
+    document.getElementById("aurSysBar").value = "ram";
+    document.getElementById("aurGamePreset").value = "off";
+    document.getElementById("chkAurShortcut").checked = true;
+    document.getElementById("chkAurReactive").checked = true;
+    document.getElementById("aurReactColor").value = "#38bdf8";
+  }
+  pushAuroraConfig(true);
+}
+
+/* === SYSTEM & WINDOWS STARTUP === */
+async function loadSystemCfg() {
+  try {
+    const d = await (await fetch("/api/system")).json();
+    if (!d.ok) return;
+    applySystemToUI(d);
+  } catch {}
+}
+
+function applySystemToUI(d) {
+  document.getElementById("chkSysStartup").checked = !!d.startup;
+  document.getElementById("chkStartup").checked = !!d.startup;
+  document.getElementById("selSysStartWin").value = d.startupWindow ? "1" : "0";
+  document.getElementById("selSysStartProf").value = String(d.startupProfile || 0);
+  document.getElementById("chkSysAurAuto").checked = !!d.auroraAutoStart;
+  document.getElementById("chkSysAutoUpd").checked = d.autoUpdate !== false;
+  if (d.version) document.getElementById("updVerPill").textContent = "v" + d.version;
+  document.getElementById("sysExePath").textContent = d.exePath || "—";
+  document.getElementById("sysCfgPath").textContent = d.configPath || "—";
+  const rc = document.getElementById("sysRunCmd");
+  rc.textContent = d.startupCmd ? d.startupCmd : "Kapalı";
+  rc.style.color = d.startupCmd ? "#86efac" : "#94a3b8";
+  refreshUpdateStatus();
+}
+
+async function saveSystemCfg(field) {
+  const payload = {
+    startup: document.getElementById("chkSysStartup").checked ? "1" : "0",
+    startupWindow: document.getElementById("selSysStartWin").value,
+    startupProfile: document.getElementById("selSysStartProf").value,
+    auroraAutoStart: document.getElementById("chkSysAurAuto").checked ? "1" : "0",
+    autoUpdate: document.getElementById("chkSysAutoUpd").checked ? "1" : "0"
+  };
+  const r = await postForm("/api/system", payload);
+  if (r.ok) {
+    applySystemToUI(r);
+    if (field === "startup") {
+      toast(r.startup ? "Windows başlangıcına eklendi!" : "Windows başlangıcından kaldırıldı");
+    } else {
+      toast("Sistem ayarı kaydedildi");
+    }
+  } else {
+    toast(r.err || "Kaydedilemedi", true);
+  }
+}
+
+function renderUpdateInfo(u) {
+  if (!u || !u.ok) return;
+  const pill = document.getElementById("updVerPill");
+  const hdrBtn = document.getElementById("btnHdrUpdate");
+  const instBtn = document.getElementById("btnInstallUpd");
+  const txt = document.getElementById("updStatusText");
+  const notes = document.getElementById("updNotesBox");
+
+  pill.textContent = "v" + u.currentVersion;
+  if (u.available) {
+    hdrBtn.style.display = "";
+    hdrBtn.textContent = `✨ v${u.latestVersion} Hazır`;
+    instBtn.style.display = "";
+    instBtn.textContent = `⬇️ v${u.latestVersion} İndir ve Yeniden Başlat`;
+    txt.textContent = `Yeni sürüm bulundu: v${u.latestVersion} (mevcut: v${u.currentVersion})`;
+    txt.style.color = "#86efac";
+    if (u.notes) {
+      notes.style.display = "";
+      notes.textContent = u.notes;
+    }
+  } else {
+    hdrBtn.style.display = "none";
+    instBtn.style.display = "none";
+    notes.style.display = "none";
+    if (u.lastErr) {
+      txt.textContent = "Hata: " + u.lastErr;
+      txt.style.color = "#fca5a5";
+    } else if (u.checked) {
+      txt.textContent = `En güncel sürüm kurulu (v${u.currentVersion})`;
+      txt.style.color = "#86efac";
+    }
+  }
+}
+
+async function refreshUpdateStatus() {
+  try {
+    const u = await (await fetch("/api/update")).json();
+    renderUpdateInfo(u);
+  } catch {}
+}
+
+async function checkForUpdates() {
+  const btn = document.getElementById("btnCheckUpd");
+  const txt = document.getElementById("updStatusText");
+  btn.disabled = true;
+  txt.textContent = "GitHub kontrol ediliyor...";
+  txt.style.color = "var(--muted)";
+  try {
+    const u = await postForm("/api/update/check", {});
+    renderUpdateInfo(u);
+    if (u.available) toast(`Yeni sürüm hazır: v${u.latestVersion}`);
+    else if (!u.lastErr) toast("Zaten en güncel sürümü kullanıyorsun");
+  } catch {
+    txt.textContent = "Bağlantı hatası";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function installUpdateNow() {
+  const btn = document.getElementById("btnInstallUpd");
+  btn.disabled = true;
+  btn.textContent = "İndiriliyor & doğrulanıyor...";
+  toast("Güncelleme indiriliyor, birazdan yeniden başlayacak...");
+  try {
+    const r = await postForm("/api/update/install", {});
+    if (r.ok) {
+      toast(`v${r.version} indirildi! Program yeniden başlatılıyor...`);
+      setTimeout(() => window.close(), 900);
+    } else {
+      toast(r.err || "Güncelleme başarısız", true);
+      btn.disabled = false;
+      btn.textContent = "⬇️ Güncelle ve Yeniden Başlat";
+    }
+  } catch {
+    toast("Güncelleme başlatıldı, yeniden açılıyor...");
+  }
+}
+
+async function sysAction(action) {
+  const r = await postForm("/api/system", { action });
+  if (r.ok) {
+    if (action === "desktop_shortcut") toast("Masaüstüne kısayol eklendi!");
+    else if (action === "startmenu_shortcut") toast("Başlat Menüsüne eklendi!");
+    else if (action === "open_folder") toast("Program klasörü açıldı");
+  } else {
+    toast(r.err || "İşlem başarısız", true);
+  }
+}
+
+syncTriggerLabels();
+loadState(false);
+setTimeout(refreshUpdateStatus, 1800);
+</script>
+</body>
+</html>

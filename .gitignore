@@ -1,0 +1,6 @@
+/target/
+/dist/*.exe
+/dist/*.ini
+*.old.exe
+*.new.exe
+*.pdb
