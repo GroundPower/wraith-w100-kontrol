@@ -1307,10 +1307,14 @@ async function loadState(showMsg = false) {
 
     renderProfileBar();
     renderKeyboard();
+    syncTriggerControlsFromProfile();
     renderPollCards();
     renderLightUI();
     renderSocdUI();
     renderAutoUI();
+    if (customLoadedOnce && APP.connected) {
+      loadCustomSlot(customSlot, true);
+    }
     if (showMsg) toast("Klavye ayarları güncellendi");
   } catch (e) {
     toast("Bağlantı hatası", true);
@@ -1377,10 +1381,47 @@ async function pollLiveProfile() {
 async function switchProfile(p) {
   const r = await postForm("/api/profile", { profile: p });
   if (r.ok) {
-    toast(`Profil ${p} aktif edildi`);
-    setTimeout(() => loadState(false), 180);
+    APP.profile = p;
+    renderProfileBar();
+    toast(`Profil ${p} aktif edildi — ayarlar okunuyor...`);
+    setTimeout(() => loadState(false), 320);
   } else {
     toast(r.err || "Profil değiştirilemedi", true);
+  }
+}
+
+function loadKeyIntoTriggerControls(idx) {
+  const tr = APP.triggers.get(idx);
+  if (!tr) return;
+  document.getElementById("rngTravel").value = Math.max(10, Math.min(APP.maxTravel, tr.travel || 150));
+  const isRt = tr.mode === 0x0C || tr.mode === 0x0D;
+  document.getElementById("chkRt").checked = isRt;
+  document.getElementById("chkSep").checked = tr.mode !== 0x0C;
+  document.getElementById("rngPress").value = Math.max(1, Math.min(200, tr.press || 20));
+  document.getElementById("rngRelease").value = Math.max(1, Math.min(200, tr.release || 20));
+  syncTriggerLabels();
+}
+
+function syncTriggerControlsFromProfile() {
+  if (!APP.triggers || APP.triggers.size === 0) return;
+  if (APP.selected.size > 0) {
+    const firstIdx = APP.selected.values().next().value;
+    loadKeyIntoTriggerControls(firstIdx);
+    return;
+  }
+  // Hic tus secili degilse: yeni profilde RT acik ilk tusu (or. W), yoksa ilk tusu goster
+  let pick = null;
+  for (const [idx, tr] of APP.triggers.entries()) {
+    if (tr.mode === 0x0C || tr.mode === 0x0D) {
+      pick = idx;
+      break;
+    }
+  }
+  if (pick === null) {
+    pick = APP.triggers.has(46) ? 46 : APP.triggers.keys().next().value;
+  }
+  if (pick !== undefined && pick !== null) {
+    loadKeyIntoTriggerControls(pick);
   }
 }
 
@@ -1410,17 +1451,8 @@ function toggleKeySelect(idx) {
   const el = document.querySelector(`.key-cap[data-index="${idx}"]`);
   if (el) el.classList.toggle("selected", APP.selected.has(idx));
   // Ilk secili tusun degerlerini slider'lara yukle
-  if (APP.selected.size === 1) {
-    const tr = APP.triggers.get(idx);
-    if (tr) {
-      document.getElementById("rngTravel").value = Math.max(10, Math.min(APP.maxTravel, tr.travel || 150));
-      const isRt = tr.mode === 0x0C || tr.mode === 0x0D;
-      document.getElementById("chkRt").checked = isRt;
-      document.getElementById("chkSep").checked = tr.mode !== 0x0C;
-      document.getElementById("rngPress").value = Math.max(1, Math.min(200, tr.press || 20));
-      document.getElementById("rngRelease").value = Math.max(1, Math.min(200, tr.release || 20));
-      syncTriggerLabels();
-    }
+  if (APP.selected.size >= 1) {
+    loadKeyIntoTriggerControls(APP.selected.has(idx) ? idx : APP.selected.values().next().value);
   }
   updateSelectionUI();
 }
@@ -1432,12 +1464,14 @@ function updateSelectionUI() {
 function selectAll() {
   APP.keys.forEach(k => APP.selected.add(k.index));
   document.querySelectorAll(".key-cap").forEach(el => el.classList.add("selected"));
+  syncTriggerControlsFromProfile();
   updateSelectionUI();
 }
 
 function clearSelection() {
   APP.selected.clear();
   document.querySelectorAll(".key-cap").forEach(el => el.classList.remove("selected"));
+  syncTriggerControlsFromProfile();
   updateSelectionUI();
 }
 
@@ -1453,6 +1487,7 @@ function selectPresetKeys(kind) {
       if (el) el.classList.add("selected");
     }
   }
+  syncTriggerControlsFromProfile();
   updateSelectionUI();
 }
 

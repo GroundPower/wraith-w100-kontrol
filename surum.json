@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.4",
-  "etiket": "v1.0.4",
+  "surum": "1.0.5",
+  "etiket": "v1.0.5",
   "tarih": "2026-12-06",
-  "sha256": "ff7d32d9e6ff0fcc305409840f4cb644a49f3a56f125fd9d36ec782ee82cc716",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.4/wraith-profil.exe",
-  "notlar": "Terimler & Rehber sekmesine milimetre milimetre Ascent Mid 1v1 ornek senaryosu eklendi."
+  "sha256": "8c7cf5426d4e685c97255904a953270f18a659978cccee2f450d5a0428e7bf21",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.5/wraith-profil.exe",
+  "notlar": "Profil degistiginde tum Tetikleme/RT kaydiricilari, kutucuklar, Dead Band, SOCD ve Ozel RGB haritasi yeni profilin degerleriyle aninda guncellenir."
 }
