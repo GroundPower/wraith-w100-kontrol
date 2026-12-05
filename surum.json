@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.0",
-  "etiket": "v1.0.0",
+  "surum": "1.0.1",
+  "etiket": "v1.0.1",
   "tarih": "2026-12-05",
-  "sha256": "87b791072eb889c83a8eeb326d27c2fb078354dfa523d79b9ddc6357f5776923",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.0/wraith-profil.exe",
-  "notlar": "İlk sürüm: Wraith W100 tam çevrimdışı kontrol merkezi (Tetikleme & Rapid Trigger, Ölü Bölge, 8000 Hz, Kalibrasyon, SOCD/Snap Tap, Tuş Bazlı RGB Stüdyo, Aurora Canlı RGB Motoru, Program & Oyun Bazlı Otomatik Profil, Windows Başlangıç ve GitHub Otomatik Güncelleme)."
+  "sha256": "ead481f388bfc5d2174cfcf7d03163e54c73cfe58cae270bac4827ab1763b1ca",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.1/wraith-profil.exe",
+  "notlar": "SOCD / Snap Tap model numarasi duzeltmesi (0=Son Basilan/Snap Tap) + SOCD ekle/sil aninda kayit."
 }

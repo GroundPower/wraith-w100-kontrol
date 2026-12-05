@@ -1,6 +1,6 @@
 [package]
 name = "wraith-profil"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Wraith W100 manyetik klavye için otomatik oyun profil değiştirici"
 

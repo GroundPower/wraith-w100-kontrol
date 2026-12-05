@@ -585,7 +585,7 @@ fn api_set_socd_pairs(body: &str) -> String {
             let ps: Vec<&str> = item.split(':').collect();
             if ps.len() == 4 {
                 let en = ps[0] == "1";
-                let model = ps[1].parse::<u8>().unwrap_or(1).clamp(1, 4);
+                let model = ps[1].parse::<u8>().unwrap_or(0).min(3);
                 let k1 = ps[2].parse::<u8>().unwrap_or(0);
                 let k2 = ps[3].parse::<u8>().unwrap_or(0);
                 if k1 != 0 && k2 != 0 && k1 != k2 && pairs.len() < 20 {

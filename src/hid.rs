@@ -74,7 +74,7 @@ impl Default for LightState {
 #[derive(Debug, Clone, Copy)]
 pub struct SocdPair {
     pub enabled: bool,
-    pub model: u8, // 1=Son basilan, 2=Key1 oncelikli, 3=Key2 oncelikli, 4=Notr
+    pub model: u8, // 0=Son basilan (Snap Tap), 1=Key1 oncelikli, 2=Key2 oncelikli, 3=Notr
     pub key1_hid: u8,
     pub key2_hid: u8,
 }
@@ -908,14 +908,18 @@ impl HidSession {
         for p in pkts {
             for slot in 0..10 {
                 let off = 6 + slot * 4;
-                let en = p[off] != 0;
+                let state_b = p[off];
+                let en = state_b != 0;
                 let model = p[off + 1];
                 let k1 = p[off + 2];
                 let k2 = p[off + 3];
-                if k1 != 0 && k2 != 0 && (en || model != 0) {
+                if state_b == 0x07 && model == 0xFF && k1 == 0xFF && k2 == 0xFF {
+                    continue;
+                }
+                if en && k1 != 0 && k2 != 0 {
                     pairs.push(SocdPair {
                         enabled: en,
-                        model: if (1..=4).contains(&model) { model } else { 1 },
+                        model: model.min(3),
                         key1_hid: k1,
                         key2_hid: k2,
                     });
@@ -949,7 +953,7 @@ impl HidSession {
                 if let Some(pair) = pairs.get(idx) {
                     let off = 6 + slot * 4;
                     pkt[off] = if pair.enabled { 0x01 } else { 0x00 };
-                    pkt[off + 1] = pair.model.clamp(1, 4);
+                    pkt[off + 1] = pair.model.min(3);
                     pkt[off + 2] = pair.key1_hid;
                     pkt[off + 3] = pair.key2_hid;
                 }

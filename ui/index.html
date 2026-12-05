@@ -523,10 +523,10 @@
             <span style="color:var(--muted)">+</span>
             <select id="selSocdK2"></select>
             <select id="selSocdModel">
-              <option value="1">Model 1: Son Basılan Öncelikli (Snap Tap)</option>
-              <option value="2">Model 2: 1. Tuş Öncelikli</option>
-              <option value="3">Model 3: 2. Tuş Öncelikli</option>
-              <option value="4">Model 4: Nötr (İkisi de Kesilir)</option>
+              <option value="0">Model 1: Son Basılan Öncelikli (Snap Tap)</option>
+              <option value="1">Model 2: 1. Tuş Öncelikli</option>
+              <option value="2">Model 3: 2. Tuş Öncelikli</option>
+              <option value="3">Model 4: Nötr (İkisi de Kesilir)</option>
             </select>
             <button class="btn primary sm" onclick="addSocdCustom()">Çift Ekle</button>
           </div>
@@ -1425,7 +1425,7 @@ function renderSocdUI() {
   }
   const box = document.getElementById("socdList");
   box.innerHTML = "";
-  const modelNames = { 1: "Son Basılan Öncelikli (Snap Tap)", 2: "1. Tuş Öncelikli", 3: "2. Tuş Öncelikli", 4: "Nötr (İkisi de Kesilir)" };
+  const modelNames = { 0: "Son Basılan Öncelikli (Snap Tap)", 1: "1. Tuş Öncelikli", 2: "2. Tuş Öncelikli", 3: "Nötr (İkisi de Kesilir)" };
   if (!APP.socd.pairs.length) {
     box.innerHTML = `<div style="color:var(--muted);font-size:12px">Henüz SOCD çifti eklenmemiş. Yukarıdan hızlıca A + D ekleyebilirsin.</div>`;
     return;
@@ -1440,9 +1440,9 @@ function renderSocdUI() {
       </div>
       <div class="btn-row">
         <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer">
-          <input type="checkbox" ${p.enabled ? "checked" : ""} onchange="APP.socd.pairs[${idx}].enabled=this.checked" /> Aktif
+          <input type="checkbox" ${p.enabled ? "checked" : ""} onchange="APP.socd.pairs[${idx}].enabled=this.checked;saveSocdPairs()" /> Aktif
         </label>
-        <button class="btn danger sm" onclick="APP.socd.pairs.splice(${idx},1);renderSocdUI()">Sil</button>
+        <button class="btn danger sm" onclick="APP.socd.pairs.splice(${idx},1);renderSocdUI();saveSocdPairs()">Sil</button>
       </div>`;
     box.appendChild(row);
   });
@@ -1452,8 +1452,9 @@ function addSocdPreset(k1, k2) {
   if (APP.socd.pairs.some(p => (p.key1Hid === k1 && p.key2Hid === k2) || (p.key1Hid === k2 && p.key2Hid === k1))) {
     toast("Bu çift zaten listede", true); return;
   }
-  APP.socd.pairs.push({ enabled: true, model: 1, key1Hid: k1, key2Hid: k2 });
+  APP.socd.pairs.push({ enabled: true, model: 0, key1Hid: k1, key2Hid: k2 });
   renderSocdUI();
+  saveSocdPairs();
 }
 
 function addSocdCustom() {
@@ -1463,6 +1464,7 @@ function addSocdCustom() {
   if (!k1 || !k2 || k1 === k2) { toast("İki farklı tuş seçmelisin", true); return; }
   APP.socd.pairs.push({ enabled: true, model, key1Hid: k1, key2Hid: k2 });
   renderSocdUI();
+  saveSocdPairs();
 }
 
 async function toggleSocdPower() {
