@@ -281,6 +281,11 @@ fn main() {
 
         // Arka plan oyun takip thread'i
         thread::spawn(move || {
+            // Alt+Tab ortasinda veya kisa pencere gecislerinde klavyenin gidip gelmesini onlemek icin
+            // yeni hedefin kisa sure kararli kalmasini (debounce) bekler.
+            let mut pending_target: Option<u8> = None;
+            let mut pending_ticks: u8 = 0;
+
             loop {
                 let (running, cfg_snap, cur_prof, last_target, manual_override) = {
                     let st = watcher_state.lock().unwrap();
@@ -309,6 +314,14 @@ fn main() {
                 }
 
                 if cfg_snap.otomatik {
+                    // Alt veya Win basiliyken (Alt+Tab / Win+Tab sirasinda) profil degistirme!
+                    if process::is_window_switch_key_held() {
+                        pending_target = None;
+                        pending_ticks = 0;
+                        thread::sleep(Duration::from_millis(250));
+                        continue;
+                    }
+
                     let (target, reason) = detect_desired_profile(&cfg_snap);
                     let target_changed = last_target != Some(target);
                     let should_apply = if manual_override && !target_changed {
@@ -316,6 +329,23 @@ fn main() {
                     } else {
                         cur_prof != Some(target) || target_changed
                     };
+
+                    if should_apply && cur_prof != Some(target) {
+                        // Profil degisimi gerekiyorsa en az 2 ardarda kontrol boyunca hedef sabit kalsin
+                        if pending_target == Some(target) {
+                            pending_ticks = pending_ticks.saturating_add(1);
+                        } else {
+                            pending_target = Some(target);
+                            pending_ticks = 1;
+                        }
+                        if pending_ticks < 2 {
+                            thread::sleep(Duration::from_millis(cfg_snap.kontrol_ms.min(450)));
+                            continue;
+                        }
+                    } else {
+                        pending_target = None;
+                        pending_ticks = 0;
+                    }
 
                     if should_apply {
                         let mut need_ui_refresh = false;
@@ -328,6 +358,8 @@ fn main() {
                                     st.last_auto_target = Some(target);
                                     st.manual_override = false;
                                     need_ui_refresh = true;
+                                    pending_target = None;
+                                    pending_ticks = 0;
                                 }
                                 Err(_) => {
                                     let mut st = watcher_state.lock().unwrap();

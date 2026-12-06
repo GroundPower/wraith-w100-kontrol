@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.5",
-  "etiket": "v1.0.5",
+  "surum": "1.0.6",
+  "etiket": "v1.0.6",
   "tarih": "2026-12-06",
-  "sha256": "8c7cf5426d4e685c97255904a953270f18a659978cccee2f450d5a0428e7bf21",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.5/wraith-profil.exe",
-  "notlar": "Profil degistiginde tum Tetikleme/RT kaydiricilari, kutucuklar, Dead Band, SOCD ve Ozel RGB haritasi yeni profilin degerleriyle aninda guncellenir."
+  "sha256": "ca51752991bd861121adb592b163e8cb89af761bb9e162a962a4d0ec9ab5b8a0",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.6/wraith-profil.exe",
+  "notlar": "Alt+Tab ve Win+Tab sirasinda (Alt/Win tusu basiliyken) profil degisimi ertelenir; 2 ardarda kararli kontrol (debounce) ile klavyenin kisa sure gidip gelmesi onlenir."
 }

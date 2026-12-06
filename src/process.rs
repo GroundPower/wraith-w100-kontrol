@@ -73,6 +73,19 @@ extern "system" {
     fn EnumWindows(lp_enum_func: unsafe extern "system" fn(*mut c_void, isize) -> i32, l_param: isize) -> i32;
     fn IsWindowVisible(hwnd: *mut c_void) -> i32;
     fn GetWindowTextW(hwnd: *mut c_void, lp_string: *mut u16, n_max_count: i32) -> i32;
+    fn GetAsyncKeyState(v_key: i32) -> i16;
+}
+
+/// Alt veya Win tusu basiliysa (Alt+Tab / Win+Tab pencere degistirme ortasinda) true doner.
+/// Klavye profil degisiminde USB matrisini kisa sure tazeledigi icin Alt+Tab ortasinda
+/// profil degistirmeyi engellemek adina kullanilir.
+pub fn is_window_switch_key_held() -> bool {
+    unsafe {
+        let alt = (GetAsyncKeyState(0x12) as u16 & 0x8000) != 0;  // VK_MENU (Alt)
+        let lwin = (GetAsyncKeyState(0x5B) as u16 & 0x8000) != 0; // VK_LWIN
+        let rwin = (GetAsyncKeyState(0x5C) as u16 & 0x8000) != 0; // VK_RWIN
+        alt || lwin || rwin
+    }
 }
 
 #[link(name = "comdlg32")]
