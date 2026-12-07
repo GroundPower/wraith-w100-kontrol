@@ -193,40 +193,123 @@
   .poll-hz { font-size: 18px; font-weight: 800; }
   .poll-ms { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-  .fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; }
+  .light-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 13px 16px; border-radius: 12px; margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(15,21,32,0.92), rgba(168,85,247,0.10));
+    border: 1px solid rgba(59,130,246,0.30);
+  }
+  .aurora-override-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 9px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 12px;
+    background: rgba(168,85,247,0.14); border: 1px solid rgba(168,85,247,0.42); color: #e9d5ff;
+  }
+  .quick-preset-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px;
+  }
+  .qpreset {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; cursor: pointer; text-align: left; color: var(--text);
+    transition: transform 0.14s, border-color 0.14s, background 0.14s;
+  }
+  .qpreset:hover { border-color: #60a5fa; transform: translateY(-1px); background: #141c2b; }
+  .qpreset-bar { height: 6px; border-radius: 99px; margin-bottom: 7px; }
+  .qpreset-name { font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .qpreset-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  .stage-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .stage-badge {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+    background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.35); color: #93c5fd;
+  }
+  .stage-badge.paint {
+    background: rgba(249,115,22,0.16); border-color: rgba(249,115,22,0.45); color: #fdba74;
+  }
+  .kb-stage {
+    background: linear-gradient(180deg, #0b1019, #070a10);
+    border: 1px solid #26334a; border-radius: 14px; padding: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 28px rgba(0,0,0,0.45);
+  }
+
+  .fx-cat-title {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin: 10px 0 6px;
+  }
+  .fx-cat-title:first-child { margin-top: 2px; }
+  .fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 7px; }
   .fx-btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    padding: 9px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left;
+    padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-align: left;
+    transition: border-color 0.14s, background 0.14s, transform 0.1s;
+    display: flex; align-items: center; gap: 6px;
   }
-  .fx-btn:hover { border-color: #4b628a; }
-  .fx-btn.active { background: var(--blue-soft); border-color: var(--blue); color: #93c5fd; }
+  .fx-btn:hover { border-color: #4b628a; background: #141c2b; }
+  .fx-btn.active { background: var(--blue-soft); border-color: var(--blue); color: #bfdbfe; box-shadow: 0 0 0 1px rgba(59,130,246,0.25); }
+  .fx-btn.custom-fx.active { background: rgba(249,115,22,0.16); border-color: var(--orange); color: #fed7aa; }
 
-  .swatch-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin: 10px 0 12px; }
+  .seg-group {
+    display: flex; gap: 4px; background: #090d14; padding: 3px; border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    flex: 1; background: transparent; border: 1px solid transparent; color: var(--muted);
+    padding: 6px 6px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: 0.14s; white-space: nowrap; text-align: center;
+  }
+  .seg-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .seg-btn.active { background: var(--blue); color: #fff; border-color: #60a5fa; box-shadow: 0 2px 8px rgba(59,130,246,0.35); }
+  .seg-btn.active.orange { background: var(--orange); border-color: #fb923c; box-shadow: 0 2px 8px rgba(249,115,22,0.35); }
+
+  .ctrl-block {
+    padding: 10px 12px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 10px;
+  }
+  .ctrl-block-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 700; margin-bottom: 7px; color: #dbe5f4;
+  }
+  .ctrl-block.muted-off { opacity: 0.45; pointer-events: none; }
+
+  .swatch-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0; }
   .swatch {
-    aspect-ratio: 1; border-radius: 7px; border: 2px solid rgba(255,255,255,0.12);
-    cursor: pointer; transition: transform 0.1s, border-color 0.1s;
+    aspect-ratio: 1; border-radius: 7px; border: 2px solid rgba(255,255,255,0.14);
+    cursor: pointer; transition: transform 0.1s, border-color 0.1s, box-shadow 0.1s;
   }
   .swatch:hover { transform: scale(1.12); border-color: #fff; }
-  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--blue); }
+  .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--blue), 0 0 10px rgba(255,255,255,0.35); }
 
-  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .color-dual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+  }
+  .color-pill {
+    display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+    background: #0b1019; border: 1.5px solid var(--border); border-radius: 9px; cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .color-pill.active { border-color: var(--blue); background: rgba(59,130,246,0.10); }
+  .color-pill.disabled { opacity: 0.42; pointer-events: none; }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; margin-bottom: 10px; }
   .theme-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
-    padding: 9px 11px; cursor: pointer; text-align: left; color: var(--text); transition: 0.15s;
+    padding: 8px 10px; cursor: pointer; text-align: left; color: var(--text); transition: 0.15s;
   }
   .theme-card:hover { border-color: #4b628a; transform: translateY(-1px); }
-  .theme-bar { height: 7px; border-radius: 99px; margin-bottom: 7px; }
-  .theme-name { font-size: 12px; font-weight: 700; }
+  .theme-bar { height: 6px; border-radius: 99px; margin-bottom: 6px; }
+  .theme-name { font-size: 11.5px; font-weight: 700; }
 
   .rgb-key {
     position: absolute; border-radius: 6px;
-    background: #10151f; border: 1px solid #2b3850; color: #eef2f8;
+    background: #141923; border: 1px solid #263247; color: #64748b;
     display: flex; align-items: center; justify-content: center;
-    font-size: 9px; font-weight: 700; cursor: crosshair;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    font-size: 9px; font-weight: 800; cursor: pointer; user-select: none;
     transition: transform 0.05s;
     overflow: hidden;
   }
+  .rgb-key.paint-cursor { cursor: crosshair; }
   .rgb-key:hover { transform: scale(1.06); z-index: 3; border-color: #fff !important; }
   .rgb-sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
   .rgb-mini { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--muted); }
@@ -237,7 +320,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     padding: 14px 16px; border-radius: 12px;
     background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(59,130,246,0.12), rgba(168,85,247,0.14));
-    border: 1px solid rgba(139,92,246,0.35); margin-bottom: 14px;
+    border: 1px solid rgba(139,92,246,0.35); margin-bottom: 12px;
   }
   .aurora-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .stat-chip {
@@ -246,7 +329,16 @@
     font-variant-numeric: tabular-nums;
   }
   .stat-chip.live { border-color: var(--green); color: #86efac; }
-  .aurora-fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .aur-vu-wrap {
+    width: 84px; height: 8px; background: #090d14; border: 1px solid var(--border);
+    border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px;
+  }
+  .aur-vu-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #06b6d4, #a855f7, #f43f5e);
+    transition: width 0.08s linear;
+  }
+  .aur-scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .aurora-fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; margin-bottom: 12px; }
   .layer-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
     padding: 11px 13px; margin-bottom: 9px;
@@ -256,10 +348,9 @@
   .layer-sub { font-size: 11.5px; color: var(--muted); }
   .aur-key {
     position: absolute; border-radius: 6px;
-    background: #0b0f18; border: 1px solid #243045; color: #eef2f8;
+    background: #121722; border: 1px solid #243045; color: #64748b;
     display: flex; align-items: center; justify-content: center;
-    font-size: 8.5px; font-weight: 700; pointer-events: none;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    font-size: 8.5px; font-weight: 800; pointer-events: none;
     overflow: hidden;
   }
 
@@ -548,146 +639,269 @@
 
       <!-- TAB 4: RGB LIGHTING STUDIO -->
       <section class="tab" id="tab-light">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">
-              <span>RGB Efektleri (15 Mod)</span>
-              <label class="switch" title="Klavye ışığını aç/kapat"><input type="checkbox" id="chkLightOn" checked onchange="sendLight()" /><span class="slider"></span></label>
-            </div>
-            <div class="card-desc">Tıkladığın efekt anında klavyeye uygulanır. <b>Özel (Tuş Bazlı)</b> seçerek aşağıdaki 108 tuşluk boyama stüdyosunu aktif edebilirsin.</div>
-            <div class="fx-grid" id="fxGrid"></div>
-
-            <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div class="ctrl-row" style="margin-bottom:0">
-                <div class="ctrl-head"><span>Parlaklık</span><span class="val-badge" id="lblBright">4 / 4</span></div>
-                <input type="range" id="rngBright" min="0" max="4" step="1" value="4" oninput="syncLightLabels()" onchange="sendLight()" />
+        <!-- Top Hero Bar -->
+        <div class="light-hero">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <label class="switch" title="Klavye ışığını aç/kapat">
+              <input type="checkbox" id="chkLightOn" checked onchange="sendLight()" />
+              <span class="slider"></span>
+            </label>
+            <div>
+              <div style="font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px">
+                <span>💡 Klavye RGB Stüdyosu</span>
+                <span class="stage-badge" id="lightProfBadge">Profil 1</span>
               </div>
-              <div class="ctrl-row" style="margin-bottom:0">
-                <div class="ctrl-head"><span>Efekt Hızı</span><span class="val-badge orange" id="lblSpeed">3 / 4</span></div>
-                <input type="range" class="orange" id="rngSpeed" min="0" max="4" step="1" value="3" oninput="syncLightLabels()" onchange="sendLight()" />
-              </div>
-            </div>
-
-            <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
-              <div class="ctrl-row" style="margin-bottom:0">
-                <div class="ctrl-head"><span>Efekt Yönü (6 Yön)</span></div>
-                <select id="selDir" onchange="sendLight()">
-                  <option value="0">Sağ / Varsayılan</option>
-                  <option value="1">Sol</option>
-                  <option value="2">Yukarı</option>
-                  <option value="3">Aşağı</option>
-                  <option value="4">İçe Toplanma</option>
-                  <option value="5">Dışa Yayılma</option>
-                </select>
-              </div>
-              <div class="toggle-row" style="margin-bottom:0">
-                <div>
-                  <div style="font-weight:600;font-size:12.5px">Gökkuşağı (Full Color)</div>
-                  <div style="font-size:11px;color:var(--muted)">Kapalıysa özel renk kullanılır</div>
-                </div>
-                <label class="switch"><input type="checkbox" id="chkFullColor" checked onchange="sendLight()" /><span class="slider"></span></label>
+              <div style="font-size:11.5px;color:var(--muted)" id="lightSummaryText">
+                Klavyenin kendi hafızasına kaydedilir — program kapalıyken bile çalışır.
               </div>
             </div>
           </div>
 
+          <div class="btn-row">
+            <select id="selCopyLightTarget" title="Bu profilin ışığını başka profile kopyala" style="padding:5px 8px;font-size:11.5px">
+              <option value="1">Profil 1'e</option>
+              <option value="2" selected>Profil 2'ye</option>
+              <option value="3">Profil 3'e</option>
+              <option value="4">Profil 4'e</option>
+            </select>
+            <button class="btn sm" id="btnCopyLight" onclick="copyLightToProfile()">📋 Işığı Kopyala</button>
+            <button class="btn sm" onclick="quickLightPower(false)">🌑 Söndür</button>
+            <button class="btn sm primary" onclick="openTab('aurora')">✨ Aurora Canlı</button>
+          </div>
+        </div>
+
+        <div class="aurora-override-banner" id="auroraOverrideBanner">
+          <span>✨ <b>Aurora Canlı Motoru</b> şu an klavye LED'lerini yönetiyor. Buradan bir efekt veya renk seçersen Aurora kapanır ve klavyenin kendi ışığına geçilir.</span>
+          <button class="btn sm" onclick="openTab('aurora')">Aurora'ya Git</button>
+        </div>
+
+        <!-- Unified Live Keyboard Stage (Preview OR Per-Key Paint) -->
+        <div class="card">
+          <div class="stage-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-weight:800;font-size:13.5px" id="rgbStageTitle">Canlı Klavye Önizlemesi</span>
+              <span class="stage-badge" id="rgbStageBadge">Efekt Önizleme</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted)" id="rgbStageHint">
+              Tepkili efektlerde (Tek Tuş, Dalgalanma, Nişangah, Havai Fişek) tuşlara tıklayarak test edebilirsin.
+            </div>
+          </div>
+          <div class="kb-stage" onmouseup="endPaintStroke()" onmouseleave="endPaintStroke()">
+            <div class="kb-canvas" id="rgbCanvas"></div>
+          </div>
+        </div>
+
+        <!-- One-Click Curated Presets -->
+        <div class="card">
+          <div class="card-title">
+            <span>⚡ Tek Tıkla Hazır Işık Kurulumları</span>
+            <span style="font-size:11.5px;font-weight:500;color:var(--muted)">Uğraşmadan anında güzel bir görünüm seç</span>
+          </div>
+          <div class="quick-preset-grid" id="quickPresetGrid"></div>
+        </div>
+
+        <!-- Main Controls: Left = Effect Picker, Right = Context-Aware Settings -->
+        <div class="grid-2">
           <div class="card">
             <div class="card-title">
-              <span>Gelişmiş Renk Paleti</span>
-              <div class="btn-row">
-                <button class="btn sm" onclick="swapColors()">⇄ Takas</button>
+              <span>🎛️ Efekt Seçimi (15 Mod)</span>
+              <span style="font-size:11.5px;color:var(--muted)" id="fxSelectedDesc">—</span>
+            </div>
+            <div class="fx-cat-title">Genel &amp; Akıcı Efektler</div>
+            <div class="fx-grid" id="fxGridAmbient"></div>
+
+            <div class="fx-cat-title">Tuşa Basınca Tepkili Efektler</div>
+            <div class="fx-grid" id="fxGridReactive"></div>
+
+            <div class="fx-cat-title">Her Tuşa Ayrı Renk</div>
+            <div class="fx-grid" id="fxGridCustom"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span id="lightCtrlTitle">🎨 Efekt Ayarları</span>
+              <div class="btn-row" id="lightCtrlTopBtns">
+                <button class="btn sm" onclick="swapColors()" id="btnSwapClr">⇄ Takas</button>
                 <button class="btn sm" onclick="randomColor()">🎲 Rastgele</button>
               </div>
             </div>
-            <div class="card-desc">Aşağıdaki 24 canlı renkten seç, HEX yaz ya da R/G/B ile ince ayar yap. Seçili renk hem efektlerde hem tuş boyama fırçasında kullanılır.</div>
 
-            <div class="btn-row" style="margin-bottom:8px">
-              <button class="btn sm active-tool" id="tgtFg" onclick="setColorTarget('fg')">Ana Renk (Ön Plan)</button>
-              <button class="btn sm" id="tgtBg" onclick="setColorTarget('bg')">Arka Plan Rengi</button>
-              <button class="btn sm" id="tgtBrush" onclick="setColorTarget('brush')">Fırça Rengi (Tuş Boyama)</button>
-            </div>
-
-            <div class="swatch-grid" id="swatchGrid"></div>
-
-            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-              <div style="display:flex;align-items:center;gap:8px">
-                <input type="color" id="clrFg" value="#3b82f6" onchange="onFgInput(this.value)" />
-                <div><div style="font-weight:700;font-size:12px">Ana</div><div style="font-size:11px;color:var(--muted)" id="hexFgLbl">#3B82F6</div></div>
+            <!-- Brightness (always visible!) -->
+            <div class="ctrl-block">
+              <div class="ctrl-block-head">
+                <span>☀️ Parlaklık</span>
+                <span class="val-badge" id="lblBright">%100</span>
               </div>
-              <div style="display:flex;align-items:center;gap:8px">
-                <input type="color" id="clrBg" value="#000000" onchange="onBgInput(this.value)" />
-                <div><div style="font-weight:700;font-size:12px">Arka Plan</div><div style="font-size:11px;color:var(--muted)" id="hexBgLbl">#000000</div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px">
-                <input type="color" id="clrBrush" value="#ff3b30" onchange="onBrushInput(this.value)" />
-                <div><div style="font-weight:700;font-size:12px">Fırça</div><div style="font-size:11px;color:var(--muted)" id="hexBrushLbl">#FF3B30</div></div>
-              </div>
-              <div style="flex:1;min-width:110px;display:flex;gap:6px;align-items:center;justify-content:flex-end">
-                <input type="text" id="inpHex" value="#3B82F6" maxlength="7" style="width:90px;font-family:Consolas,monospace;text-transform:uppercase" onchange="applyHexInput()" />
-                <button class="btn sm primary" onclick="applyHexInput()">Uygula</button>
+              <div class="seg-group" id="segBright">
+                <button class="seg-btn" data-v="0" onclick="setBrightStep(0)">Kapalı</button>
+                <button class="seg-btn" data-v="1" onclick="setBrightStep(1)">%25</button>
+                <button class="seg-btn" data-v="2" onclick="setBrightStep(2)">%50</button>
+                <button class="seg-btn" data-v="3" onclick="setBrightStep(3)">%75</button>
+                <button class="seg-btn" data-v="4" onclick="setBrightStep(4)">%100</button>
               </div>
             </div>
 
-            <div class="rgb-sliders">
-              <div class="rgb-mini">
-                <div style="display:flex;justify-content:space-between"><span style="color:#fca5a5;font-weight:700">R (Kırmızı)</span><span id="lblR">59</span></div>
-                <input type="range" id="rngR" min="0" max="255" value="59" style="accent-color:#ef4444" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+            <!-- Speed (hidden for Static / Custom) -->
+            <div class="ctrl-block" id="blkSpeed">
+              <div class="ctrl-block-head">
+                <span>⏱️ Efekt Hızı</span>
+                <span class="val-badge orange" id="lblSpeed">Hızlı</span>
               </div>
-              <div class="rgb-mini">
-                <div style="display:flex;justify-content:space-between"><span style="color:#86efac;font-weight:700">G (Yeşil)</span><span id="lblG">130</span></div>
-                <input type="range" id="rngG" min="0" max="255" value="130" style="accent-color:#22c55e" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+              <div class="seg-group" id="segSpeed">
+                <button class="seg-btn" data-v="0" onclick="setSpeedStep(0)">Çok Yavaş</button>
+                <button class="seg-btn" data-v="1" onclick="setSpeedStep(1)">Yavaş</button>
+                <button class="seg-btn" data-v="2" onclick="setSpeedStep(2)">Orta</button>
+                <button class="seg-btn" data-v="3" onclick="setSpeedStep(3)">Hızlı</button>
+                <button class="seg-btn" data-v="4" onclick="setSpeedStep(4)">Çok Hızlı</button>
               </div>
-              <div class="rgb-mini">
-                <div style="display:flex;justify-content:space-between"><span style="color:#93c5fd;font-weight:700">B (Mavi)</span><span id="lblB">246</span></div>
-                <input type="range" id="rngB" min="0" max="255" value="246" style="accent-color:#3b82f6" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+            </div>
+
+            <!-- Direction (only for directional effects) -->
+            <div class="ctrl-block" id="blkDir">
+              <div class="ctrl-block-head">
+                <span>🧭 Efekt Yönü</span>
+                <span style="font-size:11px;color:var(--muted)" id="lblDir">Sağ</span>
+              </div>
+              <div class="seg-group" id="segDir">
+                <button class="seg-btn" data-v="0" onclick="setDirStep(0)">→ Sağ</button>
+                <button class="seg-btn" data-v="1" onclick="setDirStep(1)">← Sol</button>
+                <button class="seg-btn" data-v="2" onclick="setDirStep(2)">↑ Yukarı</button>
+                <button class="seg-btn" data-v="3" onclick="setDirStep(3)">↓ Aşağı</button>
+                <button class="seg-btn" data-v="4" onclick="setDirStep(4)">⊙ İçe</button>
+                <button class="seg-btn" data-v="5" onclick="setDirStep(5)">◎ Dışa</button>
+              </div>
+            </div>
+
+            <!-- Standard Effect Color Panel (hidden in Custom Per-Key mode) -->
+            <div id="stdColorPanel">
+              <div class="ctrl-block" id="blkColorMode">
+                <div class="ctrl-block-head">
+                  <span>🌈 Renk Modu</span>
+                  <span style="font-size:11px;color:var(--muted)" id="lblColorModeHint">Gökkuşağı veya kendi rengin</span>
+                </div>
+                <div class="seg-group" id="segFullColor">
+                  <button class="seg-btn" data-v="1" onclick="setFullColorMode(1)">🌈 Gökkuşağı (Full Color)</button>
+                  <button class="seg-btn" data-v="0" onclick="setFullColorMode(0)">🎨 Özel Renk Seç</button>
+                </div>
+              </div>
+
+              <div class="ctrl-block" id="blkColorPick">
+                <div class="color-dual">
+                  <div class="color-pill active" id="pillFg" onclick="setColorTarget('fg')">
+                    <input type="color" id="clrFg" value="#3b82f6" onclick="event.stopPropagation()" oninput="onFgInput(this.value, false)" onchange="onFgInput(this.value, true)" />
+                    <div>
+                      <div style="font-weight:700;font-size:12px">Ana Renk</div>
+                      <div style="font-size:11px;color:var(--muted);font-family:Consolas,monospace" id="hexFgLbl">#3B82F6</div>
+                    </div>
+                  </div>
+                  <div class="color-pill" id="pillBg" onclick="setColorTarget('bg')">
+                    <input type="color" id="clrBg" value="#000000" onclick="event.stopPropagation()" oninput="onBgInput(this.value, false)" onchange="onBgInput(this.value, true)" />
+                    <div>
+                      <div style="font-weight:700;font-size:12px">Arka Plan</div>
+                      <div style="font-size:11px;color:var(--muted);font-family:Consolas,monospace" id="hexBgLbl">#000000</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swatch-grid" id="swatchGrid"></div>
+
+                <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px">
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <span style="font-size:11.5px;color:var(--muted)">HEX:</span>
+                    <input type="text" id="inpHex" value="#3B82F6" maxlength="7" style="width:86px;padding:5px 8px;font-family:Consolas,monospace;text-transform:uppercase" onchange="applyHexInput()" />
+                    <button class="btn sm primary" onclick="applyHexInput()">Uygula</button>
+                  </div>
+                  <button class="btn sm" onclick="toggleFineRgb()">🎚️ İnce RGB</button>
+                </div>
+
+                <div class="rgb-sliders" id="fineRgbBox" style="display:none">
+                  <div class="rgb-mini">
+                    <div style="display:flex;justify-content:space-between"><span style="color:#fca5a5;font-weight:700">R</span><span id="lblR">59</span></div>
+                    <input type="range" id="rngR" min="0" max="255" value="59" style="accent-color:#ef4444" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+                  </div>
+                  <div class="rgb-mini">
+                    <div style="display:flex;justify-content:space-between"><span style="color:#86efac;font-weight:700">G</span><span id="lblG">130</span></div>
+                    <input type="range" id="rngG" min="0" max="255" value="130" style="accent-color:#22c55e" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+                  </div>
+                  <div class="rgb-mini">
+                    <div style="display:flex;justify-content:space-between"><span style="color:#93c5fd;font-weight:700">B</span><span id="lblB">246</span></div>
+                    <input type="range" id="rngB" min="0" max="255" value="246" style="accent-color:#3b82f6" oninput="onRgbSlider()" onchange="commitRgbSlider()" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Per-Key Paint Controls (shown ONLY in mode === 10) -->
+            <div id="customPaintPanel" style="display:none">
+              <div class="ctrl-block">
+                <div class="ctrl-block-head">
+                  <span>🖌️ Fırça &amp; Boyama Araçları</span>
+                  <div class="btn-row">
+                    <label style="font-size:11.5px;display:flex;align-items:center;gap:5px;cursor:pointer;color:#86efac" title="Boyama bitince 0.35 sn içinde klavyeye otomatik yazar">
+                      <input type="checkbox" id="chkLivePaint" checked /> ⚡ Anlık Uygula
+                    </label>
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-bottom:8px">
+                  <button class="btn sm active-tool" id="toolBrush" onclick="setPaintTool('brush')">🖌️ Fırça</button>
+                  <button class="btn sm" id="toolEraser" onclick="setPaintTool('eraser')">🧹 Silgi</button>
+                  <button class="btn sm" id="btnUndoPaint" onclick="undoPaint()" title="Ctrl+Z">↩️ Geri Al</button>
+                  <span style="color:var(--border)">|</span>
+                  <button class="btn sm active-tool" id="btnSlot0" onclick="loadCustomSlot(0)">Slot 1</button>
+                  <button class="btn sm" id="btnSlot1" onclick="loadCustomSlot(1)">Slot 2</button>
+                  <button class="btn primary sm" onclick="saveCustomLight(true)" style="margin-left:auto">💾 Kaydet</button>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:#0b1019;border:1px solid var(--border);border-radius:9px;margin-bottom:8px">
+                  <input type="color" id="clrBrush" value="#ff3b30" oninput="onBrushInput(this.value)" onchange="onBrushInput(this.value)" />
+                  <div style="flex:1">
+                    <div style="font-weight:700;font-size:12px">Fırça Rengi</div>
+                    <div style="font-size:11px;color:var(--muted)">Sol tık/sürükle: boya · Sağ tık: tuşun rengini al · <span id="hexBrushLbl" style="font-family:Consolas,monospace">#FF3B30</span></div>
+                  </div>
+                </div>
+                <div class="swatch-grid" id="brushSwatchGrid"></div>
+              </div>
+
+              <div class="ctrl-block">
+                <div class="ctrl-block-head"><span>🎯 Hızlı Bölge Boyama</span></div>
+                <div class="btn-row">
+                  <button class="btn sm" onclick="paintZone('wasd')">WASD</button>
+                  <button class="btn sm" onclick="paintZone('action')">QERFC 1-4</button>
+                  <button class="btn sm" onclick="paintZone('arrows')">Oklar</button>
+                  <button class="btn sm" onclick="paintZone('fkeys')">F Sırası</button>
+                  <button class="btn sm" onclick="paintZone('numpad')">Numpad</button>
+                  <button class="btn sm" onclick="paintZone('mods')">Modifikatör</button>
+                  <button class="btn sm" onclick="paintZone('all')">Tümü</button>
+                  <button class="btn sm danger" onclick="paintZone('clear')">Söndür</button>
+                </div>
+              </div>
+
+              <div class="ctrl-block" style="margin-bottom:0">
+                <div class="ctrl-block-head"><span>🌈 Gradient (Geçişli Boyama)</span></div>
+                <div class="btn-row">
+                  <input type="color" id="gradC1" value="#ff0080" title="Başlangıç rengi" />
+                  <span style="color:var(--muted)">→</span>
+                  <input type="color" id="gradC2" value="#00e5ff" title="Bitiş rengi" />
+                  <select id="gradDir" style="padding:5px 8px;font-size:11.5px">
+                    <option value="h">Soldan Sağa</option>
+                    <option value="v">Yukarıdan Aşağı</option>
+                    <option value="d">Çapraz</option>
+                    <option value="r">Merkezden Dışa</option>
+                  </select>
+                  <button class="btn orange sm" onclick="applyGradient()">Uygula</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Per-Key RGB Studio -->
-        <div class="card">
+        <!-- Per-Key Themes Card (shown in mode === 10 or quick access) -->
+        <div class="card" id="perKeyThemesCard">
           <div class="card-title">
-            <span>🎨 Tuş Bazlı (Per-Key) RGB Stüdyosu — 108 Tuş</span>
-            <div class="btn-row">
-              <button class="btn sm active-tool" id="btnSlot0" onclick="loadCustomSlot(0)">Özel Slot 1</button>
-              <button class="btn sm" id="btnSlot1" onclick="loadCustomSlot(1)">Özel Slot 2</button>
-              <button class="btn primary sm" onclick="saveCustomLight(true)">💾 Klavyeye Uygula &amp; Göster</button>
-            </div>
+            <span>🎭 Hazır Tuş Bazlı (Per-Key) Temalar — 108 Tuş</span>
+            <button class="btn sm" onclick="enterCustomPaintMode()">🖌️ Kendi Tuşlarımı Boya</button>
           </div>
-          <div class="card-desc">Her tuşu ayrı renge boyayabilirsin: sol tıkla (veya sürükleyerek) boya, sağ tıkla o tuşun rengini kopyala. Aşağıdan tek tıkla hazır tema veya 2 renkli gradient de oluşturabilirsin.</div>
-
           <div class="theme-grid" id="themeGrid"></div>
-
-          <div class="btn-row" style="margin-bottom:10px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-            <button class="btn sm active-tool" id="toolBrush" onclick="setPaintTool('brush')">🖌️ Fırça</button>
-            <button class="btn sm" id="toolEraser" onclick="setPaintTool('eraser')">🧹 Silgi (Söndür)</button>
-            <span style="color:var(--border)">|</span>
-            <button class="btn sm" onclick="paintZone('wasd')">WASD</button>
-            <button class="btn sm" onclick="paintZone('action')">QERFC 1-4</button>
-            <button class="btn sm" onclick="paintZone('arrows')">Oklar</button>
-            <button class="btn sm" onclick="paintZone('fkeys')">F Sırası</button>
-            <button class="btn sm" onclick="paintZone('numpad')">Numpad</button>
-            <button class="btn sm" onclick="paintZone('mods')">Modifikatörler</button>
-            <button class="btn sm" onclick="paintZone('all')">Tümünü Boya</button>
-            <button class="btn sm danger" onclick="paintZone('clear')">Tümünü Söndür</button>
-          </div>
-
-          <div class="btn-row" style="margin-bottom:12px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-            <span style="font-weight:700;font-size:12px">🌈 2 Renkli Geçiş (Gradient):</span>
-            <input type="color" id="gradC1" value="#ff0080" />
-            <span style="color:var(--muted)">→</span>
-            <input type="color" id="gradC2" value="#00e5ff" />
-            <select id="gradDir">
-              <option value="h">Soldan Sağa</option>
-              <option value="v">Yukarıdan Aşağıya</option>
-              <option value="r">Merkezden Dışa</option>
-            </select>
-            <button class="btn orange sm" onclick="applyGradient()">Gradient Uygula</button>
-          </div>
-
-          <div class="kb-wrap" onmouseup="isPainting=false" onmouseleave="isPainting=false">
-            <div class="kb-canvas" id="rgbCanvas"></div>
-          </div>
         </div>
       </section>
 
@@ -703,29 +917,63 @@
           <div style="display:flex;align-items:center;gap:14px">
             <div class="aurora-stats">
               <span class="stat-chip" id="aurStatFps">Kapalı</span>
-              <span class="stat-chip" id="aurStatAudio">🎵 —</span>
+              <span class="stat-chip" id="aurStatAudio">🎵 —<span class="aur-vu-wrap"><span class="aur-vu-fill" id="aurVuFill"></span></span></span>
               <span class="stat-chip" id="aurStatCpu">CPU —</span>
               <span class="stat-chip" id="aurStatRam">RAM —</span>
             </div>
             <label class="switch" title="Aurora Canlı RGB Motorunu Aç/Kapa">
-              <input type="checkbox" id="chkAurEnable" onchange="pushAuroraConfig(true)" />
+              <input type="checkbox" id="chkAurEnable" onchange="onAuroraMasterToggle()" />
               <span class="slider"></span>
             </label>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">
-            <span>Canlı Klavye Önizlemesi</span>
-            <div class="btn-row">
-              <button class="btn sm" onclick="applyAuroraCombo('music_fps')">🎧 Müzik + FPS</button>
-              <button class="btn sm" onclick="applyAuroraCombo('ambilight')">🖥️ Ekran Ambilight</button>
-              <button class="btn sm" onclick="applyAuroraCombo('northern')">🌌 Kuzey Işıkları</button>
-              <button class="btn sm" onclick="applyAuroraCombo('work')">💻 Sade İş</button>
-            </div>
+          <div class="stage-head">
+            <span style="font-weight:800;font-size:13.5px">Canlı Klavye Önizlemesi</span>
+            <span style="font-size:11.5px;color:var(--muted)" id="aurStageHint">Aşağıdan tek tıkla bir sahne seç veya katmanları kendin birleştir.</span>
           </div>
-          <div class="kb-wrap">
+          <div class="kb-stage">
             <div class="kb-canvas" id="auroraCanvas"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>⚡ Hazır Canlı Sahneler</span>
+            <span style="font-size:11.5px;font-weight:500;color:var(--muted)">Parlaklığı otomatik ayarlar ve Aurora'yı anında başlatır</span>
+          </div>
+          <div class="aur-scene-grid">
+            <button class="qpreset" onclick="applyAuroraCombo('music_fps')">
+              <div class="qpreset-bar" style="background:linear-gradient(90deg,#06b6d4,#a855f7,#ec4899)"></div>
+              <div class="qpreset-name">🎧 Müzik + FPS</div>
+              <div class="qpreset-sub">Ses ekolayzırı + CPU bar + WASD</div>
+            </button>
+            <button class="qpreset" onclick="applyAuroraCombo('ambilight')">
+              <div class="qpreset-bar" style="background:linear-gradient(90deg,#ef4444,#eab308,#22c55e,#3b82f6)"></div>
+              <div class="qpreset-name">🖥️ Ekran Ambilight</div>
+              <div class="qpreset-sub">Monitör renkleri canlı klavyeye akar</div>
+            </button>
+            <button class="qpreset" onclick="applyAuroraCombo('northern')">
+              <div class="qpreset-bar" style="background:linear-gradient(90deg,#10b981,#06b6d4,#6366f1,#a855f7)"></div>
+              <div class="qpreset-name">🌌 Kuzey Işıkları</div>
+              <div class="qpreset-sub">Akıcı plazma + CPU bar + dalga</div>
+            </button>
+            <button class="qpreset" onclick="applyAuroraCombo('firestorm')">
+              <div class="qpreset-bar" style="background:linear-gradient(90deg,#991b1b,#ef4444,#f97316,#facc15)"></div>
+              <div class="qpreset-name">🔥 Alev Fırtınası</div>
+              <div class="qpreset-sub">Canlı köz efekti + FPS tuş vurgusu</div>
+            </button>
+            <button class="qpreset" onclick="applyAuroraCombo('dark_ripple')">
+              <div class="qpreset-bar" style="background:linear-gradient(90deg,#0f172a,#38bdf8,#ffffff,#0f172a)"></div>
+              <div class="qpreset-name">⚡ Karanlık + Tuş Dalgası</div>
+              <div class="qpreset-sub">Sade siyah + bastıkça parlayan halka</div>
+            </button>
+            <button class="qpreset" onclick="applyAuroraCombo('work')">
+              <div class="qpreset-bar" style="background:linear-gradient(90deg,#1e293b,#38bdf8,#22c55e)"></div>
+              <div class="qpreset-name">💻 Sade Masaüstü</div>
+              <div class="qpreset-sub">RAM göstergesi + kısayol vurgusu</div>
+            </button>
           </div>
         </div>
 
@@ -736,17 +984,17 @@
             <div class="aurora-fx-grid" id="aurBaseGrid"></div>
 
             <div class="ctrl-row">
-              <div class="ctrl-head"><span>Genel Parlaklık</span><span class="ctrl-val" id="aurBrVal">95%</span></div>
+              <div class="ctrl-head"><span>Genel Parlaklık</span><span class="val-badge" id="aurBrVal">95%</span></div>
               <input type="range" id="aurBr" min="10" max="100" step="5" value="95" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
             </div>
 
             <div class="ctrl-row">
-              <div class="ctrl-head"><span>Animasyon Hızı</span><span class="ctrl-val" id="aurSpdVal">100%</span></div>
+              <div class="ctrl-head"><span>Animasyon Hızı</span><span class="val-badge orange" id="aurSpdVal">100%</span></div>
               <input type="range" id="aurSpd" min="20" max="220" step="10" value="100" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
             </div>
 
             <div class="ctrl-row" id="aurAudioRow">
-              <div class="ctrl-head"><span>Ses Ekolayzır Hassasiyeti (Kazanç)</span><span class="ctrl-val" id="aurGainVal">135%</span></div>
+              <div class="ctrl-head"><span>Ses Ekolayzır Hassasiyeti (Kazanç)</span><span class="val-badge" id="aurGainVal">135%</span></div>
               <input type="range" id="aurGain" min="30" max="320" step="10" value="135" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
               <div class="btn-row" style="margin-top:8px">
                 <span style="font-size:12px;color:var(--muted)">Ses Paleti:</span>
@@ -761,7 +1009,7 @@
             </div>
 
             <div class="ctrl-row" id="aurAmbiRow" style="display:none">
-              <div class="ctrl-head"><span>Ambilight Renk Doygunluğu</span><span class="ctrl-val" id="aurSatVal">165%</span></div>
+              <div class="ctrl-head"><span>Ambilight Renk Doygunluğu</span><span class="val-badge" id="aurSatVal">165%</span></div>
               <input type="range" id="aurSat" min="100" max="250" step="5" value="165" oninput="syncAurLabels()" onchange="pushAuroraConfig()" />
             </div>
 
@@ -1163,47 +1411,73 @@
 
 <script>
 const LIGHT_EFFECTS = [
-  { id: 0, name: "Sabit (Static)" },
-  { id: 1, name: "Nefes Alma" },
-  { id: 2, name: "Dalga (Wave)" },
-  { id: 3, name: "Neon" },
-  { id: 4, name: "Radar" },
-  { id: 6, name: "Tek Tuş Işığı" },
-  { id: 7, name: "Aurora" },
-  { id: 8, name: "Dalgalanma" },
-  { id: 9, name: "Yıldızlar" },
-  { id: 10, name: "🎨 Özel (Tuş Bazlı)" },
-  { id: 11, name: "Nişangah" },
-  { id: 12, name: "Hız Tepkisi" },
-  { id: 14, name: "Oto Dalgalanma" },
-  { id: 15, name: "Kayan Yazı" },
-  { id: 16, name: "Havai Fişek" }
+  { id: 0,  icon: "💡", name: "Sabit (Static)",  cat: "ambient",  desc: "Tüm tuşlar tek renkte sabit yanar",            hasSpeed: false, hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: false, isReactive: false },
+  { id: 1,  icon: "🌬️", name: "Nefes Alma",      cat: "ambient",  desc: "Yumuşakça parlayıp sönerek nefes alır",        hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: false, isReactive: false },
+  { id: 2,  icon: "🌊", name: "Dalga (Wave)",    cat: "ambient",  desc: "Seçili yönde akan akıcı renk dalgası",         hasSpeed: true,  hasDir: true,  hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: false },
+  { id: 3,  icon: "🌈", name: "Neon",            cat: "ambient",  desc: "Tüm klavye yavaşça renk spektrumunda döner",   hasSpeed: true,  hasDir: false, hasRainbow: false, hasFg: false, hasBg: false, isReactive: false },
+  { id: 4,  icon: "📡", name: "Radar",           cat: "ambient",  desc: "Merkezden dönen radar ışını",                  hasSpeed: true,  hasDir: true,  hasRainbow: true,  hasFg: true,  hasBg: false, isReactive: false },
+  { id: 7,  icon: "🌌", name: "Aurora",          cat: "ambient",  desc: "Kuzey ışıkları gibi dalgalanan yumuşak geçiş", hasSpeed: true,  hasDir: true,  hasRainbow: true,  hasFg: true,  hasBg: false, isReactive: false },
+  { id: 9,  icon: "✨", name: "Yıldızlar",       cat: "ambient",  desc: "Rastgele tuşlar yıldız gibi parlayıp söner",   hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: false },
+  { id: 14, icon: "💧", name: "Oto Dalgalanma",  cat: "ambient",  desc: "Kendi kendine su damlası halkaları yayılır",   hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: false },
+  { id: 15, icon: "📜", name: "Kayan Yazı",      cat: "ambient",  desc: "Sıra sıra akan ışık şeridi",                   hasSpeed: true,  hasDir: true,  hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: false },
+  { id: 6,  icon: "👆", name: "Tek Tuş Işığı",   cat: "reactive", desc: "Bastığın tuş parlayıp yavaşça söner",          hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: true  },
+  { id: 8,  icon: "💫", name: "Dalgalanma",      cat: "reactive", desc: "Bastığın tuştan dışa doğru halka yayılır",     hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: true  },
+  { id: 11, icon: "🎯", name: "Nişangah",        cat: "reactive", desc: "Bastığın tuşun satır ve sütunu parlar",        hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: true  },
+  { id: 12, icon: "⚡", name: "Hız Tepkisi",     cat: "reactive", desc: "Yazma hızına göre parıltı şiddeti artar",      hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: true  },
+  { id: 16, icon: "🎆", name: "Havai Fişek",     cat: "reactive", desc: "Bastığın tuşta renkli kıvılcımlar patlar",     hasSpeed: true,  hasDir: false, hasRainbow: true,  hasFg: true,  hasBg: true,  isReactive: true  },
+  { id: 10, icon: "🎨", name: "Özel (Tuş Bazlı Boyama)", cat: "custom", desc: "108 tuşu tek tek veya temayla boya",     hasSpeed: false, hasDir: false, hasRainbow: false, hasFg: false, hasBg: false, isReactive: false }
+];
+
+const BRIGHT_LABELS = ["Kapalı (%0)", "%25", "%50", "%75", "%100"];
+const SPEED_LABELS  = ["Çok Yavaş", "Yavaş", "Orta", "Hızlı", "Çok Hızlı"];
+const DIR_LABELS    = ["→ Sağ", "← Sol", "↑ Yukarı", "↓ Aşağı", "⊙ İçe", "◎ Dışa"];
+
+const QUICK_LIGHT_PRESETS = [
+  { id: "rainbow_wave", name: "🌈 Gökkuşağı Dalga",    sub: "Akıcı klasik RGB · %100",       bar: "linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#8b5cf6)", cfg: { mode: 2,  brightness: 4, speed: 2, fullColor: 1, direction: 0, fg: "#38BDF8", bg: "#000000" } },
+  { id: "ice_static",   name: "❄️ Sade Buz Mavisi",    sub: "Temiz sabit mavi · %75",        bar: "linear-gradient(90deg,#0284c7,#38bdf8,#bae6fd)",                  cfg: { mode: 0,  brightness: 3, speed: 2, fullColor: 0, direction: 0, fg: "#38BDF8", bg: "#000000" } },
+  { id: "red_breath",   name: "🔥 Kırmızı Nefes",      sub: "Yavaş koyu kırmızı nabız",      bar: "linear-gradient(90deg,#450a0a,#ef4444,#450a0a)",                  cfg: { mode: 1,  brightness: 4, speed: 1, fullColor: 0, direction: 0, fg: "#EF4444", bg: "#000000" } },
+  { id: "aurora_fx",    name: "🌌 Kuzey Işıkları",     sub: "Yumuşak geçişli Aurora",        bar: "linear-gradient(90deg,#10b981,#06b6d4,#6366f1,#a855f7)",          cfg: { mode: 7,  brightness: 4, speed: 2, fullColor: 1, direction: 0, fg: "#00F5D4", bg: "#000000" } },
+  { id: "dark_react",   name: "⚡ Karanlık + Tepkili", sub: "Bastığın tuş beyaz parlar",     bar: "linear-gradient(90deg,#0f172a,#475569,#ffffff,#0f172a)",          cfg: { mode: 6,  brightness: 4, speed: 2, fullColor: 0, direction: 0, fg: "#FFFFFF", bg: "#000000" } },
+  { id: "neon_ripple",  name: "💫 Neon Dalgalanma",    sub: "Bastığın tuştan halka yayılır", bar: "linear-gradient(90deg,#0f172a,#ec4899,#38bdf8,#0f172a)",          cfg: { mode: 8,  brightness: 4, speed: 3, fullColor: 1, direction: 0, fg: "#38BDF8", bg: "#000000" } },
+  { id: "fps_custom",   name: "🎯 FPS Özel Boyama",    sub: "WASD kırmızı · Skill turuncu",  bar: "linear-gradient(90deg,#ef4444,#f97316,#38bdf8,#0b1633)",          theme: "valorant" },
+  { id: "warm_night",   name: "🕯️ Sıcak Gece Modu",    sub: "Göz yormayan kehribar · %50",   bar: "linear-gradient(90deg,#78350f,#f59e0b,#fde68a)",                  cfg: { mode: 0,  brightness: 2, speed: 2, fullColor: 0, direction: 0, fg: "#FF9830", bg: "#000000" } }
 ];
 
 const COLOR_SWATCHES = [
-  "#FFFFFF", "#FFE4B5", "#38BDF8", "#3B82F6", "#1D4ED8", "#06B6D4",
-  "#00F5D4", "#34D399", "#22C55E", "#A3E635", "#FACC15", "#F59E0B",
-  "#F97316", "#FB7185", "#EF4444", "#DC2626", "#EC4899", "#E879F9",
-  "#A855F7", "#8B5CF6", "#6366F1", "#10B981", "#FDE047", "#000000"
+  "#FFFFFF", "#FFE4B5", "#38BDF8", "#3B82F6", "#6366F1",
+  "#06B6D4", "#00F5D4", "#22C55E", "#A3E635", "#FACC15",
+  "#FF9830", "#F97316", "#EF4444", "#DC2626", "#FB7185",
+  "#EC4899", "#E879F9", "#A855F7", "#8B5CF6", "#000000"
 ];
 
 const RGB_THEMES = [
-  { id: "valorant", name: "🎯 Valorant / FPS", bar: "linear-gradient(90deg,#ef4444,#f97316,#38bdf8,#0f172a)" },
+  { id: "valorant",  name: "🎯 Valorant / FPS", bar: "linear-gradient(90deg,#ef4444,#f97316,#38bdf8,#0f172a)" },
+  { id: "r6",        name: "🛡️ R6 Taktik",      bar: "linear-gradient(90deg,#ef4444,#38bdf8,#f59e0b,#0b1633)" },
   { id: "cyberpunk", name: "🌆 Cyberpunk Neon", bar: "linear-gradient(90deg,#ff0080,#8b5cf6,#00f0ff)" },
-  { id: "aurora", name: "🌌 Kuzey Işıkları", bar: "linear-gradient(90deg,#10b981,#06b6d4,#8b5cf6)" },
-  { id: "lava", name: "🔥 Alev & Lav", bar: "linear-gradient(90deg,#dc2626,#f97316,#facc15)" },
-  { id: "ice", name: "❄️ Buz & Kar", bar: "linear-gradient(90deg,#1d4ed8,#38bdf8,#ffffff)" },
-  { id: "matrix", name: "💚 Matrix", bar: "linear-gradient(90deg,#052e16,#16a34a,#4ade80)" },
-  { id: "vapor", name: "🌸 Vaporwave", bar: "linear-gradient(90deg,#f472b6,#c084fc,#38bdf8)" },
-  { id: "night", name: "🕯️ Gece Çalışma", bar: "linear-gradient(90deg,#78350f,#f59e0b,#fffbeb)" }
+  { id: "aurora",    name: "🌌 Kuzey Işıkları", bar: "linear-gradient(90deg,#10b981,#06b6d4,#8b5cf6)" },
+  { id: "lava",      name: "🔥 Alev & Lav",     bar: "linear-gradient(90deg,#dc2626,#f97316,#facc15)" },
+  { id: "ice",       name: "❄️ Buz & Kar",      bar: "linear-gradient(90deg,#1d4ed8,#38bdf8,#ffffff)" },
+  { id: "matrix",    name: "💚 Matrix",         bar: "linear-gradient(90deg,#052e16,#16a34a,#4ade80)" },
+  { id: "vapor",     name: "🌸 Vaporwave",      bar: "linear-gradient(90deg,#f472b6,#c084fc,#38bdf8)" },
+  { id: "night",     name: "🕯️ Gece Çalışma",   bar: "linear-gradient(90deg,#78350f,#f59e0b,#fffbeb)" },
+  { id: "purewhite", name: "🤍 Sade Beyaz",     bar: "linear-gradient(90deg,#cbd5e1,#ffffff,#e2e8f0)" }
 ];
 
 let customSlot = 0;
 let customColors = new Map(); // index -> "#RRGGBB"
-let colorTarget = "fg"; // fg | bg | brush
+let customUndoStack = [];
+let colorTarget = "fg"; // fg | bg
 let paintTool = "brush"; // brush | eraser
 let isPainting = false;
+let paintDirtyInStroke = false;
+let livePaintTimer = null;
 let customLoadedOnce = false;
+let lightPreviewRaf = null;
+let lightPreviewLastMs = 0;
+let rgbKeyEls = new Map();
+let reactiveBursts = [];
+let lastAutoBurstAt = 0;
+let auroraActiveFlag = false;
 
 let APP = {
   connected: false,
@@ -1241,9 +1515,15 @@ function openTab(name) {
     document.getElementById("chkTravelTest").checked = false;
     toggleTravelTest();
   }
-  if (name === "light" && !customLoadedOnce && APP.connected) {
-    customLoadedOnce = true;
-    loadCustomSlot(customSlot, true);
+  if (name === "light") {
+    if (!customLoadedOnce && APP.connected) {
+      customLoadedOnce = true;
+      loadCustomSlot(customSlot, true);
+    }
+    renderLightUI();
+    startLightPreview();
+  } else {
+    stopLightPreview();
   }
   if (name === "aurora") {
     initAuroraUI();
@@ -1366,6 +1646,9 @@ async function pollLiveProfile() {
       APP.auto.reason = d.reason || "";
       APP.auto.otomatik = !!d.auto;
     }
+    auroraActiveFlag = !!d.aurora;
+    const aurBanner = document.getElementById("auroraOverrideBanner");
+    if (aurBanner) aurBanner.style.display = auroraActiveFlag ? "flex" : "none";
     document.getElementById("autoStatusBadge").textContent = d.auto
       ? `· Oto: ${d.reason || "Aktif"}`
       : "· Otomatik Kapalı";
@@ -1690,32 +1973,124 @@ async function saveSocdPairs() {
   else toast(r.err || "Kaydedilemedi", true);
 }
 
-/* RGB LIGHT STUDIO */
+/* RGB LIGHT STUDIO (v1.0.7 — Unified Live Stage & Smart Controls) */
+function getFxMeta(id) {
+  return LIGHT_EFFECTS.find(x => x.id === id) || LIGHT_EFFECTS[0];
+}
+
+function hsvToRgb(h, s, v) {
+  h = ((h % 360) + 360) % 360;
+  const c = v * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = v - c;
+  let r = 0, g = 0, b = 0;
+  if (h < 60)      { r = c; g = x; }
+  else if (h < 120){ r = x; g = c; }
+  else if (h < 180){ g = c; b = x; }
+  else if (h < 240){ g = x; b = c; }
+  else if (h < 300){ r = x; b = c; }
+  else             { r = c; b = x; }
+  return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+
+function styleKeycapLight(el, r, g, b, isPaintMode) {
+  const lum = r * 0.299 + g * 0.587 + b * 0.114;
+  if (lum < 8) {
+    el.style.background = "#121722";
+    el.style.borderColor = "#243045";
+    el.style.color = "#4b5a72";
+    el.style.textShadow = "none";
+    el.style.boxShadow = "inset 0 1px 0 rgba(255,255,255,0.03)";
+  } else {
+    // Shine-through PBT keycap gorunumu: koyu mat govde + parlayan harf & yumusak kenar isiltisi
+    const lr = Math.min(255, Math.round(r * 0.85 + 48));
+    const lg = Math.min(255, Math.round(g * 0.85 + 48));
+    const lb = Math.min(255, Math.round(b * 0.85 + 48));
+    const bgA = isPaintMode ? 0.34 : 0.24;
+    el.style.background = `linear-gradient(180deg, rgba(${r},${g},${b},${bgA}), rgba(${Math.round(r*0.22)},${Math.round(g*0.22)},${Math.round(b*0.22)},0.92))`;
+    el.style.borderColor = `rgba(${r},${g},${b},0.85)`;
+    el.style.color = `rgb(${lr},${lg},${lb})`;
+    el.style.textShadow = `0 0 7px rgba(${r},${g},${b},0.95), 0 0 14px rgba(${r},${g},${b},0.55)`;
+    el.style.boxShadow = `0 0 10px rgba(${r},${g},${b},0.35), inset 0 0 6px rgba(${r},${g},${b},0.22)`;
+  }
+}
+
 function renderLightUI() {
-  const grid = document.getElementById("fxGrid");
-  grid.innerHTML = "";
-  for (const fx of LIGHT_EFFECTS) {
-    const b = document.createElement("button");
-    b.className = "fx-btn" + (APP.light.mode === fx.id ? " active" : "");
-    b.textContent = fx.name;
-    b.onclick = () => { APP.light.mode = fx.id; renderLightUI(); sendLight(); };
-    grid.appendChild(b);
+  const fx = getFxMeta(APP.light.mode);
+  const isCustom = APP.light.mode === 10;
+  const isOff = APP.light.power === 1;
+
+  // Profile badge & summary
+  const pb = document.getElementById("lightProfBadge");
+  if (pb) {
+    const pm = PROF_META[APP.profile] || PROF_META[1];
+    pb.textContent = pm.label;
+    pb.style.borderColor = pm.color;
+    pb.style.background = pm.bg;
+    pb.style.color = "#fff";
+  }
+  const sum = document.getElementById("lightSummaryText");
+  if (sum) {
+    sum.textContent = isOff
+      ? "Klavye ışıkları şu an kapalı. Yukarıdaki anahtardan açabilirsin."
+      : `${fx.icon} ${fx.name} · Parlaklık ${BRIGHT_LABELS[APP.light.brightness] || "%100"}${fx.hasSpeed ? " · Hız " + (SPEED_LABELS[APP.light.speed] || "Orta") : ""} · Klavye hafızasına kaydedilir`;
+  }
+  const copySel = document.getElementById("selCopyLightTarget");
+  if (copySel && Number(copySel.value) === APP.profile) {
+    copySel.value = APP.profile === 1 ? "2" : "1";
   }
 
-  const sw = document.getElementById("swatchGrid");
-  if (!sw.children.length) {
+  // Quick presets (render once)
+  const qg = document.getElementById("quickPresetGrid");
+  if (qg && !qg.children.length) {
+    for (const p of QUICK_LIGHT_PRESETS) {
+      const b = document.createElement("button");
+      b.className = "qpreset";
+      b.innerHTML = `<div class="qpreset-bar" style="background:${p.bar}"></div><div class="qpreset-name">${p.name}</div><div class="qpreset-sub">${p.sub}</div>`;
+      b.onclick = () => applyQuickPreset(p.id);
+      qg.appendChild(b);
+    }
+  }
+
+  // Categorized effect grids
+  const gAmb = document.getElementById("fxGridAmbient");
+  const gRea = document.getElementById("fxGridReactive");
+  const gCus = document.getElementById("fxGridCustom");
+  if (gAmb && gRea && gCus) {
+    gAmb.innerHTML = ""; gRea.innerHTML = ""; gCus.innerHTML = "";
+    for (const item of LIGHT_EFFECTS) {
+      const b = document.createElement("button");
+      b.className = "fx-btn" + (item.cat === "custom" ? " custom-fx" : "") + (APP.light.mode === item.id ? " active" : "");
+      b.innerHTML = `<span>${item.icon}</span><span>${item.name}</span>`;
+      b.title = item.desc;
+      b.onclick = () => selectLightMode(item.id);
+      if (item.cat === "ambient") gAmb.appendChild(b);
+      else if (item.cat === "reactive") gRea.appendChild(b);
+      else gCus.appendChild(b);
+    }
+  }
+  const fdesc = document.getElementById("fxSelectedDesc");
+  if (fdesc) fdesc.textContent = fx.desc;
+
+  // Swatches (both standard & brush)
+  const buildSwatches = (elId, isBrush) => {
+    const sw = document.getElementById(elId);
+    if (!sw || sw.children.length) return;
     for (const hex of COLOR_SWATCHES) {
       const d = document.createElement("div");
       d.className = "swatch";
       d.style.background = hex;
       d.title = hex;
-      d.onclick = () => pickSwatch(hex);
+      d.onclick = () => isBrush ? onBrushInput(hex) : pickSwatch(hex);
       sw.appendChild(d);
     }
-  }
+  };
+  buildSwatches("swatchGrid", false);
+  buildSwatches("brushSwatchGrid", true);
 
+  // Per-key themes (render once)
   const tg = document.getElementById("themeGrid");
-  if (!tg.children.length) {
+  if (tg && !tg.children.length) {
     for (const th of RGB_THEMES) {
       const b = document.createElement("button");
       b.className = "theme-card";
@@ -1725,38 +2100,150 @@ function renderLightUI() {
     }
   }
 
-  document.getElementById("chkLightOn").checked = APP.light.power === 0;
-  document.getElementById("rngBright").value = APP.light.brightness;
-  document.getElementById("rngSpeed").value = APP.light.speed;
-  document.getElementById("selDir").value = String(Math.min(5, APP.light.direction));
-  document.getElementById("chkFullColor").checked = APP.light.fullColor === 1;
-  const fgHex = rgbToHex(APP.light.fgR, APP.light.fgG, APP.light.fgB).toUpperCase();
-  const bgHex = rgbToHex(APP.light.bgR, APP.light.bgG, APP.light.bgB).toUpperCase();
-  document.getElementById("clrFg").value = fgHex;
-  document.getElementById("clrBg").value = bgHex;
-  document.getElementById("hexFgLbl").textContent = fgHex;
-  document.getElementById("hexBgLbl").textContent = bgHex;
-  syncColorSlidersFromTarget();
-  syncLightLabels();
-  renderRgbKeyboard();
+  // Stage header & context-aware controls
+  document.getElementById("chkLightOn").checked = !isOff;
+  const stTitle = document.getElementById("rgbStageTitle");
+  const stBadge = document.getElementById("rgbStageBadge");
+  const stHint  = document.getElementById("rgbStageHint");
+  if (isCustom) {
+    stTitle.textContent = "🎨 Tuş Bazlı RGB Boyama Tuvali — 108 Tuş";
+    stBadge.textContent = `Boyama · Slot ${customSlot + 1}`;
+    stBadge.classList.add("paint");
+    stHint.textContent = "Sol tık / sürükle: boya · Sağ tık: o tuşun rengini kopyala · Ctrl+Z: geri al";
+  } else {
+    stTitle.textContent = `${fx.icon} Canlı Klavye Önizlemesi — ${fx.name}`;
+    stBadge.textContent = isOff ? "Işık Kapalı" : "Canlı Önizleme";
+    stBadge.classList.remove("paint");
+    stHint.textContent = fx.isReactive
+      ? "Klavye üzerindeki herhangi bir tuşa tıklayarak tepkili efekti anında dene!"
+      : fx.desc;
+  }
+
+  // Segmented buttons active states
+  document.querySelectorAll("#segBright .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.v) === APP.light.brightness));
+  document.getElementById("lblBright").textContent = BRIGHT_LABELS[APP.light.brightness] || "%100";
+
+  document.getElementById("blkSpeed").style.display = fx.hasSpeed ? "" : "none";
+  document.querySelectorAll("#segSpeed .seg-btn").forEach(b => {
+    const act = Number(b.dataset.v) === APP.light.speed;
+    b.classList.toggle("active", act);
+    b.classList.toggle("orange", act);
+  });
+  document.getElementById("lblSpeed").textContent = SPEED_LABELS[APP.light.speed] || "Orta";
+
+  document.getElementById("blkDir").style.display = fx.hasDir ? "" : "none";
+  document.querySelectorAll("#segDir .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.v) === Math.min(5, APP.light.direction)));
+  document.getElementById("lblDir").textContent = DIR_LABELS[Math.min(5, APP.light.direction)] || "→ Sağ";
+
+  // Standard Color vs Custom Paint panel
+  document.getElementById("stdColorPanel").style.display = isCustom ? "none" : "";
+  document.getElementById("customPaintPanel").style.display = isCustom ? "" : "none";
+  document.getElementById("lightCtrlTitle").textContent = isCustom ? "🖌️ Tuş Boyama Ayarları" : "🎨 Efekt & Renk Ayarları";
+  document.getElementById("lightCtrlTopBtns").style.display = (isCustom || !fx.hasFg) ? "none" : "";
+  document.getElementById("btnSwapClr").style.display = fx.hasBg ? "" : "none";
+
+  if (!isCustom) {
+    const showColorMode = fx.hasRainbow;
+    document.getElementById("blkColorMode").style.display = showColorMode ? "" : "none";
+    document.querySelectorAll("#segFullColor .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.v) === (APP.light.fullColor ? 1 : 0)));
+
+    const showPicker = fx.hasFg || fx.hasBg;
+    const pickBlk = document.getElementById("blkColorPick");
+    pickBlk.style.display = showPicker ? "" : "none";
+
+    const fgDisabled = !fx.hasFg || (fx.hasRainbow && APP.light.fullColor === 1);
+    const bgDisabled = !fx.hasBg;
+    document.getElementById("pillFg").classList.toggle("disabled", fgDisabled);
+    document.getElementById("pillBg").classList.toggle("disabled", bgDisabled);
+    if (fgDisabled && !bgDisabled && colorTarget === "fg") colorTarget = "bg";
+    if (bgDisabled && colorTarget === "bg") colorTarget = "fg";
+    document.getElementById("pillFg").classList.toggle("active", colorTarget === "fg" && !fgDisabled);
+    document.getElementById("pillBg").classList.toggle("active", colorTarget === "bg" && !bgDisabled);
+
+    const fgHex = rgbToHex(APP.light.fgR, APP.light.fgG, APP.light.fgB).toUpperCase();
+    const bgHex = rgbToHex(APP.light.bgR, APP.light.bgG, APP.light.bgB).toUpperCase();
+    document.getElementById("clrFg").value = fgHex;
+    document.getElementById("clrBg").value = bgHex;
+    document.getElementById("hexFgLbl").textContent = fgHex;
+    document.getElementById("hexBgLbl").textContent = bgHex;
+    syncColorSlidersFromTarget();
+  } else {
+    updateUndoButton();
+  }
+
+  ensureRgbKeyboardBuilt();
+  if (isCustom) {
+    stopLightPreview();
+    renderCustomPaintKeys();
+  } else if (document.getElementById("tab-light").classList.contains("active")) {
+    startLightPreview();
+  }
 }
 
-function syncLightLabels() {
-  document.getElementById("lblBright").textContent = document.getElementById("rngBright").value + " / 4";
-  document.getElementById("lblSpeed").textContent = document.getElementById("rngSpeed").value + " / 4";
+function selectLightMode(modeId) {
+  APP.light.mode = modeId;
+  APP.light.power = 0;
+  if (modeId === 10 && !customLoadedOnce && APP.connected) {
+    customLoadedOnce = true;
+    loadCustomSlot(customSlot, true);
+  }
+  renderLightUI();
+  sendLight();
+}
+
+function enterCustomPaintMode() {
+  selectLightMode(10);
+  document.getElementById("rgbCanvas")?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function setBrightStep(v) {
+  APP.light.brightness = v;
+  APP.light.power = v === 0 ? 1 : 0;
+  renderLightUI();
+  sendLight();
+}
+
+function setSpeedStep(v) {
+  APP.light.speed = v;
+  renderLightUI();
+  sendLight();
+}
+
+function setDirStep(v) {
+  APP.light.direction = v;
+  renderLightUI();
+  sendLight();
+}
+
+function setFullColorMode(v) {
+  APP.light.fullColor = v;
+  APP.light.power = 0;
+  renderLightUI();
+  sendLight();
+}
+
+function quickLightPower(on) {
+  APP.light.power = on ? 0 : 1;
+  if (on && APP.light.brightness === 0) APP.light.brightness = 4;
+  renderLightUI();
+  sendLight();
+  toast(on ? "Klavye ışıkları açıldı" : "Klavye ışıkları kapatıldı");
+}
+
+function toggleFineRgb() {
+  const b = document.getElementById("fineRgbBox");
+  b.style.display = b.style.display === "none" ? "" : "none";
 }
 
 function setColorTarget(tgt) {
   colorTarget = tgt;
-  document.getElementById("tgtFg").classList.toggle("active-tool", tgt === "fg");
-  document.getElementById("tgtBg").classList.toggle("active-tool", tgt === "bg");
-  document.getElementById("tgtBrush").classList.toggle("active-tool", tgt === "brush");
+  document.getElementById("pillFg").classList.toggle("active", tgt === "fg");
+  document.getElementById("pillBg").classList.toggle("active", tgt === "bg");
   syncColorSlidersFromTarget();
 }
 
 function getTargetHex() {
   if (colorTarget === "bg") return document.getElementById("clrBg").value;
-  if (colorTarget === "brush") return document.getElementById("clrBrush").value;
   return document.getElementById("clrFg").value;
 }
 
@@ -1774,27 +2261,35 @@ function syncColorSlidersFromTarget() {
 
 function setTargetHex(hex, send = true) {
   const clean = hex.toUpperCase();
-  if (colorTarget === "fg") {
-    document.getElementById("clrFg").value = clean;
-    document.getElementById("hexFgLbl").textContent = clean;
-    document.getElementById("chkFullColor").checked = false;
-    if (send) sendLight();
-  } else if (colorTarget === "bg") {
+  const [r, g, b] = hexToRgb(clean);
+  if (colorTarget === "bg") {
+    APP.light.bgR = r; APP.light.bgG = g; APP.light.bgB = b;
     document.getElementById("clrBg").value = clean;
     document.getElementById("hexBgLbl").textContent = clean;
-    if (send) sendLight();
   } else {
-    document.getElementById("clrBrush").value = clean;
-    document.getElementById("hexBrushLbl").textContent = clean;
-    setPaintTool("brush");
+    APP.light.fgR = r; APP.light.fgG = g; APP.light.fgB = b;
+    APP.light.fullColor = 0;
+    APP.light.power = 0;
+    document.getElementById("clrFg").value = clean;
+    document.getElementById("hexFgLbl").textContent = clean;
   }
   syncColorSlidersFromTarget();
+  renderLightUI();
+  if (send) sendLight();
 }
 
-function pickSwatch(hex) { setTargetHex(hex, true); }
-function onFgInput(hex) { colorTarget = "fg"; setColorTarget("fg"); setTargetHex(hex, true); }
-function onBgInput(hex) { colorTarget = "bg"; setColorTarget("bg"); setTargetHex(hex, true); }
-function onBrushInput(hex) { colorTarget = "brush"; setColorTarget("brush"); setTargetHex(hex, false); }
+function pickSwatch(hex) {
+  if (colorTarget === "fg") APP.light.fullColor = 0;
+  setTargetHex(hex, true);
+}
+function onFgInput(hex, send = true) { colorTarget = "fg"; APP.light.fullColor = 0; setTargetHex(hex, send); }
+function onBgInput(hex, send = true) { colorTarget = "bg"; setTargetHex(hex, send); }
+function onBrushInput(hex) {
+  const clean = hex.toUpperCase();
+  document.getElementById("clrBrush").value = clean;
+  document.getElementById("hexBrushLbl").textContent = clean;
+  setPaintTool("brush");
+}
 
 function onRgbSlider() {
   const r = Number(document.getElementById("rngR").value);
@@ -1805,116 +2300,386 @@ function onRgbSlider() {
   document.getElementById("lblB").textContent = b;
   const hex = rgbToHex(r, g, b).toUpperCase();
   document.getElementById("inpHex").value = hex;
-  if (colorTarget === "fg") { document.getElementById("clrFg").value = hex; document.getElementById("hexFgLbl").textContent = hex; }
-  else if (colorTarget === "bg") { document.getElementById("clrBg").value = hex; document.getElementById("hexBgLbl").textContent = hex; }
-  else { document.getElementById("clrBrush").value = hex; document.getElementById("hexBrushLbl").textContent = hex; }
+  if (colorTarget === "bg") {
+    APP.light.bgR = r; APP.light.bgG = g; APP.light.bgB = b;
+    document.getElementById("clrBg").value = hex;
+    document.getElementById("hexBgLbl").textContent = hex;
+  } else {
+    APP.light.fgR = r; APP.light.fgG = g; APP.light.fgB = b;
+    APP.light.fullColor = 0;
+    document.getElementById("clrFg").value = hex;
+    document.getElementById("hexFgLbl").textContent = hex;
+  }
 }
 
 function commitRgbSlider() {
-  if (colorTarget === "fg") document.getElementById("chkFullColor").checked = false;
-  if (colorTarget !== "brush") sendLight();
+  renderLightUI();
+  sendLight();
 }
 
 function applyHexInput() {
   let v = document.getElementById("inpHex").value.trim();
   if (!v.startsWith("#")) v = "#" + v;
   if (/^#[0-9a-fA-F]{6}$/.test(v)) setTargetHex(v, true);
-  else toast("Geçerli HEX gir (ör. #FF3B30)", true);
+  else toast("Geçerli HEX gir (ör. #38BDF8)", true);
 }
 
 function swapColors() {
-  const fg = document.getElementById("clrFg").value;
-  const bg = document.getElementById("clrBg").value;
-  document.getElementById("clrFg").value = bg;
-  document.getElementById("clrBg").value = fg;
-  document.getElementById("hexFgLbl").textContent = bg.toUpperCase();
-  document.getElementById("hexBgLbl").textContent = fg.toUpperCase();
-  document.getElementById("chkFullColor").checked = false;
-  syncColorSlidersFromTarget();
+  const [tr, tg, tb] = [APP.light.fgR, APP.light.fgG, APP.light.fgB];
+  APP.light.fgR = APP.light.bgR; APP.light.fgG = APP.light.bgG; APP.light.fgB = APP.light.bgB;
+  APP.light.bgR = tr; APP.light.bgG = tg; APP.light.bgB = tb;
+  APP.light.fullColor = 0;
+  renderLightUI();
   sendLight();
 }
 
 function randomColor() {
-  const r = Math.floor(Math.random() * 256);
-  const g = Math.floor(Math.random() * 256);
-  const b = Math.floor(Math.random() * 256);
+  const [r, g, b] = hsvToRgb(Math.random() * 360, 0.85, 1.0);
   setTargetHex(rgbToHex(r, g, b), true);
 }
 
-async function sendLight() {
-  const [fgR, fgG, fgB] = hexToRgb(document.getElementById("clrFg").value);
-  const [bgR, bgG, bgB] = hexToRgb(document.getElementById("clrBg").value);
+async function applyQuickPreset(id) {
+  const p = QUICK_LIGHT_PRESETS.find(x => x.id === id);
+  if (!p) return;
+  if (p.theme) {
+    applyRgbTheme(p.theme);
+    return;
+  }
+  const c = p.cfg;
+  const [fgR, fgG, fgB] = hexToRgb(c.fg);
+  const [bgR, bgG, bgB] = hexToRgb(c.bg);
   APP.light = {
-    mode: APP.light.mode,
-    brightness: Number(document.getElementById("rngBright").value),
-    speed: Number(document.getElementById("rngSpeed").value),
+    mode: c.mode,
+    brightness: c.brightness,
+    speed: c.speed,
     fgR, fgG, fgB, bgR, bgG, bgB,
-    direction: Number(document.getElementById("selDir").value),
-    fullColor: document.getElementById("chkFullColor").checked ? 1 : 0,
-    power: document.getElementById("chkLightOn").checked ? 0 : 1
+    direction: c.direction,
+    fullColor: c.fullColor,
+    power: 0
   };
-  const r = await postForm("/api/light", APP.light);
-  if (!r.ok) toast(r.err || "RGB uygulanamadı", true);
+  renderLightUI();
+  await sendLight();
+  toast(`${p.name} uygulandı!`);
 }
 
-/* Per-Key RGB Studio */
+async function copyLightToProfile() {
+  const target = Number(document.getElementById("selCopyLightTarget").value);
+  if (target === APP.profile) {
+    toast("Zaten bu profil aktif", true);
+    return;
+  }
+  const btn = document.getElementById("btnCopyLight");
+  btn.disabled = true;
+  btn.textContent = "Kopyalanıyor...";
+  try {
+    const r = await postForm("/api/light/copy-profile", { target });
+    if (r.ok) toast(`Profil ${r.from} ışığı Profil ${r.to}'e kopyalandı!`);
+    else toast(r.err || "Kopyalanamadı", true);
+  } catch {
+    toast("Kopyalama hatası", true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "📋 Işığı Kopyala";
+  }
+}
+
+async function sendLight() {
+  APP.light.power = document.getElementById("chkLightOn").checked ? 0 : 1;
+  const r = await postForm("/api/light", APP.light);
+  if (!r.ok) {
+    toast(r.err || "RGB uygulanamadı", true);
+  } else {
+    auroraActiveFlag = false;
+    const aurBanner = document.getElementById("auroraOverrideBanner");
+    if (aurBanner) aurBanner.style.display = "none";
+  }
+}
+
+/* Unified 108-Key Canvas (Live Effect Preview + Per-Key Paint Studio) */
+function ensureRgbKeyboardBuilt() {
+  const c = document.getElementById("rgbCanvas");
+  if (!c || !APP.keys.length) return;
+  if (rgbKeyEls.size === APP.keys.length) {
+    const isCustom = APP.light.mode === 10;
+    for (const el of rgbKeyEls.values()) el.classList.toggle("paint-cursor", isCustom);
+    return;
+  }
+  c.innerHTML = "";
+  rgbKeyEls.clear();
+  for (const k of APP.keys) {
+    const div = document.createElement("div");
+    div.className = "rgb-key" + (APP.light.mode === 10 ? " paint-cursor" : "");
+    div.dataset.index = k.index;
+    div.style.left = (k.x / 881 * 100) + "%";
+    div.style.top = (k.y / 267 * 100) + "%";
+    div.style.width = (k.w / 881 * 100) + "%";
+    div.style.height = (k.h / 267 * 100) + "%";
+    div.textContent = k.name;
+    div.onmousedown = (e) => {
+      if (APP.light.mode === 10) {
+        if (e.button === 2) {
+          const picked = customColors.get(k.index) || "#000000";
+          onBrushInput(picked);
+          toast(`Renk kopyalandı: ${picked.toUpperCase()}`);
+          return;
+        }
+        pushPaintUndo();
+        isPainting = true;
+        paintDirtyInStroke = false;
+        paintKey(k.index, div);
+      } else {
+        triggerPreviewBurst(k);
+      }
+    };
+    div.onmouseenter = () => {
+      if (APP.light.mode === 10 && isPainting) paintKey(k.index, div);
+    };
+    div.oncontextmenu = (e) => { e.preventDefault(); return false; };
+    c.appendChild(div);
+    rgbKeyEls.set(k.index, div);
+  }
+}
+
+function triggerPreviewBurst(k) {
+  reactiveBursts.push({
+    x: k.x + k.w / 2,
+    y: k.y + k.h / 2,
+    idx: k.index,
+    t0: performance.now(),
+    hue: Math.random() * 360
+  });
+  if (reactiveBursts.length > 10) reactiveBursts.shift();
+}
+
+function startLightPreview() {
+  if (lightPreviewRaf || APP.light.mode === 10) return;
+  lightPreviewLastMs = 0;
+  const step = (now) => {
+    lightPreviewRaf = null;
+    if (!document.getElementById("tab-light").classList.contains("active") || APP.light.mode === 10) return;
+    if (now - lightPreviewLastMs >= 33) {
+      lightPreviewLastMs = now;
+      drawLightPreviewFrame(now);
+    }
+    lightPreviewRaf = requestAnimationFrame(step);
+  };
+  lightPreviewRaf = requestAnimationFrame(step);
+}
+
+function stopLightPreview() {
+  if (lightPreviewRaf) {
+    cancelAnimationFrame(lightPreviewRaf);
+    lightPreviewRaf = null;
+  }
+}
+
+function drawLightPreviewFrame(now) {
+  if (!rgbKeyEls.size) return;
+  const L = APP.light;
+  const off = L.power === 1 || L.brightness === 0;
+  if (off) {
+    for (const el of rgbKeyEls.values()) styleKeycapLight(el, 0, 0, 0, false);
+    return;
+  }
+  const br = [0, 0.35, 0.58, 0.80, 1.0][L.brightness] || 1.0;
+  const spd = [0.45, 0.75, 1.15, 1.65, 2.35][L.speed] || 1.15;
+  const t = (now / 1000) * spd;
+  const mode = L.mode;
+  const full = L.fullColor === 1;
+  const fg = [L.fgR, L.fgG, L.fgB];
+  const bg = [L.bgR, L.bgG, L.bgB];
+
+  // Tepkili veya oto dalgalanma modlarinda bos dururken nazik demo tetikle
+  const fx = getFxMeta(mode);
+  if ((fx.isReactive || mode === 14) && now - lastAutoBurstAt > (mode === 14 ? 950 : 1850)) {
+    lastAutoBurstAt = now;
+    if (APP.keys.length) {
+      const rk = APP.keys[Math.floor(Math.random() * APP.keys.length)];
+      triggerPreviewBurst(rk);
+    }
+  }
+  // Eski patlamalari temizle
+  reactiveBursts = reactiveBursts.filter(b => (now - b.t0) < 2200);
+
+  for (const k of APP.keys) {
+    const el = rgbKeyEls.get(k.index);
+    if (!el) continue;
+    const nx = (k.x + k.w / 2) / 881;
+    const ny = (k.y + k.h / 2) / 267;
+    let r = 0, g = 0, b = 0;
+
+    if (mode === 0) {
+      // Sabit
+      [r, g, b] = full ? hsvToRgb((nx * 320 + t * 25) % 360, 0.9, 1) : fg;
+    } else if (mode === 1) {
+      // Nefes Alma
+      const ph = 0.12 + 0.88 * (0.5 + 0.5 * Math.sin(t * 2.1));
+      const base = full ? hsvToRgb((t * 38) % 360, 0.92, 1) : fg;
+      r = base[0] * ph; g = base[1] * ph; b = base[2] * ph;
+    } else if (mode === 2) {
+      // Dalga (6 yon)
+      let coord = nx;
+      if (L.direction === 1) coord = 1 - nx;
+      else if (L.direction === 2) coord = 1 - ny;
+      else if (L.direction === 3) coord = ny;
+      else if (L.direction === 4) coord = 1 - Math.hypot((nx - 0.5) * 2, (ny - 0.5) * 2) * 0.7;
+      else if (L.direction === 5) coord = Math.hypot((nx - 0.5) * 2, (ny - 0.5) * 2) * 0.7;
+      if (full) {
+        [r, g, b] = hsvToRgb(((coord * 360) - t * 140) % 360, 0.92, 1);
+      } else {
+        const w = 0.5 + 0.5 * Math.sin(coord * 6.28 - t * 3.2);
+        r = bg[0] + (fg[0] - bg[0]) * w;
+        g = bg[1] + (fg[1] - bg[1]) * w;
+        b = bg[2] + (fg[2] - bg[2]) * w;
+      }
+    } else if (mode === 3) {
+      // Neon
+      [r, g, b] = hsvToRgb((t * 70) % 360, 0.95, 1);
+    } else if (mode === 4) {
+      // Radar
+      const ang = (Math.atan2(ny - 0.5, (nx - 0.5) * 2.2) * 180 / Math.PI + 360) % 360;
+      const sweep = (t * (L.direction === 1 ? -140 : 140) % 360 + 360) % 360;
+      const diff = (sweep - ang + 360) % 360;
+      const inten = Math.max(0.08, 1 - diff / 130);
+      const base = full ? hsvToRgb((ang + t * 50) % 360, 0.92, 1) : fg;
+      r = base[0] * inten; g = base[1] * inten; b = base[2] * inten;
+    } else if (mode === 7) {
+      // Aurora
+      const wave = 0.5 + 0.5 * Math.sin(nx * 5.5 + t * 1.8 + Math.sin(ny * 4 - t));
+      const base = full
+        ? hsvToRgb(145 + wave * 140 + Math.sin(t * 0.7) * 35, 0.9, 0.55 + 0.45 * wave)
+        : [fg[0] * (0.3 + 0.7 * wave), fg[1] * (0.3 + 0.7 * wave), fg[2] * (0.3 + 0.7 * wave)];
+      [r, g, b] = base;
+    } else if (mode === 9) {
+      // Yildizlar
+      const hash = Math.sin(k.index * 127.1) * 43758.5453;
+      const seed = hash - Math.floor(hash);
+      const tw = Math.max(0, Math.sin(t * (2.2 + seed * 3.0) + seed * 40));
+      const spark = Math.pow(tw, 6);
+      const star = full ? hsvToRgb((seed * 360 + t * 40) % 360, 0.85, 1) : fg;
+      r = bg[0] * 0.45 + star[0] * spark;
+      g = bg[1] * 0.45 + star[1] * spark;
+      b = bg[2] * 0.45 + star[2] * spark;
+    } else if (mode === 15) {
+      // Kayan Yazi
+      const pos = (t * 0.55) % 1.3 - 0.15;
+      const c = L.direction === 1 ? (1 - nx) : nx;
+      const dist = Math.abs(c - pos);
+      const band = Math.max(0, 1 - dist / 0.18);
+      const col = full ? hsvToRgb((c * 300 + t * 90) % 360, 0.95, 1) : fg;
+      r = bg[0] * 0.4 + col[0] * band;
+      g = bg[1] * 0.4 + col[1] * band;
+      b = bg[2] * 0.4 + col[2] * band;
+    } else {
+      // Tepkili & Oto Dalgalanma (6, 8, 11, 12, 14, 16)
+      r = bg[0] * 0.45; g = bg[1] * 0.45; b = bg[2] * 0.45;
+      const cx = k.x + k.w / 2;
+      const cy = k.y + k.h / 2;
+      for (const bu of reactiveBursts) {
+        const age = (now - bu.t0) / 1000;
+        let a = 0;
+        if (mode === 6) {
+          if (bu.idx === k.index) a = Math.max(0, 1 - age * (1.0 * spd));
+        } else if (mode === 11) {
+          const sameX = Math.abs(cx - bu.x) < 26;
+          const sameY = Math.abs(cy - bu.y) < 22;
+          if (sameX || sameY) a = Math.max(0, 1 - age * (1.3 * spd));
+        } else if (mode === 12) {
+          const d = Math.hypot(cx - bu.x, cy - bu.y);
+          a = Math.max(0, (1 - d / 260) * (1 - age * 1.4));
+        } else if (mode === 16) {
+          const d = Math.hypot(cx - bu.x, cy - bu.y);
+          const rad = age * 360 * spd;
+          const ring = Math.max(0, 1 - Math.abs(d - rad) / 48);
+          const sparkle = (Math.sin(k.index * 19.3 + age * 20) > -0.1) ? 1 : 0.35;
+          a = ring * sparkle * Math.max(0, 1 - age * 0.9);
+        } else {
+          // 8 Dalgalanma / 14 Oto Dalgalanma
+          const d = Math.hypot(cx - bu.x, cy - bu.y);
+          const rad = age * 420 * spd;
+          a = Math.max(0, 1 - Math.abs(d - rad) / 62) * Math.max(0, 1 - age * 0.75);
+        }
+        if (a > 0.01) {
+          const col = full ? hsvToRgb((bu.hue + age * 140) % 360, 0.95, 1) : fg;
+          r = Math.min(255, r + col[0] * a);
+          g = Math.min(255, g + col[1] * a);
+          b = Math.min(255, b + col[2] * a);
+        }
+      }
+    }
+
+    styleKeycapLight(el, Math.round(r * br), Math.round(g * br), Math.round(b * br), false);
+  }
+}
+
+/* Per-Key Paint Studio */
+function renderCustomPaintKeys() {
+  ensureRgbKeyboardBuilt();
+  for (const k of APP.keys) {
+    const el = rgbKeyEls.get(k.index);
+    if (!el) continue;
+    const hex = customColors.get(k.index) || "#000000";
+    const [r, g, b] = hexToRgb(hex);
+    styleKeycapLight(el, r, g, b, true);
+  }
+}
+
 function setPaintTool(tool) {
   paintTool = tool;
   document.getElementById("toolBrush").classList.toggle("active-tool", tool === "brush");
   document.getElementById("toolEraser").classList.toggle("active-tool", tool === "eraser");
 }
 
-function renderRgbKeyboard() {
-  const c = document.getElementById("rgbCanvas");
-  if (!c) return;
-  c.innerHTML = "";
-  for (const k of APP.keys) {
-    const hex = customColors.get(k.index) || "#000000";
-    const isOff = hex.toUpperCase() === "#000000";
-    const div = document.createElement("div");
-    div.className = "rgb-key";
-    div.dataset.index = k.index;
-    div.style.left = (k.x / 881 * 100) + "%";
-    div.style.top = (k.y / 267 * 100) + "%";
-    div.style.width = (k.w / 881 * 100) + "%";
-    div.style.height = (k.h / 267 * 100) + "%";
-    styleRgbCap(div, hex, isOff);
-    div.textContent = k.name;
-    div.onmousedown = (e) => {
-      if (e.button === 2) {
-        const picked = customColors.get(k.index) || "#000000";
-        onBrushInput(picked);
-        toast(`Renk kopyalandı: ${picked.toUpperCase()}`);
-        return;
-      }
-      isPainting = true;
-      paintKey(k.index, div);
-    };
-    div.onmouseenter = () => { if (isPainting) paintKey(k.index, div); };
-    div.oncontextmenu = (e) => { e.preventDefault(); return false; };
-    c.appendChild(div);
-  }
+function pushPaintUndo() {
+  customUndoStack.push(new Map(customColors));
+  if (customUndoStack.length > 25) customUndoStack.shift();
+  updateUndoButton();
 }
 
-function styleRgbCap(el, hex, isOff) {
-  if (isOff) {
-    el.style.background = "#10151f";
-    el.style.borderColor = "#253147";
-    el.style.boxShadow = "none";
-  } else {
-    el.style.background = hex;
-    el.style.borderColor = hex;
-    el.style.boxShadow = `0 0 10px ${hex}80`;
-  }
+function updateUndoButton() {
+  const b = document.getElementById("btnUndoPaint");
+  if (b) b.disabled = customUndoStack.length === 0;
+}
+
+function undoPaint() {
+  if (!customUndoStack.length) return;
+  customColors = customUndoStack.pop();
+  updateUndoButton();
+  renderCustomPaintKeys();
+  scheduleLivePaint();
+  toast("Son boyama geri alındı");
 }
 
 function paintKey(idx, el) {
   const hex = paintTool === "eraser" ? "#000000" : document.getElementById("clrBrush").value.toUpperCase();
+  if (customColors.get(idx) === hex) return;
   customColors.set(idx, hex);
-  if (el) styleRgbCap(el, hex, hex === "#000000");
+  paintDirtyInStroke = true;
+  if (el) {
+    const [r, g, b] = hexToRgb(hex);
+    styleKeycapLight(el, r, g, b, true);
+  }
+}
+
+function endPaintStroke() {
+  if (isPainting && paintDirtyInStroke) {
+    scheduleLivePaint();
+  }
+  isPainting = false;
+  paintDirtyInStroke = false;
+}
+
+function scheduleLivePaint() {
+  const chk = document.getElementById("chkLivePaint");
+  if (!chk || !chk.checked) return;
+  clearTimeout(livePaintTimer);
+  livePaintTimer = setTimeout(() => {
+    saveCustomLight(true, true);
+  }, 350);
 }
 
 function paintZone(zone) {
+  pushPaintUndo();
   const hex = zone === "clear" ? "#000000" : document.getElementById("clrBrush").value.toUpperCase();
   const sets = {
     wasd: ["KeyW", "KeyA", "KeyS", "KeyD"],
@@ -1930,7 +2695,8 @@ function paintZone(zone) {
     else if (sets[zone]) hit = sets[zone].includes(k.code);
     if (hit) customColors.set(k.index, hex);
   }
-  renderRgbKeyboard();
+  renderCustomPaintKeys();
+  scheduleLivePaint();
 }
 
 function lerpRgb(c1, c2, t) {
@@ -1941,6 +2707,7 @@ function lerpRgb(c1, c2, t) {
 }
 
 function applyGradient() {
+  pushPaintUndo();
   const c1 = hexToRgb(document.getElementById("gradC1").value);
   const c2 = hexToRgb(document.getElementById("gradC2").value);
   const dir = document.getElementById("gradDir").value;
@@ -1950,6 +2717,7 @@ function applyGradient() {
     let t = 0;
     if (dir === "h") t = Math.min(1, Math.max(0, cx / 881));
     else if (dir === "v") t = Math.min(1, Math.max(0, cy / 267));
+    else if (dir === "d") t = Math.min(1, Math.max(0, (cx / 881 + cy / 267) * 0.5));
     else {
       const dx = (cx - 440) / 440;
       const dy = (cy - 133) / 133;
@@ -1957,11 +2725,14 @@ function applyGradient() {
     }
     customColors.set(k.index, lerpRgb(c1, c2, t));
   }
-  renderRgbKeyboard();
+  APP.light.mode = 10;
+  APP.light.power = 0;
+  renderLightUI();
   saveCustomLight(true);
 }
 
 function applyRgbTheme(id) {
+  pushPaintUndo();
   const multiGrad = (stops) => {
     for (const k of APP.keys) {
       const t = Math.min(1, Math.max(0, (k.x + k.w / 2) / 881));
@@ -1983,6 +2754,19 @@ function applyRgbTheme(id) {
       else if (ice.includes(k.code)) customColors.set(k.index, "#00D4FF");
       else if (k.code === "Escape") customColors.set(k.index, "#FFFFFF");
     }
+  } else if (id === "r6") {
+    for (const k of APP.keys) customColors.set(k.index, "#081229");
+    const wasd = ["KeyW", "KeyA", "KeyS", "KeyD"];
+    const lean = ["KeyQ", "KeyE"];
+    const gad  = ["KeyG", "KeyF", "KeyR", "KeyC", "KeyV", "KeyZ", "KeyX", "Digit4", "Digit5", "Digit6"];
+    const util = ["ShiftLeft", "ControlLeft", "AltLeft", "Space", "Tab"];
+    for (const k of APP.keys) {
+      if (wasd.includes(k.code)) customColors.set(k.index, "#EF4444");
+      else if (lean.includes(k.code)) customColors.set(k.index, "#00E5FF");
+      else if (gad.includes(k.code)) customColors.set(k.index, "#F59E0B");
+      else if (util.includes(k.code)) customColors.set(k.index, "#3B82F6");
+      else if (k.code === "Escape") customColors.set(k.index, "#FFFFFF");
+    }
   } else if (id === "cyberpunk") multiGrad(["#FF0080", "#8B5CF6", "#00F0FF"]);
   else if (id === "aurora") multiGrad(["#10B981", "#06B6D4", "#6366F1", "#A855F7"]);
   else if (id === "lava") multiGrad(["#B91C1C", "#EF4444", "#F97316", "#FACC15"]);
@@ -1998,15 +2782,20 @@ function applyRgbTheme(id) {
       const hi = ["Enter","Backspace","Escape","Space"].includes(k.code);
       customColors.set(k.index, hi ? "#FFF3D6" : "#8A4B08");
     }
+  } else if (id === "purewhite") {
+    for (const k of APP.keys) customColors.set(k.index, "#FFFFFF");
   }
-  renderRgbKeyboard();
+  APP.light.mode = 10;
+  APP.light.power = 0;
+  if (APP.light.brightness === 0) APP.light.brightness = 4;
+  renderLightUI();
   saveCustomLight(true);
 }
 
 async function loadCustomSlot(slot, silent = false) {
   customSlot = slot;
-  document.getElementById("btnSlot0").classList.toggle("active-tool", slot === 0);
-  document.getElementById("btnSlot1").classList.toggle("active-tool", slot === 1);
+  document.getElementById("btnSlot0")?.classList.toggle("active-tool", slot === 0);
+  document.getElementById("btnSlot1")?.classList.toggle("active-tool", slot === 1);
   try {
     const d = await (await fetch(`/api/light/custom?slot=${slot}`)).json();
     if (d.ok && Array.isArray(d.colors)) {
@@ -2014,19 +2803,19 @@ async function loadCustomSlot(slot, silent = false) {
       d.colors.forEach((rgb, idx) => {
         customColors.set(idx, rgbToHex(rgb[0], rgb[1], rgb[2]).toUpperCase());
       });
-      renderRgbKeyboard();
+      if (APP.light.mode === 10) renderCustomPaintKeys();
       if (!silent) toast(`Özel Slot ${slot + 1} klavyeden okundu`);
     }
   } catch {}
 }
 
-async function saveCustomLight(activate = true) {
+async function saveCustomLight(activate = true, silent = false) {
   const parts = [];
   for (const k of APP.keys) {
     const hex = (customColors.get(k.index) || "#000000").replace("#", "");
     parts.push(`${k.index}:${hex}`);
   }
-  const br = Number(document.getElementById("rngBright").value);
+  const br = APP.light.brightness || 4;
   const r = await postForm("/api/light/custom", {
     slot: customSlot,
     activate: activate ? "1" : "0",
@@ -2039,11 +2828,23 @@ async function saveCustomLight(activate = true) {
       APP.light.power = 0;
       renderLightUI();
     }
-    toast(`Özel Slot ${customSlot + 1} klavyeye uygulandı!`);
+    auroraActiveFlag = false;
+    const aurBanner = document.getElementById("auroraOverrideBanner");
+    if (aurBanner) aurBanner.style.display = "none";
+    if (!silent) toast(`Özel Slot ${customSlot + 1} klavyeye uygulandı!`);
   } else {
     toast(r.err || "Özel RGB yazılamadı", true);
   }
 }
+
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+    if (document.getElementById("tab-light")?.classList.contains("active") && APP.light.mode === 10) {
+      e.preventDefault();
+      undoPaint();
+    }
+  }
+});
 
 /* AUTO PROFILE (PROGRAMS & GAMES) */
 let runningWindows = [];
@@ -2264,10 +3065,10 @@ function buildAuroraCanvas() {
   for (const k of APP.keys) {
     const el = document.createElement("div");
     el.className = "aur-key";
-    el.style.left = k.x + "px";
-    el.style.top = k.y + "px";
-    el.style.width = k.w + "px";
-    el.style.height = k.h + "px";
+    el.style.left = (k.x / 881 * 100) + "%";
+    el.style.top = (k.y / 267 * 100) + "%";
+    el.style.width = (k.w / 881 * 100) + "%";
+    el.style.height = (k.h / 267 * 100) + "%";
     el.textContent = k.name;
     cv.appendChild(el);
     aurKeyEls.set(k.index, el);
@@ -2290,6 +3091,21 @@ function syncAurLabels() {
   document.getElementById("aurSatVal").textContent = document.getElementById("aurSat").value + "%";
 }
 
+function onAuroraMasterToggle() {
+  const en = document.getElementById("chkAurEnable").checked;
+  if (en) {
+    const brEl = document.getElementById("aurBr");
+    if (Number(brEl.value) < 40) {
+      brEl.value = 90;
+    }
+    const hint = document.getElementById("aurStageHint");
+    if (aurBaseMode === "off" && hint) {
+      hint.textContent = "Arka plan 'Kapalı' modda — tuşlara bastıkça veya üst katmanlarla parlayacak (tam ışık için yukarıdan bir sahne seçebilirsin).";
+    }
+  }
+  pushAuroraConfig(true);
+}
+
 function applyAuroraStateToUI(d, syncControls) {
   if (!d || !d.ok) return;
   const fpsEl = document.getElementById("aurStatFps");
@@ -2300,7 +3116,11 @@ function applyAuroraStateToUI(d, syncControls) {
     fpsEl.textContent = "Kapalı";
     fpsEl.classList.remove("live");
   }
-  document.getElementById("aurStatAudio").textContent = d.audioOk ? `🎵 Ses %${d.audioPeak}` : "🎵 Bekliyor";
+  const audChip = document.getElementById("aurStatAudio");
+  if (audChip) {
+    const vu = Math.max(0, Math.min(100, d.audioPeak || 0));
+    audChip.innerHTML = `${d.audioOk ? `🎵 %${vu}` : "🎵 Bekliyor"}<span class="aur-vu-wrap"><span class="aur-vu-fill" style="width:${d.audioOk ? vu : 0}%"></span></span>`;
+  }
   document.getElementById("aurStatCpu").textContent = `CPU %${d.cpuPct}`;
   document.getElementById("aurStatRam").textContent = `RAM %${d.ramPct}`;
 
@@ -2332,15 +3152,9 @@ function applyAuroraStateToUI(d, syncControls) {
     for (const [idx, el] of aurKeyEls.entries()) {
       const rgb = d.colors[idx];
       if (!d.running || !rgb) {
-        el.style.background = "#0b0f18";
-        el.style.borderColor = "#243045";
-        el.style.boxShadow = "none";
+        styleKeycapLight(el, 0, 0, 0, false);
       } else {
-        const [r, g, b] = rgb;
-        const lit = r + g + b > 24;
-        el.style.background = lit ? `rgb(${r},${g},${b})` : "#0b0f18";
-        el.style.borderColor = lit ? `rgba(${r},${g},${b},0.9)` : "#243045";
-        el.style.boxShadow = lit ? `0 0 10px rgba(${r},${g},${b},0.45)` : "none";
+        styleKeycapLight(el, rgb[0], rgb[1], rgb[2], false);
       }
     }
   }
@@ -2390,6 +3204,9 @@ async function pushAuroraConfig(showToast = false) {
   const r = await postForm("/api/aurora", payload);
   if (r.ok) {
     applyAuroraStateToUI(r, false);
+    auroraActiveFlag = !!r.running;
+    const aurBanner = document.getElementById("auroraOverrideBanner");
+    if (aurBanner) aurBanner.style.display = auroraActiveFlag ? "flex" : "none";
     if (showToast) toast(r.running ? "✨ Aurora Canlı RGB başlatıldı!" : "Aurora kapatıldı — klavye normal ışığına döndü");
   } else {
     document.getElementById("chkAurEnable").checked = false;
@@ -2399,15 +3216,18 @@ async function pushAuroraConfig(showToast = false) {
 
 function applyAuroraCombo(id) {
   document.getElementById("chkAurEnable").checked = true;
+  document.getElementById("aurBr").value = 95;
+  document.getElementById("aurSpd").value = 110;
   if (id === "music_fps") {
     aurBaseMode = "audio_bars";
     document.getElementById("aurAudPal").value = "neon";
-    document.getElementById("aurGain").value = 140;
+    document.getElementById("aurGain").value = 145;
     document.getElementById("aurSysBar").value = "cpu";
     document.getElementById("aurGamePreset").value = "wasd";
     document.getElementById("aurGameColor").value = "#ffffff";
     document.getElementById("chkAurShortcut").checked = true;
     document.getElementById("chkAurReactive").checked = true;
+    document.getElementById("aurReactColor").value = "#ffffff";
   } else if (id === "ambilight") {
     aurBaseMode = "ambilight";
     document.getElementById("aurSat").value = 175;
@@ -2423,8 +3243,25 @@ function applyAuroraCombo(id) {
     document.getElementById("aurGameColor").value = "#ffffff";
     document.getElementById("chkAurShortcut").checked = true;
     document.getElementById("chkAurReactive").checked = true;
+  } else if (id === "firestorm") {
+    aurBaseMode = "fire";
+    document.getElementById("aurSpd").value = 130;
+    document.getElementById("aurSysBar").value = "off";
+    document.getElementById("aurGamePreset").value = "fps";
+    document.getElementById("aurGameColor").value = "#ffffff";
+    document.getElementById("chkAurShortcut").checked = true;
+    document.getElementById("chkAurReactive").checked = true;
+    document.getElementById("aurReactColor").value = "#facc15";
+  } else if (id === "dark_ripple") {
+    aurBaseMode = "off";
+    document.getElementById("aurSysBar").value = "off";
+    document.getElementById("aurGamePreset").value = "off";
+    document.getElementById("chkAurShortcut").checked = true;
+    document.getElementById("chkAurReactive").checked = true;
+    document.getElementById("aurReactColor").value = "#38bdf8";
   } else if (id === "work") {
     aurBaseMode = "off";
+    document.getElementById("aurBr").value = 85;
     document.getElementById("aurSysBar").value = "ram";
     document.getElementById("aurGamePreset").value = "off";
     document.getElementById("chkAurShortcut").checked = true;

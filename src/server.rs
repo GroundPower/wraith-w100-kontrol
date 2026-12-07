@@ -130,6 +130,7 @@ fn handle_client(mut stream: TcpStream, state: Arc<Mutex<AppState>>, hwnd_holder
         ("POST", "/api/light") => api_set_light(&body, &state, &hwnd_holder),
         ("GET", "/api/light/custom") => api_get_custom_light(path_full),
         ("POST", "/api/light/custom") => api_set_custom_light(&body, &state, &hwnd_holder),
+        ("POST", "/api/light/copy-profile") => api_copy_light_profile(&body, &state, &hwnd_holder),
         ("GET", "/api/aurora") => aurora::status_to_json(),
         ("POST", "/api/aurora") => api_set_aurora(&body, &state, &hwnd_holder),
         ("POST", "/api/socd/power") => api_set_socd_power(&body),
@@ -576,6 +577,16 @@ fn api_set_custom_light(body: &str, state: &Arc<Mutex<AppState>>, hwnd_holder: &
     }
     match hid::set_custom_light(slot, &colors, if activate { Some(br) } else { None }) {
         Ok(()) => ok_json(),
+        Err(e) => err_json(&e),
+    }
+}
+
+fn api_copy_light_profile(body: &str, state: &Arc<Mutex<AppState>>, hwnd_holder: &Arc<Mutex<usize>>) -> String {
+    stop_aurora_for_onboard(state, hwnd_holder);
+    let f = parse_form(body);
+    let target: u8 = f.get("target").and_then(|s| s.parse().ok()).unwrap_or(0);
+    match hid::copy_light_to_profile(target) {
+        Ok(orig) => format!(r#"{{"ok":true,"from":{},"to":{}}}"#, orig, target),
         Err(e) => err_json(&e),
     }
 }

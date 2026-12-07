@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.6",
-  "etiket": "v1.0.6",
-  "tarih": "2026-12-06",
-  "sha256": "ca51752991bd861121adb592b163e8cb89af761bb9e162a962a4d0ec9ab5b8a0",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.6/wraith-profil.exe",
-  "notlar": "Alt+Tab ve Win+Tab sirasinda (Alt/Win tusu basiliyken) profil degisimi ertelenir; 2 ardarda kararli kontrol (debounce) ile klavyenin kisa sure gidip gelmesi onlenir."
+  "surum": "1.0.7",
+  "etiket": "v1.0.7",
+  "tarih": "2026-12-07",
+  "sha256": "6e1ba67f74a81faa4a7361b5269e76778fac9903172bd3e70b3d379e59f40385",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.7/wraith-profil.exe",
+  "notlar": "Bastan asagi yenilenen RGB Aydinlatma ve Aurora Studyosu: canli animasyonlu 108 tus onizleme, tek tikla 8 hazir kurulum, kategorize efektler, net parlaklik/hiz/yon adimlari, geri alma (Ctrl+Z) ve anlik boyama, profil arasi isik kopyalama ve Aurora olcekleme duzeltmesi."
 }

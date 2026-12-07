@@ -1176,6 +1176,41 @@ pub fn set_custom_light(slot: u8, colors: &[[u8; 3]], activate_brightness: Optio
     Ok(())
 }
 
+/// Aktif profilin RGB isik ayarini (ve mode==10 ise ozel tus boyamasini) hedef profile kopyalar,
+/// ardindan tekrar baslangic profiline doner.
+pub fn copy_light_to_profile(target_profile: u8) -> Result<u8, String> {
+    if !(1..=4).contains(&target_profile) {
+        return Err("Geçersiz hedef profil (1-4)".into());
+    }
+    stop_travel_test();
+    let _g = hid_lock().lock().unwrap();
+    release_live_session_unlocked();
+    let s = HidSession::open()?;
+    let orig = s.get_profile_inner().unwrap_or(1);
+    if orig == target_profile {
+        return Ok(orig);
+    }
+    let light = s.read_light_inner()?;
+    let custom = if light.mode == 10 {
+        s.read_custom_light_inner(0).ok()
+    } else {
+        None
+    };
+
+    s.set_profile_inner(target_profile)?;
+    std::thread::sleep(Duration::from_millis(260));
+    if let Some(ref cols) = custom {
+        let _ = s.set_custom_light_inner(0, cols);
+        std::thread::sleep(Duration::from_millis(40));
+    }
+    let write_res = s.set_light_inner(&light);
+    std::thread::sleep(Duration::from_millis(80));
+    let _ = s.set_profile_inner(orig);
+    std::thread::sleep(Duration::from_millis(240));
+    write_res?;
+    Ok(orig)
+}
+
 pub fn set_socd_power(enabled: bool) -> Result<(), String> {
     stop_travel_test();
     let _g = hid_lock().lock().unwrap();
