@@ -1,8 +1,8 @@
 {
-  "surum": "1.0.7",
-  "etiket": "v1.0.7",
+  "surum": "1.0.8",
+  "etiket": "v1.0.8",
   "tarih": "2026-12-07",
-  "sha256": "6e1ba67f74a81faa4a7361b5269e76778fac9903172bd3e70b3d379e59f40385",
-  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.7/wraith-profil.exe",
-  "notlar": "Bastan asagi yenilenen RGB Aydinlatma ve Aurora Studyosu: canli animasyonlu 108 tus onizleme, tek tikla 8 hazir kurulum, kategorize efektler, net parlaklik/hiz/yon adimlari, geri alma (Ctrl+Z) ve anlik boyama, profil arasi isik kopyalama ve Aurora olcekleme duzeltmesi."
+  "sha256": "d6333caf9d61b4ba68603223636b469f9abdfd33d69060358fa1ea710fc96cda",
+  "indirme_url": "https://github.com/GroundPower/wraith-w100-kontrol/releases/download/v1.0.8/wraith-profil.exe",
+  "notlar": "Kontrol Merkezi zaten aciksa tepsiden veya gorev cubugundan tekrar tiklandiginda ikinci pencere acilmaz; mevcut pencere (kucultulmus olsa bile) one getirilir."
 }

@@ -34,6 +34,11 @@ extern "system" {
     fn AttachConsole(dw_process_id: u32) -> i32;
 }
 
+#[link(name = "user32")]
+extern "system" {
+    fn AllowSetForegroundWindow(dw_process_id: u32) -> i32;
+}
+
 enum RunAction {
     Exit(i32),
     Tray { open_ui: bool },
@@ -197,6 +202,7 @@ fn main() {
                 let cls = tray::to_wide(TRAY_CLASS_NAME);
                 let existing = tray::FindWindowW(cls.as_ptr(), null());
                 if !existing.is_null() {
+                    AllowSetForegroundWindow(0xFFFF_FFFF);
                     tray::PostMessageW(existing, WM_APP_OPEN_UI, 0, 0);
                 }
             }

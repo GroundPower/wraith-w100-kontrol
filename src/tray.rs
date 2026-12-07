@@ -7,7 +7,9 @@ use std::os::windows::process::CommandExt;
 use std::path::Path;
 use std::process::Command;
 use std::ptr::{null, null_mut};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::aurora;
 use crate::config::{config_path, Config, SwitchMode};
@@ -187,6 +189,15 @@ extern "system" {
     fn DestroyMenu(h_menu: *mut c_void) -> i32;
     fn GetCursorPos(lp_point: *mut Point) -> i32;
     fn SetForegroundWindow(hwnd: *mut c_void) -> i32;
+    fn BringWindowToTop(hwnd: *mut c_void) -> i32;
+    fn ShowWindow(hwnd: *mut c_void, n_cmd_show: i32) -> i32;
+    fn IsIconic(hwnd: *mut c_void) -> i32;
+    fn IsWindowVisible(hwnd: *mut c_void) -> i32;
+    fn EnumWindows(
+        lp_enum_func: unsafe extern "system" fn(*mut c_void, isize) -> i32,
+        l_param: isize,
+    ) -> i32;
+    fn GetWindowTextW(hwnd: *mut c_void, lp_string: *mut u16, n_max_count: i32) -> i32;
     fn DestroyWindow(hwnd: *mut c_void) -> i32;
     fn DestroyIcon(h_icon: *mut c_void) -> i32;
     fn CreateIconIndirect(piconinfo: *const IconInfo) -> *mut c_void;
@@ -363,11 +374,67 @@ pub fn open_app_folder() {
     }
 }
 
+static LAST_UI_SPAWN_MS: AtomicU64 = AtomicU64::new(0);
+
+unsafe extern "system" fn find_cc_window_cb(hwnd: *mut c_void, l_param: isize) -> i32 {
+    if IsWindowVisible(hwnd) == 0 {
+        return 1;
+    }
+    let mut buf = [0u16; 256];
+    let len = GetWindowTextW(hwnd, buf.as_mut_ptr(), buf.len() as i32);
+    if len <= 0 {
+        return 1;
+    }
+    let title = String::from_utf16_lossy(&buf[..len as usize]);
+    if title.contains("Wraith W100 Kontrol Merkezi") {
+        let out = &mut *(l_param as *mut usize);
+        *out = hwnd as usize;
+        return 0; // bulundu, taramayi durdur
+    }
+    1
+}
+
+/// Zaten acik bir "Wraith W100 Kontrol Merkezi" penceresi varsa onu one getirir (kucultulmusse acar) ve true doner.
+fn focus_existing_control_center() -> bool {
+    unsafe {
+        let mut found: usize = 0;
+        EnumWindows(find_cc_window_cb, &mut found as *mut usize as isize);
+        if found != 0 {
+            let hwnd = found as *mut c_void;
+            if IsIconic(hwnd) != 0 {
+                ShowWindow(hwnd, 9); // SW_RESTORE
+            } else {
+                ShowWindow(hwnd, 5); // SW_SHOW
+            }
+            BringWindowToTop(hwnd);
+            SetForegroundWindow(hwnd);
+            return true;
+        }
+    }
+    false
+}
+
 /// Kontrol Merkezi arayuzunu cercevesiz uygulama penceresi olarak acar.
+/// Zaten aciksa ikinci bir pencere acmak yerine mevcut pencereyi one getirir.
 pub fn open_control_center(port: u16) {
     if port == 0 {
         return;
     }
+    if focus_existing_control_center() {
+        return;
+    }
+
+    // Pencere henuz yuklenirken ardarda tiklamalarda cift pencere acilmasini onle (1.5 sn koruma)
+    let now_ms = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0);
+    let prev = LAST_UI_SPAWN_MS.load(Ordering::SeqCst);
+    if now_ms.saturating_sub(prev) < 1500 {
+        return;
+    }
+    LAST_UI_SPAWN_MS.store(now_ms, Ordering::SeqCst);
+
     let url = format!("http://127.0.0.1:{}", port);
     let app_arg = format!("--app={}", url);
 
